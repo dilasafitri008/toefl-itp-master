@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="TOEFL Master" />
+  <title>TOEFL ITP Master — Portal Belajar</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: env(safe-area-inset-top) 16px calc(32px + env(safe-area-inset-bottom));
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding-top: 20px;
+    }
+
+    header {
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 26px;
+      line-height: 1.25;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:active {
+      transform: scale(0.985);
+      border-color: var(--accent);
+    }
+
+    .icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+      background: var(--accent-soft);
+    }
+
+    .card-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 3px;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .arrow {
+      color: #9ca3af;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .card.featured {
+      border-color: #bfdbfe;
+      background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
+    }
+
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <span class="badge">Persiapan TOEFL ITP</span>
+      <h1>TOEFL ITP Master</h1>
+      <p class="subtitle">Pilih modul belajar, kamus kosakata, atau simulasi latihan interaktif di bawah ini.</p>
+    </header>
+
+    <section class="grid">
+      <a class="card" href="listening.html">
+        <div class="icon">🎧</div>
+        <div class="card-body">
+          <h2 class="card-title">Listening Comprehension</h2>
+          <p class="card-desc">Materi Part A, B, C, kamus idiom &amp; restatement, serta latihan soal + transkrip.</p>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="card" href="structure.html">
+        <div class="icon">✍️</div>
+        <div class="card-body">
+          <h2 class="card-title">Structure &amp; Written Expression</h2>
+          <p class="card-desc">Skill tata bahasa lengkap, kamus rumus &amp; irregular verbs, serta latihan Part A &amp; B.</p>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="card" href="reading.html">
+        <div class="icon">📖</div>
+        <div class="card-body">
+          <h2 class="card-title">Reading Comprehension</h2>
+          <p class="card-desc">Strategi skimming/scanning, kamus prefix-suffix, dan latihan bacaan akademik.</p>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="card" href="vocabulary.html">
+        <div class="icon">📚</div>
+        <div class="card-body">
+          <h2 class="card-title">Kamus Kosakata, Sinonim &amp; Antonim</h2>
+          <p class="card-desc">Academic Word List, sinonim-antonim, phrasal verbs, confusing words &amp; kuis.</p>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="card featured" href="simulasi.html">
+        <div class="icon">📝</div>
+        <div class="card-body">
+          <h2 class="card-title">Bank Soal &amp; Simulasi Lengkap</h2>
+          <p class="card-desc">Paket latihan terpadu Section 1, 2, dan 3 lengkap dengan pembahasan detail.</p>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+    </section>
+
+    <footer>
+      Tips iPhone: Tekan Share › Add to Home Screen di Safari untuk akses cepat seperti aplikasi.
+    </footer>
+  </main>
+</body>
+</html>
