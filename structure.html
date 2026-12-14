@@ -1,0 +1,2879 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="briefing">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Panduan Belajar Interaktif TOEFL ITP — Structure &amp; Written Expression (Skill 1–60)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Briefing style palette */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-container: #fdeceb;
+      --positive: #1f6b47;
+      --positive-container: #e6f4ec;
+      --warning: #9a6700;
+      --warning-container: #fef5df;
+      --focus: #1f4e5f;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Dashboard type scale */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      padding-bottom: calc(var(--space-2xl) + env(safe-area-inset-bottom, 0px));
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Briefing Dossier Header */
+    .dossier-header {
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-lg);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.1;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+      max-width: 68ch;
+    }
+    .header-desc {
+      margin: var(--space-sm) 0 0;
+      color: var(--on-surface-variant);
+      max-width: 72ch;
+      font-size: 0.9375rem;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.375rem, 1.1rem + 0.8vw, 1.875rem);
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+    .figure-sub {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Primary Workspace Navigation (Thumb-friendly iPhone/Safari tabs) */
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xs);
+    }
+    .nav-btn {
+      flex: 1 1 160px;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .nav-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .nav-count {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      padding: 0.1rem 0.4rem;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .nav-btn.active .nav-count {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      margin: 0;
+    }
+    .section-subtitle {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Controls & Inputs (16px minimum on mobile to prevent iOS Safari zoom) */
+    .controls-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .input-control, .select-control {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-size: 1rem;
+      line-height: 1.4;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .select-control {
+      padding-right: 2rem;
+    }
+    .input-control:focus, .select-control:focus {
+      border-color: var(--secondary);
+    }
+
+    /* Domain Chips Scrollable Row */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .chip-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .chip-btn:hover {
+      background: var(--surface-container);
+    }
+    .chip-btn.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+    .btn-accent {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+    .btn-accent:hover {
+      opacity: 0.92;
+    }
+    .btn-positive {
+      background: var(--positive-container);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Skill Cards Grid */
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .skill-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .skill-card.mastered {
+      border-left: 4px solid var(--positive);
+    }
+    .skill-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .skill-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.75rem;
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+    .tag-part {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      background: var(--warning-container);
+      color: var(--tertiary);
+    }
+    .skill-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      margin: 0;
+      line-height: 1.25;
+    }
+    .skill-domain {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+    .formula-box {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      overflow-wrap: break-word;
+    }
+    .skill-explain {
+      font-size: 0.9375rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .trap-box {
+      background: var(--error-container);
+      color: var(--error);
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    .example-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: 0.875rem;
+      border-top: var(--card-border);
+      padding-top: var(--space-sm);
+    }
+    .ex-ok { color: var(--positive); }
+    .ex-bad { color: var(--error); }
+    .skill-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: auto;
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+    }
+    .mastery-toggle {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .mastery-toggle.done {
+      background: var(--positive-container);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    /* Dictionary Tables & Cards */
+    .dict-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .table-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      text-align: left;
+    }
+    table.dossier-table th {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      white-space: nowrap;
+    }
+    table.dossier-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    table.dossier-table tr:last-child td {
+      border-bottom: none;
+    }
+    .mono-cell {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    /* Quiz Workspace */
+    .quiz-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-sm);
+    }
+    .quiz-stem {
+      font-family: var(--font-headline);
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.65;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .blank-slot {
+      display: inline-block;
+      min-width: 90px;
+      border-bottom: 2px solid var(--secondary);
+      text-align: center;
+      font-family: var(--font-label);
+      font-size: 0.9em;
+      color: var(--secondary);
+      padding: 0 var(--space-xs);
+    }
+    .we-segment {
+      display: inline;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+      text-decoration-color: var(--secondary);
+      font-weight: 600;
+      padding: 0 2px;
+    }
+    .we-tag {
+      font-family: var(--font-label);
+      font-size: 0.72em;
+      font-weight: 700;
+      color: var(--secondary);
+      vertical-align: sub;
+      margin-left: 2px;
+    }
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      min-height: 48px;
+      width: 100%;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .option-btn.selected {
+      border-color: var(--secondary);
+      background: var(--surface-container);
+    }
+    .option-btn.correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .option-btn.wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .opt-letter {
+      font-family: var(--font-label);
+      font-weight: 700;
+      min-width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      flex-shrink: 0;
+    }
+    .option-btn.correct .opt-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .option-btn.wrong .opt-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .explanation-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .quiz-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+    }
+    .q-palette {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .q-dots {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .q-dot {
+      min-height: 40px;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .q-dot.current {
+      border: 2px solid var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .q-dot.dot-ok {
+      background: var(--positive-container);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .q-dot.dot-bad {
+      background: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .q-dot.dot-bm {
+      box-shadow: inset 0 -3px 0 var(--data-2);
+    }
+
+    /* Progress & Analytics View */
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+    .bar-track {
+      grid-column: 1 / -1;
+      height: 10px;
+      background: var(--surface-container);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .timer-pill {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .timer-pill.running {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .hidden { display: none !important; }
+
+    .empty-state {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      color: var(--on-surface-variant);
+    }
+
+    .sources-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    @media (max-width: 900px) {
+      .quiz-shell {
+        grid-template-columns: 1fr;
+      }
+      .controls-panel {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        padding-bottom: calc(var(--space-2xl) + env(safe-area-inset-bottom, 0px));
+        gap: var(--space-md);
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-sm);
+      }
+      .quiz-card {
+        padding: var(--space-md);
+      }
+      .nav-btn {
+        flex: 1 1 45%;
+        font-size: 0.875rem;
+        padding: var(--space-sm);
+      }
+      .q-dots {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- HEADER -->
+    <header class="dossier-header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">SECTION 2 · TOEFL ITP LEVEL 1</span>
+          <span class="dossier-meta">40 SOAL · 25 MENIT · SKOR SKALA 31–68</span>
+        </div>
+        <span class="dossier-meta">OPTIMAL DI IPHONE / SAFARI</span>
+      </div>
+      <h1 class="title">Panduan Belajar &amp; Lab Latihan Structure &amp; Written Expression</h1>
+      <p class="standfirst">Kurikulum Lengkap Skill 1–60, Kamus Tata Bahasa Akademik, dan Bank 50 Soal Interaktif Part A &amp; Part B</p>
+      <p class="header-desc">Dirancang khusus untuk penguasaan cepat tata bahasa standar Inggris tertulis (<em>Standard Written English</em>) dengan target kecepatan 37 detik/soal. Seluruh materi dirangkum dari kerangka 60 Skill Longman, Cliffs TOEFL, Modul TOEFL Preparation, ITP Practice Test Level 1 Vol. 3, dan bank soal standar ETS.</p>
+    </header>
+
+    <!-- KPI DASHBOARD -->
+    <section class="kpi-grid" aria-label="Ringkasan Progres Belajar">
+      <div class="figure-card">
+        <span class="figure-label">Penguasaan Skill</span>
+        <span class="figure-value" id="kpi-skills">0 / 60</span>
+        <span class="figure-sub" id="kpi-skills-sub">0% kurikulum ditandai</span>
+      </div>
+      <div class="figure-card">
+        <span class="figure-label">Latihan Dijawab</span>
+        <span class="figure-value" id="kpi-answered">0 / 50</span>
+        <span class="figure-sub" id="kpi-answered-sub">Part A &amp; Part B</span>
+      </div>
+      <div class="figure-card">
+        <span class="figure-label">Akurasi Latihan</span>
+        <span class="figure-value" id="kpi-accuracy">0%</span>
+        <span class="figure-sub" id="kpi-accuracy-sub">Target aman: ≥ 70%</span>
+      </div>
+      <div class="figure-card">
+        <span class="figure-label">Estimasi Skor Sec. 2</span>
+        <span class="figure-value" id="kpi-scaled">31</span>
+        <span class="figure-sub" id="kpi-scaled-sub">Skala ETS 31–68</span>
+      </div>
+    </section>
+
+    <!-- MAIN NAVIGATION -->
+    <nav class="nav-strip" aria-label="Navigasi Modul Utama">
+      <button type="button" class="nav-btn active" id="tab-skills" onclick="switchView('skills')">
+        <span>Peta 60 Skill</span>
+        <span class="nav-count">60</span>
+      </button>
+      <button type="button" class="nav-btn" id="tab-dict" onclick="switchView('dict')">
+        <span>Kamus Grammar</span>
+        <span class="nav-count">5 Bab</span>
+      </button>
+      <button type="button" class="nav-btn" id="tab-quiz" onclick="switchView('quiz')">
+        <span>Bank Latihan</span>
+        <span class="nav-count">50 Soal</span>
+      </button>
+      <button type="button" class="nav-btn" id="tab-progress" onclick="switchView('progress')">
+        <span>Analisis &amp; Rumus</span>
+        <span class="nav-count">Skor</span>
+      </button>
+    </nav>
+
+    <!-- VIEW 1: SKILL 1-60 EXPLORER -->
+    <main id="view-skills">
+      <div class="section-head">
+        <h2 class="section-title">Peta Lengkap Tata Bahasa: Skill 1–60</h2>
+        <span class="section-subtitle" id="skills-showing">Menampilkan 60 dari 60 skill</span>
+      </div>
+
+      <div class="controls-panel">
+        <div class="field-group">
+          <label class="field-label" for="skill-search">Cari Skill, Rumus, atau Kata Kunci</label>
+          <input type="search" id="skill-search" class="input-control" placeholder="Contoh: inversion, appositive, passive, neither..." oninput="filterSkills()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="skill-part">Fokus Bagian Tes</label>
+          <select id="skill-part" class="select-control" onchange="filterSkills()">
+            <option value="all">Semua Bagian (Part A &amp; B)</option>
+            <option value="Part A">Part A — Structure (No. 1–15)</option>
+            <option value="Part B">Part B — Written Expression (No. 16–40)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="skill-status">Status Penguasaan</label>
+          <select id="skill-status" class="select-control" onchange="filterSkills()">
+            <option value="all">Semua Status</option>
+            <option value="unmastered">Belum Dikuasai</option>
+            <option value="mastered">Sudah Dikuasai</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="chip-row" id="domain-chips" role="group" aria-label="Filter Domain Tata Bahasa"></div>
+      <div class="skill-grid" id="skills-container"></div>
+    </main>
+
+    <!-- VIEW 2: GRAMMAR DICTIONARY -->
+    <section id="view-dict" class="hidden">
+      <div class="section-head">
+        <h2 class="section-title">Kamus Tata Bahasa &amp; Referensi Cepat</h2>
+        <span class="section-subtitle" id="dict-showing">Pencarian instan untuk hafalan aktif</span>
+      </div>
+
+      <div class="controls-panel">
+        <div class="field-group">
+          <label class="field-label" for="dict-search">Cari Kata, Preposisi, atau Akhiran</label>
+          <input type="search" id="dict-search" class="input-control" placeholder="Contoh: depend, rise, -tion, lay, neither..." oninput="renderDictionary()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="dict-category">Kategori Kamus</label>
+          <select id="dict-category" class="select-control" onchange="switchDictTab(this.value)">
+            <option value="irregular">1. Irregular Verbs (Kata Kerja Tak Beraturan)</option>
+            <option value="prepositions">2. Preposisi Berpasangan (Collocations)</option>
+            <option value="wordforms">3. Word Forms &amp; Derivasi Akhiran</option>
+            <option value="confusing">4. Confusing Words (Jebakan Diction)</option>
+            <option value="formulas">5. Ringkasan 15 Rumus Emas</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Aksi Cepat</label>
+          <button type="button" class="btn btn-secondary" onclick="clearDictSearch()">Reset Pencarian</button>
+        </div>
+      </div>
+
+      <div class="dict-tabs" role="group" aria-label="Tab Kamus Grammar">
+        <button type="button" class="chip-btn active" id="dchip-irregular" onclick="switchDictTab('irregular')">Irregular Verbs</button>
+        <button type="button" class="chip-btn" id="dchip-prepositions" onclick="switchDictTab('prepositions')">Preposisi Berpasangan</button>
+        <button type="button" class="chip-btn" id="dchip-wordforms" onclick="switchDictTab('wordforms')">Word Forms</button>
+        <button type="button" class="chip-btn" id="dchip-confusing" onclick="switchDictTab('confusing')">Confusing Words</button>
+        <button type="button" class="chip-btn" id="dchip-formulas" onclick="switchDictTab('formulas')">15 Rumus Emas</button>
+      </div>
+
+      <div id="dict-container"></div>
+    </section>
+
+    <!-- VIEW 3: INTERACTIVE PRACTICE BANK (50 QUESTIONS) -->
+    <section id="view-quiz" class="hidden">
+      <div class="section-head">
+        <h2 class="section-title">Bank Latihan Interaktif (50 Soal)</h2>
+        <div style="display:flex;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+          <span class="timer-pill" id="quiz-timer">25:00</span>
+          <button type="button" class="btn btn-secondary" id="timer-toggle-btn" onclick="toggleTimer()">Mulai Timer 25m</button>
+        </div>
+      </div>
+
+      <div class="controls-panel">
+        <div class="field-group">
+          <label class="field-label" for="quiz-filter-part">Filter Tipe Soal</label>
+          <select id="quiz-filter-part" class="select-control" onchange="applyQuizFilter()">
+            <option value="all">Semua Soal (50 Butir: Part A &amp; B)</option>
+            <option value="Part A">Part A — Melengkapi Kalimat (25 Soal)</option>
+            <option value="Part B">Part B — Mencari Kesalahan (25 Soal)</option>
+            <option value="unanswered">Belum Dijawab</option>
+            <option value="wrong">Jawaban Salah (Review)</option>
+            <option value="bookmarked">Soal Ditandai (Bookmark)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="quiz-filter-level">Tingkat Kesulitan</label>
+          <select id="quiz-filter-level" class="select-control" onchange="applyQuizFilter()">
+            <option value="all">Semua Level</option>
+            <option value="Dasar">Dasar (Skill 1–19)</option>
+            <option value="Menengah">Menengah (Skill 20–40)</option>
+            <option value="Lanjut">Lanjut (Skill 41–60 / Campuran)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Mode Jawaban</label>
+          <button type="button" class="btn btn-secondary" id="quiz-reset-btn" onclick="resetQuizProgress(this)">Reset Semua Jawaban</button>
+        </div>
+      </div>
+
+      <div class="quiz-shell">
+        <div id="quiz-stage"></div>
+        <aside class="q-palette" aria-label="Navigasi Nomor Soal">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="field-label">Peta Soal</span>
+            <span class="dossier-meta" id="palette-count">50 Soal</span>
+          </div>
+          <div class="q-dots" id="quiz-dots"></div>
+          <div style="font-size:0.8125rem;color:var(--on-surface-variant);display:grid;gap:var(--space-xs);border-top:var(--card-border);padding-top:var(--space-sm);">
+            <span>Hijau = Benar · Merah = Salah</span>
+            <span>Garis Bawah Emas = Ditandai (Bookmark)</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 4: ANALYTICS, SCORING TABLE & STRATEGY -->
+    <section id="view-progress" class="hidden">
+      <div class="section-head">
+        <h2 class="section-title">Analisis Penguasaan, Konversi Skor &amp; Taktik 25 Menit</h2>
+        <span class="section-subtitle">Estimasi Skala ETS 31–68</span>
+      </div>
+
+      <div class="analytics-grid">
+        <div class="figure-card">
+          <span class="figure-label">Progres Penguasaan per Domain (9 Kelompok Skill)</span>
+          <div id="domain-progress-bars" style="margin-top:var(--space-sm);"></div>
+        </div>
+
+        <div class="figure-card">
+          <span class="figure-label">Performa Part A vs Part B</span>
+          <div id="part-accuracy-bars" style="margin-top:var(--space-sm);"></div>
+          <div class="aside-box" style="margin-top:var(--space-md);">
+            <strong style="display:block;margin-bottom:var(--space-xs);">Protokol Taktis 25 Menit (37 Detik/Soal)</strong>
+            <ul style="margin:0;padding-left:1.25rem;font-size:0.875rem;display:grid;gap:var(--space-xs);">
+              <li><strong>Menit 0–8 (No. 1–15 Part A):</strong> Cari Subjek &amp; Kata Kerja utama dulu sebelum membaca opsi. Hindari membaca arti seluruh kalimat jika kerangka S+V sudah jelas.</li>
+              <li><strong>Menit 8–22 (No. 16–40 Part B):</strong> Pindai 4 bagian bergaris bawah. Cek langsung penanda frekuensi tinggi: Agreement, Word Form, Parallelism, dan Pronouns.</li>
+              <li><strong>Menit 22–25 (Review):</strong> Tidak ada pengurangan nilai untuk jawaban salah di TOEFL ITP. Pastikan semua 40 butir terisi sebelum waktu habis.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="figure-card" style="margin-top:var(--space-lg);">
+        <span class="figure-label">Tabel Konversi Estimasi Skor Section 2 (40 Soal → Skala 31–68)</span>
+        <div class="table-wrap" style="margin-top:var(--space-sm);">
+          <table class="dossier-table">
+            <thead>
+              <tr>
+                <th>Jumlah Benar (Raw)</th>
+                <th>Estimasi Scaled Score</th>
+                <th>Kategori CEFR</th>
+                <th>Catatan Strategi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono-cell">38–40</td><td class="mono-cell">65–68</td><td>C1 (Mahir)</td><td>Kuasai jebakan inversi, word form halus, dan preposisi idiomatik.</td></tr>
+              <tr><td class="mono-cell">34–37</td><td class="mono-cell">58–63</td><td>B2–C1</td><td>Target kompetitif beasiswa luar negeri (LPDP / Fulbright).</td></tr>
+              <tr><td class="mono-cell">28–33</td><td class="mono-cell">52–57</td><td>B2 (Menengah Atas)</td><td>Ambang aman skor total 550+ (Minimal 28 benar di Sec. 2).</td></tr>
+              <tr><td class="mono-cell">22–27</td><td class="mono-cell">46–51</td><td>B1–B2</td><td>Fokus kunci seluruh soal dasar Skill 1–29 (S-V, Clauses, Parallel).</td></tr>
+              <tr><td class="mono-cell">15–21</td><td class="mono-cell">39–45</td><td>B1 (Menengah)</td><td>Bangun fondasi Subject-Verb, Participles, dan Passive Voice.</td></tr>
+              <tr><td class="mono-cell">0–14</td><td class="mono-cell">31–38</td><td>A2–B1</td><td>Pelajari berurutan dari Skill 1–12 sebelum mengerjakan soal campuran.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div style="margin-top:var(--space-lg);display:flex;flex-wrap:wrap;gap:var(--space-sm);">
+        <button type="button" class="btn btn-primary" onclick="exportStudyReport()">Unduh Ringkasan Progres (.txt)</button>
+        <button type="button" class="btn btn-secondary" id="reset-all-btn" onclick="resetAllProgress(this)">Reset Seluruh Data Belajar</button>
+      </div>
+    </section>
+
+    <footer class="sources-footer">
+      <div><strong>Sumber Rujukan Kurikulum &amp; Soal:</strong></div>
+      <div>Materi disusun berdasarkan <em>Longman Complete Course for the TOEFL Test</em> (Skill 1–60), <em>Cliffs TOEFL Preparation Guide</em>, <em>Modul TOEFL Preparation</em> (LMS-SPADA Kemdiktisaintek RI &amp; CV Nata Karya), <em>TOEFL ITP Practice Test Level 1 Volume 3</em> (ETS), bank soal <em>soal-toefl-01</em>, serta analisis taktis TOEFL ITP.</div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. DATA: 60 SKILLS (LONGMAN + CLIFFS + MODUL TOEFL)
+    // =========================================================================
+    const DOMAINS = [
+      { id: 'all', name: 'Semua Domain' },
+      { id: 'sv_single', name: '1. Kalimat Tunggal (1–5)' },
+      { id: 'multi_clause', name: '2. Konektor Klausa (6–8)' },
+      { id: 'noun_adj', name: '3. Noun & Adj Clause (9–12)' },
+      { id: 'reduced', name: '4. Reduced Clauses (13–14)' },
+      { id: 'inversion', name: '5. Inversi (15–19)' },
+      { id: 'agree_parallel', name: '6. Agreement & Parallel (20–29)' },
+      { id: 'verbs_passive', name: '7. Verbs & Passive (30–38)' },
+      { id: 'noun_pron_adj', name: '8. Noun, Pronoun & Adj (39–48)' },
+      { id: 'usage_dict', name: '9. Articles, Prep & Usage (49–60)' }
+    ];
+
+    const SKILLS = [
+      // Domain 1: Skills 1-5
+      {
+        id: 1, part: 'Part A', domain: 'sv_single',
+        title: `Be Sure the Sentence Has a Subject and a Verb`,
+        formula: `Subject (Noun/Pronoun) + Verb (Finite) + [Complement]`,
+        explain: `Setiap kalimat lengkap bahasa Inggris wajib memiliki minimal satu Subjek dan satu Kata Kerja utama (finite verb). Jangan terkecoh oleh kata kerja berbentuk -ing tanpa auxiliary atau kata benda tambahan.`,
+        trap: `Opsi sering menyisipkan kata kerja ganda (double verb) atau hanya menyisipkan subjek padahal verb sudah ada.`,
+        ok: `Engineers <u>were needed</u> to work on the new bridge.`,
+        bad: `Engineers <u>needing</u> to work on the new bridge. (tanpa auxiliary verb)`
+      },
+      {
+        id: 2, part: 'Part A & B', domain: 'sv_single',
+        title: `Be Careful of Objects of Prepositions`,
+        formula: `[Prep + Noun] bukan Subject! Contoh: in, on, at, of, for, by, with`,
+        explain: `Kata benda yang berada setelah preposisi berfungsi sebagai Object of Preposition, bukan Subjek kalimat. Coret seluruh frasa preposisi secara mental untuk menemukan Subjek asli.`,
+        trap: `Kata benda setelah 'of' atau 'with' sering disangka subjek sehingga peserta memilih kata kerja atau subjek yang salah.`,
+        ok: `With his friend, <u>he</u> found the movie theater.`,
+        bad: `To Mike <u>was</u> a big surprise. (Mike adalah objek 'to', kalimat tidak punya subjek)`
+      },
+      {
+        id: 3, part: 'Part A', domain: 'sv_single',
+        title: `Be Careful of Appositives`,
+        formula: `Subject, [Appositive Noun Phrase], Verb  |  [Appositive], Subject + Verb`,
+        explain: `Appositive adalah frasa kata benda yang menjelaskan kata benda lain dengan makna setara dan biasanya diapit oleh koma. Appositive tidak pernah mengandung finite verb.`,
+        trap: `Frasa di antara dua koma sering dikira subjek utama, atau opsi jawaban menyelipkan verb di dalam appositive.`,
+        ok: `George, <u>a really good mechanic</u>, is fixing the car.`,
+        bad: `<u>George</u>, <u>is a mechanic</u>, is fixing the car. (double verb)`
+      },
+      {
+        id: 4, part: 'Part A', domain: 'sv_single',
+        title: `Be Careful of Present Participles (V-ing)`,
+        formula: `V-ing tanpa 'be' = Adjective (bermakna aktif)  |  be + V-ing = Verb`,
+        explain: `Kata kerja berakhiran -ing bisa berfungsi sebagai bagian dari Verb (jika didahului is/am/are/was/were) atau hanya sebagai Adjective penjelas benda jika tidak didahului 'be'.`,
+        trap: `Melihat 'playing' lalu menyangkanya sebagai Verb, padahal kalimat sudah punya Verb utama di belakang.`,
+        ok: `The man <u>talking</u> to his friend <u>has</u> a beard.`,
+        bad: `The child <u>is playing</u> in the yard <u>is</u> my son. (double verb)`
+      },
+      {
+        id: 5, part: 'Part A', domain: 'sv_single',
+        title: `Be Careful of Past Participles (V3)`,
+        formula: `V3 tanpa 'be/have' = Adjective (bermakna pasif)  |  be/have + V3 = Verb`,
+        explain: `Bentuk V3 (seperti written, purchased, painted) bisa membingungkan karena bentuknya sama dengan V2 reguler (-ed). Jika kalimat sudah punya verb utama, V3 berdiri sebagai adjective pasif.`,
+        trap: `Mengira kata berakhiran -ed adalah V2 (kata kerja lampau), padahal itu V3 pasif yang menerangkan subjek.`,
+        ok: `The television <u>purchased</u> yesterday <u>was</u> expensive.`,
+        bad: `The packages <u>mailed</u> at the post office <u>will arrive</u> Monday. (Benar! mailed = adj, will arrive = verb)`
+      },
+      // Domain 2: Skills 6-8
+      {
+        id: 6, part: 'Part A', domain: 'multi_clause',
+        title: `Use Coordinate Connectors Correctly`,
+        formula: `S + V, [and / but / or / so / yet] + S + V`,
+        explain: `Konektor setara (FANBOYS: and, but, or, so, yet) menghubungkan dua klausa lengkap yang setara dan selalu diletakkan di tengah di antara kedua klausa, didahului koma.`,
+        trap: `Memakai koma saja (comma splice) tanpa konektor untuk menggabungkan dua klausa independen.`,
+        ok: `Tom is singing, <u>and</u> Paul is dancing.`,
+        bad: `Tom is singing, Paul is dancing. (kurang konektor)`
+      },
+      {
+        id: 7, part: 'Part A', domain: 'multi_clause',
+        title: `Use Adverb Time and Cause Connectors Correctly`,
+        formula: `S + V + [conn] + S + V  |  [Conn] + S + V, S + V`,
+        explain: `Konektor waktu (after, before, since, until, when, while, as soon as) dan sebab (because, since, as) bisa berada di awal (pakai koma di tengah) atau di tengah kalimat (tanpa koma).`,
+        trap: `Menggunakan 'because' bersama 'so', atau melupakan salah satu S/V pada klausa kedua.`,
+        ok: `<u>Since</u> the bank closes in less than an hour, the deposits need to be tallied immediately.`,
+        bad: `<u>Because</u> he was tired, <u>so</u> he went to sleep. (double connector)`
+      },
+      {
+        id: 8, part: 'Part A', domain: 'multi_clause',
+        title: `Use Other Adverb Connectors Correctly`,
+        formula: `Condition (if, unless, provided) · Contrast (although, even though, whereas) · Manner (as, in that)`,
+        explain: `Konektor adverbia lain (if, unless, although, even though, though, while, whereas, in case, provided) mengikuti pola dua klausa yang sama dengan Skill 7.`,
+        trap: `Menukar 'although/even though' (diikuti S+V) dengan 'despite/in spite of' (preposisi, diikuti frasa benda).`,
+        ok: `<u>Even though</u> they are tropical birds, parrots can live in cold climates.`,
+        bad: `<u>Despite</u> cats cannot see in complete darkness, their eyes are sensitive. (Seharusnya Although)`
+      },
+      // Domain 3: Skills 9-12
+      {
+        id: 9, part: 'Part A', domain: 'noun_adj',
+        title: `Use Noun Clause Connectors Correctly`,
+        formula: `S + V + [what/when/where/why/how/whether/that] + S + V`,
+        explain: `Noun Clause berfungsi sebagai objek kata kerja, objek preposisi, atau subjek kalimat. Urutan kata di dalam noun clause harus normal (Subjek + Verb), BUKAN urutan tanya.`,
+        trap: `Memakai inversi tanya di dalam pernyataan: "...know when <s>did he arrive</s>" (seharusnya: when he arrived).`,
+        ok: `Gardeners must know <u>what the requirements for each vegetable are</u>.`,
+        bad: `Exactly when <u>was the wheel invented</u> is not known. (Seharusnya: the wheel was invented)`
+      },
+      {
+        id: 10, part: 'Part A', domain: 'noun_adj',
+        title: `Use Noun Clause Connector/Subjects Correctly`,
+        formula: `S + V + [who / what / which / whoever / whatever] + V`,
+        explain: `Kata hubung who, what, which, whoever, whatever dapat berperan ganda: sebagai penghubung klausa sekaligus Subjek bagi verb di dalam noun clause.`,
+        trap: `Menambahkan subjek ganda setelah 'who/what/whatever', atau lupa verb kedua untuk klausa utama.`,
+        ok: `<u>Whoever is coming to the party</u> must bring a gift.`,
+        bad: `I do not know <u>what it happened</u> yesterday. (kelebihan 'it')`
+      },
+      {
+        id: 11, part: 'Part A', domain: 'noun_adj',
+        title: `Use Adjective Clause Connectors Correctly`,
+        formula: `Noun + [who / whom / which / that] + S + V`,
+        explain: `Adjective Clause menjelaskan kata benda (noun) tepat di depannya. Whom untuk objek orang, which untuk benda, dan that untuk orang/benda (tidak boleh didahului koma).`,
+        trap: `Mengulangi objek dengan pronoun di akhir klausa (misalnya "...the book that I bought <s>it</s>").`,
+        ok: `The woman <u>whom you met</u> is my professor.`,
+        bad: `The glass <u>that she put it</u> on the table contains milk. (kelebihan 'it')`
+      },
+      {
+        id: 12, part: 'Part A', domain: 'noun_adj',
+        title: `Use Adjective Clause Connector/Subjects Correctly`,
+        formula: `Noun + [who / which / that] + V`,
+        explain: `Who, which, atau that dapat menjadi konektor sekaligus Subjek dalam adjective clause. Gunakan verb yang jumlahnya (tunggal/jamak) sesuai dengan Noun yang dijelaskan.`,
+        trap: `Menggunakan 'whom' padahal posisi tersebut membutuhkan subjek (sebelum verb), atau verb tidak sesuai jumlah noun.`,
+        ok: `She needs a secretary <u>who types</u> fast.`,
+        bad: `The trees <u>which is</u> behind the house are tall. (trees jamak -> are)`
+      },
+      // Domain 4: Skills 13-14
+      {
+        id: 13, part: 'Part A', domain: 'reduced',
+        title: `Use Reduced Adjective Clauses Correctly`,
+        formula: `[Aktif: hapus who/which/that + ubah V -> V-ing]  |  [Pasif: hapus who/which/that + be -> sisa V3]`,
+        explain: `Adjective clause hanya bisa diringkas jika konektornya adalah Subjek (Skill 12). Kalimat aktif menjadi V-ing, kalimat pasif menyisakan V3 (atau appositive/prepositional phrase jika setelah be).`,
+        trap: `Meringkas klausa yang konektornya adalah objek, atau memilih V-ing padahal maknanya pasif.`,
+        ok: `The letter <u>which was written</u> -> The letter <u>written</u> last week arrived today.`,
+        bad: `The woman <u>waving</u> at us -> (jika pasif) The test <u>giving</u> yesterday (seharusnya: given).`
+      },
+      {
+        id: 14, part: 'Part A', domain: 'reduced',
+        title: `Use Reduced Adverb Clauses Correctly`,
+        formula: `[Conn] + V-ing (aktif) / V3 (pasif), S + V  (Syarat: Subjek kedua klausa SAMA!)`,
+        explain: `Adverb clause bisa diringkas dengan membuang Subjek dan 'be' (atau ubah V menjadi V-ing). Syarat mutlak: Subjek setelah koma HARUS merupakan pelaku dari klausa teringkas (hindari dangling modifier).`,
+        trap: `Dangling participle: "When walking in the park, a tree fell on me." (Pohon tidak bisa berjalan!).`,
+        ok: `Although <u>not selected</u> for the team, he attends all practices.`,
+        bad: `When <u>bought</u> at the store, the clerk gave me a receipt. (the clerk tidak dibeli)`
+      },
+      // Domain 5: Skills 15-19
+      {
+        id: 15, part: 'Part A', domain: 'inversion',
+        title: `Invert the Subject and Verb with Question Words`,
+        formula: `Tanya langsung: Q-Word + Aux + S + V?  |  Klausa gabungan: S + V + Q-Word + S + V`,
+        explain: `Inversi (Aux + S) HANYA terjadi jika kalimat tersebut benar-benar kalimat tanya diakhiri tanda tanya. Jika kata tanya (what, where, when) berada di tengah kalimat pernyataan, JANGAN diinversi.`,
+        trap: `Menginversi klausa pernyataan yang diawali kata tanya: "I know where <s>do you live</s>."`,
+        ok: `Do you know <u>where they went</u>? (kata tanya bagian dari noun clause -> tidak inversi)`,
+        bad: `I do not know what <u>is the answer</u>. (seharusnya: what the answer is)`
+      },
+      {
+        id: 16, part: 'Part A', domain: 'inversion',
+        title: `Invert the Subject and Verb with Place Expressions`,
+        formula: `Place Expression (di awal, tanpa koma, wajib ada) + Verb + Subject`,
+        explain: `Jika frasa penunjuk tempat (In the closet, Around the corner, Nowhere, Here, There) mengawali kalimat dan wajib melengkapi makna kata kerja (bukan keterangan tambahan yang diapit koma), posisi Verb mendahului Subject.`,
+        trap: `Melakukan inversi padahal keterangan tempat hanya info tambahan (ada koma di belakangnya).`,
+        ok: `In the forest <u>are many exotic birds</u>.`,
+        bad: `In the forest, <u>walked I</u> for many hours. (Ada koma & makna lengkap -> I walked)`
+      },
+      {
+        id: 17, part: 'Part A', domain: 'inversion',
+        title: `Invert the Subject and Verb with Negatives`,
+        formula: `[Negative/Restrictive di awal] + Aux (do/does/did/have/modal/be) + S + V`,
+        explain: `Ungkapan negatif/pembatas di awal klausa memicu inversi: Never, Rarely, Seldom, Hardly, Scarcely, Barely, Little, Not only, No sooner...than, Not until, Only after/when/by, Under no circumstances, At no time.`,
+        trap: `1) Lupa memakai do/does/did jika tidak ada auxiliary; 2) Menginversi klausa kedua pada 'Not until/Only after' (inversi terjadi di klausa UTAMA!).`,
+        ok: `<u>Rarely does</u> the committee agree unanimously. | <u>Not until</u> 1990 <u>did</u> he return.`,
+        bad: `Never <u>I have</u> seen such a storm. (seharusnya: Never have I)`
+      },
+      {
+        id: 18, part: 'Part A', domain: 'inversion',
+        title: `Invert the Subject and Verb with Conditionals (Tanpa If)`,
+        formula: `Had + S + V3  |  Were + S + (to V / Noun / Adj)  |  Should + S + V1`,
+        explain: `Pada kalimat pengandaian (Conditional Tipe 1, 2, 3), kata 'if' dapat dihapus dengan memindahkan auxiliary (Should, Were, Had) ke depan Subjek.`,
+        trap: `Menulis 'If' sekaligus melakukan inversi, atau menggunakan modal selain Should/Were/Had (seperti Could/Would).`,
+        ok: `<u>Had he taken</u> more time, the results would have been better.`,
+        bad: `<u>If had he</u> taken more time... (tidak boleh pakai 'if' jika diinversi)`
+      },
+      {
+        id: 19, part: 'Part A', domain: 'inversion',
+        title: `Invert the Subject and Verb with Comparisons`,
+        formula: `...more/-er ... than + [Aux + S]  atau  [S + Aux]`,
+        explain: `Setelah kata 'than' atau 'as...as' dalam kalimat perbandingan, subjek dan auxiliary verb boleh dibalik (opsional, sering muncul di soal TOEFL formal).`,
+        trap: `Membingungkan struktur inversi setelah 'than' sebagai pilihan yang salah, padahal dalam bahasa Inggris akademik formal hal itu benar.`,
+        ok: `My sister spends more hours in the office <u>than does John</u>.`,
+        bad: `We were more prepared than <u>were they</u> -> (Benar! Yang salah jika tanpa verb/aux yg cocok)`
+      },
+      // Domain 6: Skills 20-29
+      {
+        id: 20, part: 'Part B', domain: 'agree_parallel',
+        title: `Make Verbs Agree After Prepositional Phrases`,
+        formula: `Singular S + [prep + plural N] + Singular V  |  Plural S + [prep + singular N] + Plural V`,
+        explain: `Kata benda yang paling dekat dengan Verb sering berada di dalam frasa preposisi (of, in, with, along with, together with, as well as, accompanied by). Abaikan frasa itu; sesuaikan verb dengan Subjek utama.`,
+        trap: `Frasa 'along with / as well as / together with' TIDAK membuat subjek tunggal menjadi jamak!`,
+        ok: `The director's comments, along with his instructions, <u>have caused</u> a revision.`,
+        bad: `The key to the doors <u>are</u> in the drawer. (Subjek: key [tunggal] -> is)`
+      },
+      {
+        id: 21, part: 'Part B', domain: 'agree_parallel',
+        title: `Make Verbs Agree After Expressions of Quantity`,
+        formula: `[All / Most / Some / Half / Part / %] of + [Noun] -> Verb ikut Noun setelah 'of'!`,
+        explain: `Untuk ungkapan porsi/kuantitas (all, most, some, half, part, fraction, percentage) yang diikuti 'of', bentuk kata kerja ditentukan oleh objek setelah 'of' (apakah tunggal, jamak, atau uncountable).`,
+        trap: `Mengira 'all' atau 'most' selalu jamak, padahal "Most of the water IS polluted".`,
+        ok: `Half of the <u>students are</u> present. | Half of the <u>food is</u> gone.`,
+        bad: `All of the book <u>were</u> very interesting. (book tunggal -> was)`
+      },
+      {
+        id: 22, part: 'Part A & B', domain: 'agree_parallel',
+        title: `Make Inverted Verbs Agree`,
+        formula: `[Place / Negative / Conditional] + Verb + Subject (Verb ikut Subject di belakangnya!)`,
+        explain: `Saat kalimat mengalami inversi (setelah there, here, keterangan tempat, atau kata negatif), Subjek berada di belakang Verb. Pastikan Verb tetap cocok dengan Subjek tersebut.`,
+        trap: `Menggunakan 'There is' padahal benda di belakangnya jamak.`,
+        ok: `Behind the house <u>were</u> the <u>bicycles</u> I wanted.`,
+        bad: `There <u>was</u> many <u>reasons</u> for the delay. (reasons jamak -> were)`
+      },
+      {
+        id: 23, part: 'Part B', domain: 'agree_parallel',
+        title: `Make Verbs Agree After Certain Words (Indefinite Pronouns)`,
+        formula: `Everybody, everyone, everything, each, every, nobody, nothing, someone, neither, either + Singular V`,
+        explain: `Kata ganti tak tentu (indefinite pronouns) seperti everybody, someone, anyone, no one, each, every selalu dihitung TUNGGAL secara gramatikal, meski secara makna terdengar banyak.`,
+        trap: `Kalimat "Each of the doctors <s>were</s>..." salah; meski ada 'doctors', subjeknya 'Each' (tunggal -> was).`,
+        ok: `Everybody in the theater <u>is</u> watching the film attentively.`,
+        bad: `Each of the students <u>are</u> required to take the exam. (seharusnya: is)`
+      },
+      {
+        id: 24, part: 'Part A & B', domain: 'agree_parallel',
+        title: `Use Parallel Structure with Coordinate Conjunctions`,
+        formula: `[Struktur A] + and / but / or + [Struktur A]  (Noun-Noun, Ving-Ving, Adj-Adj, toV-toV)`,
+        explain: `Unsur yang dihubungkan oleh and, but, or harus memiliki kelas kata atau struktur gramatikal yang persis sejajar.`,
+        trap: `Mencampur bentuk kata kerja atau jenis kata: "to read, writing, and listen".`,
+        ok: `He enjoys <u>singing</u>, <u>dancing</u>, and <u>reading</u>.`,
+        bad: `She likes to swim, hiking, and <u>rides</u> a bike.`
+      },
+      {
+        id: 25, part: 'Part A & B', domain: 'agree_parallel',
+        title: `Use Parallel Structure with Paired Conjunctions`,
+        formula: `both...and  |  either...or  |  neither...nor  |  not only...but also`,
+        explain: `Konektor berpasangan tidak boleh ditukar pasangannya dan harus mengapit bentuk gramatikal yang sama persis.`,
+        trap: `1) Salah pasang (misal: neither...or); 2) Untuk either...or / neither...nor / not only...but also, verb ikut subjek yang paling DEKAT dengan verb.`,
+        ok: `I know <u>both</u> where you went <u>and</u> what you did.`,
+        bad: `He wants <u>either</u> to go by train <u>or</u> by plane. (seharusnya: either by train or by plane)`
+      },
+      {
+        id: 26, part: 'Part A & B', domain: 'agree_parallel',
+        title: `Use Parallel Structure with Comparisons`,
+        formula: `more...than · -er...than · as...as · the same...as · similar...to`,
+        explain: `Dua hal yang dibandingkan harus setara secara struktur maupun logika. Gunakan 'that of' (tunggal) atau 'those of' (jamak) agar tidak membandingkan benda dengan orang/tempat.`,
+        trap: `Membandingkan 'Iklim Jakarta' dengan 'Surabaya': "The climate of Jakarta is hotter than Surabaya" (Salah! Seharusnya: than that of Surabaya).`,
+        ok: `What you do today should be the same as <u>what you did yesterday</u>.`,
+        bad: `The salary of a professor is higher than <u>a secretary</u>. (seharusnya: than that of a secretary)`
+      },
+      {
+        id: 27, part: 'Part A & B', domain: 'agree_parallel',
+        title: `Form Comparatives and Superlatives Correctly`,
+        formula: `1 silabel: -er / the -est  |  2+ silabel: more...than / the most...`,
+        explain: `Jangan pernah menggabungkan bentuk -er/-est dengan more/most (double comparative/superlative). Gunakan komparatif untuk membandingkan 2 hal, superlatif untuk ≥ 3 hal.`,
+        trap: `Penulisan "more faster", "the most easiest", atau memakai 'more' tanpa 'than' untuk 3+ objek.`,
+        ok: `Bob is <u>taller than</u> Ron. | Sally is <u>the most intelligent</u> of all the students.`,
+        bad: `This essay is <u>more better</u> than the previous one. (double comparative)`
+      },
+      {
+        id: 28, part: 'Part B', domain: 'agree_parallel',
+        title: `Use Comparatives and Superlatives Correctly (Function)`,
+        formula: `2 hal -> Comparative (-er/more)  |  3+ hal -> Superlative (the -est/most)`,
+        explain: `Perhatikan jumlah objek yang dibandingkan dalam konteks kalimat. Jika disebut "of the two", wajib pakai komparatif (bisa pakai 'the + comparative').`,
+        trap: `Memakai superlatif untuk dua benda: "She is the tallest of the two sisters." (Salah -> the taller).`,
+        ok: `Of the two options, this one is <u>the better</u> choice.`,
+        bad: `Between John and Mark, Mark is the <u>fastest</u> runner. (seharusnya: faster)`
+      },
+      {
+        id: 29, part: 'Part A & B', domain: 'agree_parallel',
+        title: `Use the Irregular -er, -er Structure Correctly`,
+        formula: `The + [Comparative] + (S + V), the + [Comparative] + (S + V)`,
+        explain: `Pola berbanding lurus ("semakin... semakin...") wajib diawali artikel 'The' pada kedua klausa diikuti kata sifat/keterangan bentuk komparatif.`,
+        trap: `Menghilangkan 'the' di salah satu sisi, atau memakai bentuk biasa/superlatif bukan komparatif.`,
+        ok: `<u>The harder</u> you try, <u>the more</u> you will achieve.`,
+        bad: `<u>The more</u> you study, <u>more</u> you learn. (kurang 'the' kedua)`
+      },
+      // Domain 7: Skills 30-38
+      {
+        id: 30, part: 'Part B', domain: 'verbs_passive',
+        title: `After Have, Use the Past Participle (V3)`,
+        formula: `have / has / had / having + V3 (Past Participle)`,
+        explain: `Di mana pun muncul kata kerja bantu have, has, had, atau having yang diikuti kata kerja lain, kata kerja tersebut WAJIB berbentuk V3 (Past Participle).`,
+        trap: `Menggunakan V1 atau V2 setelah have/has/had (misal: "had walk", "has broke", "have saw").`,
+        ok: `They had <u>walked</u> to school before it rained.`,
+        bad: `She has <u>went</u> to the library twice today. (seharusnya: gone)`
+      },
+      {
+        id: 31, part: 'Part B', domain: 'verbs_passive',
+        title: `After Be, Use the Present Participle (V-ing) or Past Participle (V3)`,
+        formula: `be (am/is/are/was/were/be/been/being) + V-ing (Aktif)  atau  V3 (Pasif)`,
+        explain: `Setelah to be, kata kerja tidak boleh berbentuk V1 atau V2. Pilih V-ing untuk makna aktif sedang berlangsung, atau V3 untuk makna pasif.`,
+        trap: `Memakai bentuk dasar: "We are do our homework" atau memakai V-ing padahal maknanya pasif.`,
+        ok: `The homework was <u>done</u> early. | We are <u>doing</u> our homework.`,
+        bad: `The house is <u>paint</u> every two years. (seharusnya: painted)`
+      },
+      {
+        id: 32, part: 'Part B', domain: 'verbs_passive',
+        title: `After Will, Would, or Other Modals, Use the Base Form (V1)`,
+        formula: `Modal (will, would, shall, should, can, could, may, might, must) + V1 (Base Form)`,
+        explain: `Setiap kata kerja yang langsung mengikuti modal auxiliary harus berbentuk kata kerja dasar murni (tanpa -s/-es, tanpa -ed, tanpa -ing, tanpa 'to').`,
+        trap: `Menambahkan 'to' atau akhiran -s/-ed setelah modal: "must to study" atau "will goes".`,
+        ok: `The boat will <u>leave</u> at 3:00. | The doctor may <u>arrive</u> soon.`,
+        bad: `She could <u>took</u> the earlier flight. (seharusnya: take)`
+      },
+      {
+        id: 33, part: 'Part B', domain: 'verbs_passive',
+        title: `Know When to Use the Past with the Present`,
+        formula: `Keterangan waktu spesifik lampau -> Past Tense (V2)  |  Sejak/Selama -> Present Perfect (has/have + V3)`,
+        explain: `Jangan mencampur tense present dan past secara tidak logis. Jika ada penanda waktu lampau (in 1995, yesterday, ago), wajib pakai Past Tense (V2), bukan Present Perfect atau Present Simple.`,
+        trap: `Memakai 'has/have + V3' bersama tahun lampau spesifik seperti "in 1980".`,
+        ok: `He <u>took</u> the money when he <u>wanted</u> it. | Since 1995, he <u>has lived</u> here.`,
+        bad: `He <u>has visited</u> Paris in 2010. (in 2010 -> visited)`
+      },
+      {
+        id: 34, part: 'Part B', domain: 'verbs_passive',
+        title: `Use Have and Had Correctly`,
+        formula: `Present Perfect: has/have + V3 (sampai kini)  |  Past Perfect: had + V3 (sebelum kejadian lampau lain)`,
+        explain: `Past Perfect (had + V3) hanya digunakan jika ada dua peristiwa di masa lampau untuk menunjukkan mana yang terjadi lebih dulu. Jangan gunakan 'had + V3' untuk aksi tunggal masa kini.`,
+        trap: `Menggunakan 'had + V3' bersama penanda waktu 'today', 'now', atau 'since' yang mengarah ke masa kini.`,
+        ok: `Tom <u>had lived</u> in New York for ten years before he moved to Boston.`,
+        bad: `Sue <u>had lived</u> in Los Angeles for ten years until now. (until now -> has lived)`
+      },
+      {
+        id: 35, part: 'Part B', domain: 'verbs_passive',
+        title: `Use the Correct Tense with Time Expressions`,
+        formula: `By + [past time] -> had + V3  |  Since / Lately / So far -> has/have + V3  |  In [past year] -> V2`,
+        explain: `Ekspresi waktu menentukan tense secara mutlak: 'ago / last / in 1990' -> V2; 'since / for (selama hingga kini) / lately' -> has/have + V3; 'by the time + V2' -> had + V3.`,
+        trap: `Menggunakan Present Simple setelah kata 'since': "I am here since Monday" (Salah -> have been).`,
+        ok: `We moved to New York in 1980. | By 1990, he <u>had left</u> the country.`,
+        bad: `She <u>works</u> here since two years ago. (since -> has worked)`
+      },
+      {
+        id: 36, part: 'Part B', domain: 'verbs_passive',
+        title: `Use the Correct Tense with Will and Would`,
+        formula: `Present + will + V1  |  Past + would + V1`,
+        explain: `Dalam kalimat majemuk (khususnya reported speech atau klausa harapan/kondisional), klausa utama ber-tense Present berpasangan dengan 'will', sedangkan klausa Past berpasangan dengan 'would'.`,
+        trap: `Menggabungkan kata kerja lampau dengan 'will' atau kata kerja kini dengan 'would'.`,
+        ok: `I know that he <u>will</u> arrive soon. | I knew that he <u>would</u> arrive soon.`,
+        bad: `He said that he <u>will</u> finish the report on Friday. (said past -> would)`
+      },
+      {
+        id: 37, part: 'Part B', domain: 'verbs_passive',
+        title: `Use the Correct Form of the Passive`,
+        formula: `Passive = Be (am/is/are/was/were/been/being) + V3 (+ by Agent)`,
+        explain: `Kalimat pasif wajib memiliki KEDUA unsur: 'be' (yang sesuai tense & jumlah subjek) dan 'V3'. Jika salah satu hilang, kalimat menjadi cacat gramatikal.`,
+        trap: `Hilangnya 'be' atau hilangnya 'V3' (misal memakai V1/V-ing setelah be untuk makna pasif).`,
+        ok: `The portrait <u>was painted</u> by a famous artist.`,
+        bad: `The letter <u>was wrote</u> yesterday. (wrote adalah V2 -> written)`
+      },
+      {
+        id: 38, part: 'Part B', domain: 'verbs_passive',
+        title: `Recognize Active and Passive Meanings`,
+        formula: `Subjek pelaku = Aktif (V / be+Ving)  |  Subjek penerima aksi = Pasif (be+V3)`,
+        explain: `Periksa apakah Subjek melakukan pekerjaan atau menerima pekerjaan. Kata kerja intransitif (happen, occur, arrive, rise, exist) TIDAK bisa dipasifkan!`,
+        trap: `Memakai bentuk aktif untuk subjek benda mati: "The package <s>mailed</s> yesterday" atau mempasifkan kata intransitif "was happened".`,
+        ok: `We mailed the package. | The package <u>was mailed</u> by us.`,
+        bad: `The accident <u>was happened</u> last night. (happen intransitif -> happened)`
+      },
+      // Domain 8: Skills 39-48
+      {
+        id: 39, part: 'Part B', domain: 'noun_pron_adj',
+        title: `Use the Correct Singular or Plural Noun`,
+        formula: `Singular: a, an, one, each, every, single  |  Plural: both, two+, many, several, various, few`,
+        explain: `Kata penentu jumlah (determiners) menuntut kesesuaian bentuk tunggal atau jamak pada kata benda yang mengikutinya.`,
+        trap: `Menulis benda tunggal setelah 'many/several/various' atau benda jamak setelah 'each/every/a'.`,
+        ok: `On the table there were <u>many dishes</u>. | Each <u>student</u> has a desk.`,
+        bad: `He stayed in several <u>hotel</u> during his trip. (several -> hotels)`
+      },
+      {
+        id: 40, part: 'Part B', domain: 'noun_pron_adj',
+        title: `Distinguish Countable and Uncountable Nouns`,
+        formula: `Countable: many, number, few, fewer  |  Uncountable: much, amount, little, less`,
+        explain: `Benda tak terhitung (information, advice, equipment, furniture, news, research, luggage, water, money) TIDAK boleh diberi -s dan TIDAK boleh memakai many/few/fewer/a/an.`,
+        trap: `Menulis "informations", "equipments", "many homework", atau "fewer water".`,
+        ok: `He has <u>little</u> free time and <u>few</u> problems.`,
+        bad: `The laboratory bought <u>many new equipments</u>. (equipment uncountable -> much new equipment)`
+      },
+      {
+        id: 41, part: 'Part B', domain: 'noun_pron_adj',
+        title: `Recognize Irregular Plurals of Nouns`,
+        formula: `man-men · woman-women · child-children · foot-feet · tooth-teeth · mouse-mice · criterion-criteria · datum-data · phenomenon-phenomena · analysis-analyses`,
+        explain: `Banyak kata benda akademik berasal dari bahasa Latin/Yunani yang bentuk jamaknya tidak berakhiran -s (misal: criteria, phenomena, bacteria, alumni, theses, hypotheses).`,
+        trap: `Menulis "criterias", "phenomenons", atau menganggap "criteria" sebagai benda tunggal.`,
+        ok: `These <u>criteria</u> are very strict. | The <u>analyses</u> were completed.`,
+        bad: `Different <u>criterion</u> were used to evaluate the candidate. (criteria)`
+      },
+      {
+        id: 42, part: 'Part B', domain: 'noun_pron_adj',
+        title: `Distinguish the Person from the Thing`,
+        formula: `Person: -er, -or, -ist, -ant, -ian (chemist, musician)  |  Thing/Concept: -y, -ics, -tion (chemistry, music)`,
+        explain: `Written Expression sering menukar kata benda orang dengan kata benda bidang/benda (misal: authorization vs authority, poetry vs poet, accounting vs accountant).`,
+        trap: `Menulis "She is a famous <s>poetry</s>" atau "He studied <s>economist</s>".`,
+        ok: `Ralph Nader is an <u>authorization</u> (Salah!) -> an <u>authority</u> in consumer affairs.`,
+        bad: `She wants to become a <u>music</u> in the orchestra. (seharusnya: musician)`
+      },
+      {
+        id: 43, part: 'Part B', domain: 'noun_pron_adj',
+        title: `Distinguish Subject and Object Pronouns`,
+        formula: `Subject: I, you, he, she, it, we, they  |  Object (after V/Prep): me, you, him, her, it, us, them`,
+        explain: `Gunakan Subject Pronoun sebelum kata kerja dan Object Pronoun setelah kata kerja atau setelah preposisi (between you and me, for us).`,
+        trap: `Kesalahan umum setelah preposisi: "Between you and <s>I</s>" atau "for my friend and <s>I</s>".`,
+        ok: `The secret is between you and <u>me</u>.`,
+        bad: `Him and the girl are going to the movie. (seharusnya: He)`
+      },
+      {
+        id: 44, part: 'Part B', domain: 'noun_pron_adj',
+        title: `Distinguish Possessive Adjectives and Pronouns`,
+        formula: `Poss. Adj (+ Noun): my, your, his, her, its, our, their  |  Poss. Pronoun (tanpa Noun): mine, yours, his, hers, ours, theirs`,
+        explain: `Possessive Adjective wajib diikuti kata benda, sedangkan Possessive Pronoun berdiri sendiri tanpa diikuti kata benda.`,
+        trap: `Menulis "hers book" atau "their" di akhir kalimat tanpa kata benda; serta tertukar "its" (milik) vs "it's" (it is).`,
+        ok: `They lent me <u>their</u> book. | That book is <u>theirs</u>.`,
+        bad: `Each student must bring <u>theirs</u> own laptop. (seharusnya: their)`
+      },
+      {
+        id: 45, part: 'Part B', domain: 'noun_pron_adj',
+        title: `Check Pronoun Reference for Agreement`,
+        formula: `Singular Antecedent -> he/she/it/his/her/its  |  Plural Antecedent -> they/them/their`,
+        explain: `Setiap kata ganti (pronoun) harus cocok jumlahnya dengan kata benda rujukan (antecedent) sebelumnya.`,
+        trap: `Menggunakan 'they/their' untuk merujuk kata benda tunggal (seperti 'a person', 'each student', 'the company').`,
+        ok: `If <u>a person</u> really wants to succeed, <u>he or she</u> must work hard.`,
+        bad: `The cookies are for you, so please take <u>it</u>. (cookies jamak -> them)`
+      },
+      {
+        id: 46, part: 'Part B', domain: 'noun_pron_adj',
+        title: `Use Basic Adjectives and Adverbs Correctly`,
+        formula: `Adjective menerangkan Noun/Pronoun  |  Adverb (-ly) menerangkan Verb, Adjective, atau Adverb lain`,
+        explain: `Adjective menjelaskan kata benda, sedangkan Adverb menjelaskan kata kerja, kata sifat, atau adverb lainnya.`,
+        trap: `Memakai adjective untuk menjelaskan kata kerja ("worked <s>careful</s>") atau adverb untuk menjelaskan benda ("a <s>carefully</s> woman").`,
+        ok: `She is a <u>careful</u> driver; she drives <u>carefully</u>.`,
+        bad: `Although geologists have a <u>clearly</u> understanding... (understanding = noun -> clear)`
+      },
+      {
+        id: 47, part: 'Part B', domain: 'noun_pron_adj',
+        title: `Use Adjectives After Linking Verbs`,
+        formula: `Linking Verbs (be, seem, appear, become, feel, look, smell, sound, taste, prove, remain) + Adjective`,
+        explain: `Kata kerja penghubung (linking verbs) menerangkan keadaan subjek, sehingga harus diikuti Adjective, BUKAN Adverb -ly (kecuali jika verb tersebut memiliki objek dan bermakna aksi).`,
+        trap: `Menulis "She feels <s>badly</s>", "It tastes <s>deliciously</s>", atau "The plan seems <s>well</s>".`,
+        ok: `The soup tastes <u>good</u>. | He looked <u>angry</u> at the news.`,
+        bad: `The newly elected leader appeared <u>nervously</u> on stage. (seharusnya: nervous)`
+      },
+      {
+        id: 48, part: 'Part B', domain: 'noun_pron_adj',
+        title: `Position Adjectives and Adverbs + -ly Adjectives + -ed/-ing Adjectives`,
+        formula: `Adj + Noun (bukan Noun + Adj)  |  Enough setelah Adj (good enough)  |  V-ing (penyebab) vs V-ed (perasaan)`,
+        explain: `1) Di bahasa Inggris, Adjective selalu di depan Noun ("human psychology", bukan "psychology human"). 2) "Enough" diletakkan SETELAH Adjective ("safe enough"), tapi SEBELUM Noun ("enough money"). 3) Kata berakhiran -ly tertentu adalah Adjective (friendly, costly, likely, lively, lonely). 4) -ing = membangkitkan rasa, -ed = merasakan.`,
+        trap: `Terbalik urutan: "enough safe", "psychology human", atau tertukar "interesting" vs "interested".`,
+        ok: `Some underground water is <u>safe enough</u> to drink. | The lecture was <u>boring</u>; I was <u>bored</u>.`,
+        bad: `Some underground water is <u>enough safe</u> to drink. (seharusnya: safe enough)`
+      },
+      // Domain 9: Skills 49-60
+      {
+        id: 49, part: 'Part B', domain: 'usage_dict',
+        title: `Recognize -ly Adjectives (Bukan Adverb)`,
+        formula: `costly, early, friendly, kindly, likely, lively, lonely, manly, daily, weekly, monthly, yearly`,
+        explain: `Tidak semua kata berakhiran -ly adalah Adverb! Daftar kata di atas adalah Adjective murni sehingga tepat digunakan untuk menerangkan Noun.`,
+        trap: `Mengira 'friendly' atau 'costly' salah karena berakhiran -ly saat muncul di depan kata benda.`,
+        ok: `The manager paid for a <u>costly</u> mistake and gave a <u>friendly</u> smile.`,
+        bad: `She talked to us <u>friendly</u>. (Salah untuk adverb -> in a friendly way)`
+      },
+      {
+        id: 50, part: 'Part B', domain: 'usage_dict',
+        title: `Use Predicate Adjectives Correctly`,
+        formula: `Hanya setelah Linking Verb (bukan depan Noun): alike, alive, alone, afraid, asleep, awake`,
+        explain: `Adjective berawalan a- tertentu hanya boleh diletakkan sebagai predikat (setelah linking verb), TIDAK boleh diletakkan tepat di depan kata benda.`,
+        trap: `Menulis "an <s>asleep</s> child" atau "an <s>alive</s> snake" (seharusnya: a sleeping child, a live snake).`,
+        ok: `The two brothers look <u>alike</u>. | The snake is still <u>alive</u>.`,
+        bad: `The <u>alike</u> houses were built in 1920. (seharusnya: similar houses)`
+      },
+      {
+        id: 51, part: 'Part B', domain: 'usage_dict',
+        title: `Use -ed and -ing Adjectives Correctly`,
+        formula: `Noun + -ing = yang menyebabkan rasa (active)  |  Subject + -ed = yang merasakan (passive)`,
+        explain: `Adjective -ing (confusing, exciting, amazing) menjelaskan sifat pemicu, sedangkan -ed (confused, excited, amazed) menjelaskan kondisi perasaan makhluk hidup.`,
+        trap: `Menulis "The students are <s>boring</s>" (berarti siswanya membosankan) padahal maksudnya siswa merasa bosan (bored).`,
+        ok: `The <u>cleaning</u> woman cleaned the <u>broken</u> window.`,
+        bad: `He was very <u>confusing</u> by the complex instructions. (seharusnya: confused)`
+      },
+      {
+        id: 52, part: 'Part B', domain: 'usage_dict',
+        title: `Use Articles with Singular Nouns`,
+        formula: `Singular Countable Noun WAJIB punya determiner: a, an, the, my, this, each, every`,
+        explain: `Kata benda tunggal yang bisa dihitung TIDAK BOLEH muncul telanjang tanpa artikel atau determiner. Sedangkan Plural atau Uncountable Noun boleh tanpa artikel untuk makna umum.`,
+        trap: `Menghilangkan 'a/an/the' sebelum kata benda tunggal: "She bought <s>new car</s>."`,
+        ok: `She is studying in <u>the library</u>. | Dogs are loyal animals.`,
+        bad: `A trip to the island requires <u>passport</u>. (seharusnya: a passport)`
+      },
+      {
+        id: 53, part: 'Part B', domain: 'usage_dict',
+        title: `Distinguish A and An`,
+        formula: `'A' + bunyi konsonan (a university, a European, a one-way)  |  'An' + bunyi vokal (an hour, an MBA, an umbrella)`,
+        explain: `Pemilihan 'a' vs 'an' ditentukan oleh BUNYI awal pengucapan kata berikutnya, bukan huruf tulisannya.`,
+        trap: `Menulis "an university" (dibaca yoo- konsonan -> a university) atau "a hour" (h bisu -> an hour).`,
+        ok: `It took <u>an hour</u> to reach <u>a university</u> campus.`,
+        bad: `He earned <u>a MBA</u> degree from <u>an European</u> school. (an MBA, a European)`
+      },
+      {
+        id: 54, part: 'Part B', domain: 'usage_dict',
+        title: `Make Articles Agree with Nouns`,
+        formula: `A / An HANYA untuk Singular Countable Noun! Jangan pakai 'a/an' sebelum Plural atau Uncountable`,
+        explain: `Artikel tak tentu 'a/an' bermakna 'satu', sehingga mustahil dipasangkan dengan kata benda jamak (books) atau tak terhitung (advice, water, money).`,
+        trap: `Menulis "a good advices", "an important informations", atau "a new shoes".`,
+        ok: `He gave me <u>some</u> good advice. | She bought <u>a</u> new car.`,
+        bad: `They saw <u>a</u> various birds in the forest. (various birds jamak -> hapus 'a')`
+      },
+      {
+        id: 55, part: 'Part B', domain: 'usage_dict',
+        title: `Distinguish Specific and General Ideas`,
+        formula: `'The' = spesifik/unik/sudah disebut  |  'A/An' atau tanpa artikel (plural/uncount) = umum/belum spesifik`,
+        explain: `Gunakan 'the' ketika pembicara dan pembaca tahu persis benda mana yang dimaksud (atau unik: the sun, the Earth, superlative, bilangan ordinal: the first).`,
+        trap: `Menggunakan 'a' untuk sesuatu yang unik/superlatif, atau memakai 'the' untuk generalisasi jamak yang tidak perlu.`,
+        ok: `<u>The</u> tallest building in the city was built in <u>the</u> nineteenth century.`,
+        bad: `Bob is <u>a</u> tallest boy in his class. (seharusnya: the tallest)`
+      },
+      {
+        id: 56, part: 'Part B', domain: 'usage_dict',
+        title: `Recognize Incorrect Prepositions`,
+        formula: `Hafalkan pasangan Preposisi + Kata Kerja / Kata Sifat (lihat Kamus Grammar Bab 2)`,
+        explain: `Bahasa Inggris memiliki kolokasi preposisi baku yang tidak bisa diterjemahkan harfiah dari bahasa Indonesia (misal: based ON bukan based in; depend ON bukan depend of; different FROM; consist OF).`,
+        trap: `Tertukar preposisi: "The economy is based <s>in</s> forests" atau "similar <s>with</s>".`,
+        ok: `The economy of Maine is based <u>on</u> its forests.`,
+        bad: `She is capable <u>to</u> solve the problem. (capable of solving)`
+      },
+      {
+        id: 57, part: 'Part B', domain: 'usage_dict',
+        title: `Recognize When Prepositions Have Been Omitted`,
+        formula: `listen TO, wait FOR, look AT, agree WITH, depend ON, apply FOR, consist OF`,
+        explain: `Sebaliknya dari Skill 56, beberapa kata kerja intransitif wajib diikuti preposisi sebelum objeknya. Menghilangkan preposisi tersebut adalah jebakan khas Written Expression.`,
+        trap: `Menulis "Can you wait <s>me</s>?" (kurang 'for') atau "explain <s>me</s>" (explain to me).`,
+        ok: `Let me plan <u>for</u> the meeting and listen <u>to</u> your feedback.`,
+        bad: `The committee agreed <u>the proposal</u> immediately. (agreed on/to the proposal)`
+      },
+      {
+        id: 58, part: 'Part B', domain: 'usage_dict',
+        title: `Distinguish Make and Do`,
+        formula: `Make = mencipta/membuat sesuatu (mistake, decision, plan, money, progress)  |  Do = aktivitas/tugas (homework, research, business, a favor)`,
+        explain: `Make berfokus pada hasil/produk baru atau keputusan, sedangkan Do berfokus pada tindakan, pekerjaan, atau tugas umum.`,
+        trap: `Menulis "do a mistake" atau "make the homework" atau "make research".`,
+        ok: `She <u>did</u> extensive research before she <u>made</u> her final decision.`,
+        bad: `The student <u>made</u> his homework before dinner. (seharusnya: did)`
+      },
+      {
+        id: 59, part: 'Part B', domain: 'usage_dict',
+        title: `Distinguish Like, Alike, Unlike, and Dislike`,
+        formula: `Like/Unlike (Prep) + Noun  |  Alike (Predicate Adj) di akhir  |  Dislike (Verb) = tidak suka`,
+        explain: `1) Like dan Unlike adalah preposisi (diletakkan sebelum Noun/Pronoun). 2) Alike adalah kata sifat predikat (selalu di akhir klausa setelah linking verb). 3) Unlike bermakna 'berbeda dengan', sedangkan Dislike adalah kata kerja 'tidak menyukai'.`,
+        trap: `Memakai 'alike' sebelum kata benda atau memakai 'dislike' sebagai preposisi pembanding.`,
+        ok: `<u>Unlike</u> his brother, Tom is tall. | The two cars are <u>alike</u>.`,
+        bad: `The weather in May is <u>alike</u> the weather in June. (seharusnya: like)`
+      },
+      {
+        id: 60, part: 'Part B', domain: 'usage_dict',
+        title: `Distinguish Other, Another, Others & Word Forms / Redundancy`,
+        formula: `Another + Singular  |  Other + Plural/Uncountable  |  Others/The others = Pronoun (tanpa Noun)`,
+        explain: `Another berarti 'satu lagi yang tak tentu' (+ benda tunggal). Other berarti 'lain' (+ benda jamak/tak terhitung). Others tidak pernah diikuti kata benda. Selain itu, periksa bentuk kata (Word Form: Noun vs Verb vs Adj vs Adv) dan hindari kata mubazir (redundancy: return back, repeat again).`,
+        trap: `Menulis "another books", "others students", atau memakai kata benda untuk posisi kata kerja/sifat (live vs life).`,
+        ok: `All forms of <u>life</u> need water. | Please bring <u>another</u> pen and some <u>other</u> books.`,
+        bad: `Waste removal is essential to all forms of <u>live</u>. (seharusnya: life)`
+      }
+    ];
+
+    // =========================================================================
+    // 2. DATA: RICH GRAMMAR DICTIONARY (5 CHAPTERS)
+    // =========================================================================
+    const DICT_DATA = {
+      irregular: [
+        { v1: 'arise', v2: 'arose', v3: 'arisen', meaning: 'muncul / timbul', note: 'Intransitif (tidak dipasifkan)' },
+        { v1: 'awake', v2: 'awoke', v3: 'awoken', meaning: 'bangun', note: 'Jangan tertukar dengan predicate adj awake' },
+        { v1: 'bear', v2: 'bore', v3: 'borne / born', meaning: 'menanggung / melahirkan', note: 'was born (lahir)' },
+        { v1: 'beat', v2: 'beat', v3: 'beaten', meaning: 'mengalahkan / memukul', note: 'V1 dan V2 sama' },
+        { v1: 'become', v2: 'became', v3: 'become', meaning: 'menjadi', note: 'Linking verb (+ Adjective/Noun)' },
+        { v1: 'begin', v2: 'began', v3: 'begun', meaning: 'mulai', note: 'Jebakan umum: has began (salah -> begun)' },
+        { v1: 'bend', v2: 'bent', v3: 'bent', meaning: 'membengkokkan', note: 'V2 dan V3 sama' },
+        { v1: 'bet', v2: 'bet', v3: 'bet', meaning: 'bertaruh', note: 'Ketiga bentuk identik' },
+        { v1: 'bite', v2: 'bit', v3: 'bitten', meaning: 'menggigit', note: 'V3 pakai -en' },
+        { v1: 'blow', v2: 'blew', v3: 'blown', meaning: 'meniup', note: 'Sering diuji di passive: was blown' },
+        { v1: 'break', v2: 'broke', v3: 'broken', meaning: 'memecahkan / rusak', note: 'broken juga bisa jadi Adj' },
+        { v1: 'bring', v2: 'brought', v3: 'brought', meaning: 'membawa', note: 'Jangan tertukar dengan buy -> bought' },
+        { v1: 'build', v2: 'built', v3: 'built', meaning: 'membangun', note: 'Bentuk pasif: was built' },
+        { v1: 'burst', v2: 'burst', v3: 'burst', meaning: 'meledak / pecah', note: 'Tidak ada bentuk bursted' },
+        { v1: 'choose', v2: 'chose', v3: 'chosen', meaning: 'memilih', note: 'Noun-nya: choice' },
+        { v1: 'come', v2: 'came', v3: 'come', meaning: 'datang', note: 'V1 dan V3 sama' },
+        { v1: 'cost', v2: 'cost', v3: 'cost', meaning: 'berharga / berbiaya', note: 'Tidak ada costed untuk harga' },
+        { v1: 'cut', v2: 'cut', v3: 'cut', meaning: 'memotong', note: 'Ketiga bentuk identik' },
+        { v1: 'do', v2: 'did', v3: 'done', meaning: 'melakukan', note: 'Wajib untuk inversi tanpa aux' },
+        { v1: 'draw', v2: 'drew', v3: 'drawn', meaning: 'menggambar / menarik', note: 'drawn (V3)' },
+        { v1: 'drink', v2: 'drank', v3: 'drunk', meaning: 'minum', note: 'Jebakan: have drank (salah -> drunk)' },
+        { v1: 'drive', v2: 'drove', v3: 'driven', meaning: 'mengemudi', note: 'Sering dalam frasa: driven by' },
+        { v1: 'eat', v2: 'ate', v3: 'eaten', meaning: 'makan', note: 'V3 = eaten' },
+        { v1: 'fall', v2: 'fell', v3: 'fallen', meaning: 'jatuh', note: 'Intransitif; bedakan dengan fell-felled (menebang)' },
+        { v1: 'feel', v2: 'felt', v3: 'felt', meaning: 'merasa', note: 'Linking verb (+ Adjective)' },
+        { v1: 'find', v2: 'found', v3: 'found', meaning: 'menemukan', note: 'Bedakan dengan found-founded-founded (mendirikan!)' },
+        { v1: 'fly', v2: 'flew', v3: 'flown', meaning: 'terbang', note: 'V3 = flown' },
+        { v1: 'forbid', v2: 'forbade', v3: 'forbidden', meaning: 'melarang', note: 'forbidden + to V1' },
+        { v1: 'forget', v2: 'forgot', v3: 'forgotten', meaning: 'lupa', note: 'V3 = forgotten' },
+        { v1: 'freeze', v2: 'froze', v3: 'frozen', meaning: 'membeku', note: 'frozen food (Adj)' },
+        { v1: 'give', v2: 'gave', v3: 'given', meaning: 'memberi', note: 'given (V3) sering untuk reduced passive' },
+        { v1: 'go', v2: 'went', v3: 'gone', meaning: 'pergi', note: 'has gone (bukan has went)' },
+        { v1: 'grow', v2: 'grew', v3: 'grown', meaning: 'tumbuh / menanam', note: 'Linking verb jika bermakna menjadi' },
+        { v1: 'know', v2: 'knew', v3: 'known', meaning: 'mengetahui', note: 'known for / known as' },
+        { v1: 'lay', v2: 'laid', v3: 'laid', meaning: 'meletakkan (+ Objek)', note: 'Transitif! Wajib ada objek' },
+        { v1: 'lie', v2: 'lay', v3: 'lain', meaning: 'berbaring / terletak', note: 'Intransitif! Tanpa objek (beda dgn lie-lied = bohong)' },
+        { v1: 'rise', v2: 'rose', v3: 'risen', meaning: 'naik / terbit', note: 'Intransitif! Tanpa objek' },
+        { v1: 'run', v2: 'ran', v3: 'run', meaning: 'berlari / mengelola', note: 'V1 dan V3 sama' },
+        { v1: 'see', v2: 'saw', v3: 'seen', meaning: 'melihat', note: 'has seen (bukan has saw)' },
+        { v1: 'seek', v2: 'sought', v3: 'sought', meaning: 'mencari', note: 'Sering muncul di teks formal' },
+        { v1: 'set', v2: 'set', v3: 'set', meaning: 'menetapkan / mengatur', note: 'Ketiga bentuk identik' },
+        { v1: 'shake', v2: 'shook', v3: 'shaken', meaning: 'mengguncang', note: 'V3 = shaken' },
+        { v1: 'shrink', v2: 'shrank', v3: 'shrunk', meaning: 'menyusut', note: 'Jebakan vokal a/u' },
+        { v1: 'speak', v2: 'spoke', v3: 'spoken', meaning: 'berbicara', note: 'spoken English' },
+        { v1: 'write', v2: 'wrote', v3: 'written', meaning: 'menulis', note: 'written expression' }
+      ],
+      prepositions: [
+        { phrase: 'according to', meaning: 'menurut', example: `According to the report, sales rose.` },
+        { phrase: 'accused of', meaning: 'dituduh atas', example: `He was accused of negligence.` },
+        { phrase: 'accustomed to (+ V-ing/N)', meaning: 'terbiasa dengan', example: `She is accustomed to working late.` },
+        { phrase: 'afraid of', meaning: 'takut pada', example: `Many people are afraid of heights.` },
+        { phrase: 'agree with (person) / on (topic)', meaning: 'setuju dengan / tentang', example: `They agreed on the new schedule.` },
+        { phrase: 'apologize to (sb) for (sth)', meaning: 'meminta maaf atas', example: `He apologized for the delay.` },
+        { phrase: 'apply for (job) / to (univ)', meaning: 'melamar / mendaftar ke', example: `She applied for a scholarship.` },
+        { phrase: 'approve of', meaning: 'menyetujui', example: `The board approved of the budget.` },
+        { phrase: 'aware of', meaning: 'sadar akan', example: `Are you aware of the risks?` },
+        { phrase: 'based on', meaning: 'berdasarkan', example: `The economy is based on agriculture.` },
+        { phrase: 'capable of (+ V-ing)', meaning: 'mampu melakukan', example: `The system is capable of storing data.` },
+        { phrase: 'committed to (+ V-ing/N)', meaning: 'berkomitmen pada', example: `They are committed to improving quality.` },
+        { phrase: 'compare to / with', meaning: 'membandingkan dengan', example: `Compared with last year, profit grew.` },
+        { phrase: 'consist of (bukan passive!)', meaning: 'terdiri dari', example: `The test consists of three sections.` },
+        { phrase: 'contribute to (+ V-ing/N)', meaning: 'berkontribusi pada', example: `Pollution contributes to climate change.` },
+        { phrase: 'depend on / rely on', meaning: 'bergantung pada', example: `Success depends on consistent effort.` },
+        { phrase: 'different from', meaning: 'berbeda dari', example: `This model is different from the old one.` },
+        { phrase: 'devoted to (+ V-ing/N)', meaning: 'diabdikan untuk', example: `A chapter devoted to syntax.` },
+        { phrase: 'famous for / known for', meaning: 'terkenal karena', example: `Bali is famous for its beaches.` },
+        { phrase: 'fond of', meaning: 'gemar akan', example: `She is very fond of classical music.` },
+        { phrase: 'in spite of / despite (tanpa of)', meaning: 'meskipun (+ Noun)', example: `Despite the rain, they played.` },
+        { phrase: 'insist on (+ V-ing/N)', meaning: 'bersikeras pada', example: `He insisted on paying the bill.` },
+        { phrase: 'interested in', meaning: 'tertarik pada', example: `Students are interested in astronomy.` },
+        { phrase: 'look forward to (+ V-ing/N)', meaning: 'menantikan', example: `I look forward to hearing from you.` },
+        { phrase: 'object to (+ V-ing/N)', meaning: 'keberatan terhadap', example: `Residents objected to building the mall.` },
+        { phrase: 'participate in', meaning: 'berpartisipasi dalam', example: `Over 200 athletes participated in the event.` },
+        { phrase: 'prevent (sb) from (+ V-ing)', meaning: 'mencegah dari', example: `Laws prevent factories from dumping waste.` },
+        { phrase: 'responsible for', meaning: 'bertanggung jawab atas', example: `Who is responsible for this project?` },
+        { phrase: 'result in (akibat) / from (sebab)', meaning: 'mengakibatkan / berasal dari', example: `Stress can result in illness.` },
+        { phrase: 'similar to', meaning: 'mirip dengan', example: `His theory is similar to yours.` },
+        { phrase: 'succeed in (+ V-ing)', meaning: 'berhasil dalam', example: `She succeeded in solving the puzzle.` },
+        { phrase: 'suffer from', meaning: 'menderita akibat', example: `Many cities suffer from traffic congestion.` }
+      ],
+      wordforms: [
+        { root: 'analyze', noun: 'analysis / analyst', verb: 'analyze', adj: 'analytical', adv: 'analytically' },
+        { root: 'apply', noun: 'application / applicant', verb: 'apply', adj: 'applicable', adv: 'applicably' },
+        { root: 'benefit', noun: 'benefit', verb: 'benefit', adj: 'beneficial', adv: 'beneficially' },
+        { root: 'compete', noun: 'competition / competitor', verb: 'compete', adj: 'competitive', adv: 'competitively' },
+        { root: 'create', noun: 'creation / creativity / creator', verb: 'create', adj: 'creative', adv: 'creatively' },
+        { root: 'decide', noun: 'decision', verb: 'decide', adj: 'decisive', adv: 'decisively' },
+        { root: 'depend', noun: 'dependence', verb: 'depend', adj: 'dependent', adv: 'dependently' },
+        { root: 'differ', noun: 'difference', verb: 'differ', adj: 'different', adv: 'differently' },
+        { root: 'economy', noun: 'economy / economist', verb: 'economize', adj: 'economic / economical', adv: 'economically' },
+        { root: 'effect', noun: 'effect / effectiveness', verb: 'effect', adj: 'effective', adv: 'effectively' },
+        { root: 'electric', noun: 'electricity / electrician', verb: 'electrify', adj: 'electric / electrical', adv: 'electrically' },
+        { root: 'excel', noun: 'excellence', verb: 'excel', adj: 'excellent', adv: 'excellently' },
+        { root: 'exist', noun: 'existence', verb: 'exist', adj: 'existent / existing', adv: '-' },
+        { root: 'history', noun: 'history / historian', verb: '-', adj: 'historical / historic', adv: 'historically' },
+        { root: 'industry', noun: 'industry / industrialist', verb: 'industrialize', adj: 'industrial / industrious', adv: 'industrially' },
+        { root: 'inform', noun: 'information', verb: 'inform', adj: 'informative', adv: 'informatively' },
+        { root: 'live', noun: 'life (pl: lives)', verb: 'live', adj: 'live / lively / alive', adv: '-' },
+        { root: 'manage', noun: 'management / manager', verb: 'manage', adj: 'manageable', adv: '-' },
+        { root: 'nature', noun: 'nature / naturalist', verb: 'naturalize', adj: 'natural', adv: 'naturally' },
+        { root: 'origin', noun: 'origin', verb: 'originate', adj: 'original', adv: 'originally' },
+        { root: 'produce', noun: 'product / production / producer', verb: 'produce', adj: 'productive', adv: 'productively' },
+        { root: 'science', noun: 'science / scientist', verb: '-', adj: 'scientific', adv: 'scientifically' },
+        { root: 'signify', noun: 'significance', verb: 'signify', adj: 'significant', adv: 'significantly' },
+        { root: 'succeed', noun: 'success', verb: 'succeed', adj: 'successful', adv: 'successfully' },
+        { root: 'vary', noun: 'variety / variation', verb: 'vary', adj: 'various / variable', adv: 'variously' }
+      ],
+      confusing: [
+        { pair: 'affect (V) vs effect (N)', rule: `Affect = kata kerja (mempengaruhi). Effect = kata benda (dampak/efek).`, example: `Stress affects health. / Stress has an effect on health.` },
+        { pair: 'almost (Adv) vs most (Adj/Pron)', rule: `Almost = hampir (+ all/every/always). Most = sebagian besar (+ Noun / of the).`, example: `Almost all students passed. / Most students passed.` },
+        { pair: 'already (sudah) vs all ready (siap semua)', rule: `Already untuk waktu selesai; all ready berarti semuanya siap.`, example: `He has already left. / The team is all ready.` },
+        { pair: 'another vs other vs others', rule: `Another + singular; Other + plural/uncount; Others berdiri sendiri tanpa noun.`, example: `Give me another book / other books / the others.` },
+        { pair: 'as vs like', rule: `Like (Prep) + Noun (kemiripan). As (Conj) + S+V atau jabatan/fungsi nyata.`, example: `He works like a machine. / He works as a doctor.` },
+        { pair: 'because (Conj) vs because of (Prep)', rule: `Because + S + V; Because of + Noun Phrase.`, example: `Because it rained / Because of the rain.` },
+        { pair: 'beside (di samping) vs besides (selain)', rule: `Beside = lokasi fisik; Besides = tambahan / selain itu.`, example: `Sit beside me. / Besides English, he speaks French.` },
+        { pair: 'between (2) vs among (3+)', rule: `Between untuk 2 pihak (atau hubungan 1-ke-1 yg jelas); Among untuk kelompok 3 atau lebih.`, example: `Between you and me. / Among the fifty participants.` },
+        { pair: 'despite vs in spite of vs although', rule: `Despite (tanpa of!) & In spite of + Noun; Although / Even though + S + V.`, example: `Despite the cold, she went out. / Although it was cold...` },
+        { pair: 'economic (ekonomi) vs economical (hemat)', rule: `Economic terkait ilmu/sistem ekonomi; Economical berarti irit/hemat biaya.`, example: `Economic growth. / An economical car.` },
+        { pair: 'few / a few vs little / a little', rule: `Few/a few + Countable Plural; Little/a little + Uncountable. 'A' berarti cukup, tanpa 'a' berarti sangat sedikit/kurang.`, example: `Few people came (hampir tak ada). / A few people came (beberapa).` },
+        { pair: 'hard (keras/sulit) vs hardly (hampir tidak)', rule: `Hardly bermakna negatif! Jangan gunakan bersama kata negatif lain (not/never).`, example: `She works hard. / She hardly sleeps (hampir tak pernah tidur).` },
+        { pair: 'its (milik) vs it\'s (it is / it has)', rule: `Its adalah possessive adjective tanpa apostrof; It's adalah singkatan it is / it has.`, example: `The cat licked its paw. / It's raining today.` },
+        { pair: 'lay (meletakkan) vs lie (berbaring)', rule: `Lay-laid-laid wajib objek; Lie-lay-lain tanpa objek.`, example: `Lay the book down. / Lie down on the sofa.` },
+        { pair: 'many / number vs much / amount', rule: `Many & a number of + Plural Noun; Much & an amount of + Uncountable Noun.`, example: `A large number of cars. / A large amount of traffic.` },
+        { pair: 'no sooner...than vs hardly...when', rule: `Pasangan mutlak: No sooner ... than; Hardly / Scarcely ... when.`, example: `No sooner had he arrived than it rained.` },
+        { pair: 'number of + Plural V vs THE number of + Singular V', rule: `A number of = banyak (Verb jamak); The number of = jumlahnya (Verb tunggal).`, example: `A number of students ARE here. / The number of students IS 30.` },
+        { pair: 'percent (angka) vs percentage (umum)', rule: `Percent mengikuti angka (10 percent); Percentage tidak memakai angka di depannya.`, example: `Twenty percent of the budget. / A high percentage of voters.` },
+        { pair: 'raise (menaikkan + obj) vs rise (naik, tdk obj)', rule: `Raise-raised-raised (transitif); Rise-rose-risen (intransitif).`, example: `They raised the flag. / The sun rises in the east.` },
+        { pair: 'so...that vs such...that', rule: `So + Adj/Adv + that; Such + (a/an) + Adj + Noun + that.`, example: `It was so hot that... / It was such a hot day that...` }
+      ],
+      formulas: [
+        { code: 'R-01', title: 'Kerangka Dasar Kalimat Tunggal', formula: `1 Subject + 1 Finite Verb (Coret Frasa Preposisi & Appositive)` },
+        { code: 'R-02', title: 'Aturan Jumlah Konektor & Verb', formula: `Jumlah Verb = Jumlah Konektor + 1 (Contoh: 1 konektor -> 2 klausa / 2 verb)` },
+        { code: 'R-03', title: 'Participle vs Verb Utama', formula: `V-ing tanpa be = Adj Aktif · V3 tanpa be/have = Adj Pasif` },
+        { code: 'R-04', title: 'Urutan Noun Clause Pernyataan', formula: `Q-Word + S + V (DILARANG membalik Aux + S di dalam kalimat berita)` },
+        { code: 'R-05', title: 'Syarat Reduced Adverb Clause', formula: `Subjek setelah koma HARUS sama dengan pelaku klausa ringkas` },
+        { code: 'R-06', title: 'Inversi Ekspresi Negatif Awal', formula: `Never/Rarely/Not only/Not until/Little + Aux (do/does/did/have/modal) + S + V` },
+        { code: 'R-07', title: 'Inversi Pengandaian Tanpa If', formula: `Had + S + V3 | Were + S + ... | Should + S + V1` },
+        { code: 'R-08', title: 'Preposisi Penghalang Subjek', formula: `along with, together with, as well as, in addition to -> TIDAK menjamakkan Subjek!` },
+        { code: 'R-09', title: 'Subject-Verb Indefinite Pronouns', formula: `Each, Every, Everyone, Everything, Neither, Either, The number of -> Singular Verb` },
+        { code: 'R-10', title: 'Paired Conjunctions Wajib Sejajar', formula: `both...and | either...or | neither...nor | not only...but also` },
+        { code: 'R-11', title: 'Double Comparative (Semakin...)', formula: `The + Comparative + (S+V), the + Comparative + (S+V)` },
+        { code: 'R-12', title: 'Rantai Kata Kerja Wajib', formula: `Have + V3 | Be + V-ing/V3 | Modal + V1 | Linking Verb + Adjective` },
+        { code: 'R-13', title: 'Posisi Word Order Jebakan', formula: `Adjective + Noun | Adjective + Enough | Enough + Noun` },
+        { code: 'R-14', title: 'Penanda Kelas Kata (Suffix)', formula: `Noun: -tion/-ment/-ity/-ness | Adj: -ive/-ous/-al/-ic/-able | Adv: -ly | Verb: -ize/-ify/-ate` },
+        { code: 'R-15', title: 'Artikel & Benda Tak Terhitung', formula: `Uncountable (information, advice, equipment, research, news) = NO -s, NO a/an, Singular Verb` }
+      ]
+    };
+
+    // =========================================================================
+    // 3. DATA: 50 INTERACTIVE PRACTICE QUESTIONS (25 PART A + 25 PART B)
+    // =========================================================================
+    const QUESTIONS = [
+      // --- PART A (1-25) ---
+      {
+        id: 1, type: 'Part A', skill: 1, level: 'Dasar',
+        stem: `_____ was backed up for miles on the freeway due to the heavy morning fog.`,
+        options: [`Yesterday`, `In the morning`, `Traffic`, `Cars`],
+        ans: 2,
+        exp: `Kalimat membutuhkan Subjek tunggal karena kata kerja utamanya adalah "was backed up" (tunggal). "Traffic" adalah uncountable noun tunggal yang tepat. "Cars" jamak (butuh were), sedangkan A dan B hanyalah keterangan waktu.`
+      },
+      {
+        id: 2, type: 'Part A', skill: 3, level: 'Dasar',
+        stem: `The North Platte River, _____ from Wyoming into Nebraska, was once an important route for pioneers.`,
+        options: [`it flowed`, `flows`, `flowing`, `with flowing water`],
+        ans: 2,
+        exp: `Kalimat sudah punya Subjek (The North Platte River) dan Verb utama (was). Bagian di antara dua koma adalah penjelas aktif (participial phrase / reduced adjective clause), sehingga dibutuhkan present participle "flowing". Pilihan A dan B menciptakan double verb.`
+      },
+      {
+        id: 3, type: 'Part A', skill: 3, level: 'Dasar',
+        stem: `_____, George, is attending the lecture on quantum mechanics this afternoon.`,
+        options: [`Right now`, `Happily`, `Because of the time`, `My friend`],
+        ans: 3,
+        exp: `Di awal kalimat sebelum koma terdapat slot untuk Subjek atau Appositive. Karena "George" diapit koma sebagai appositive, kalimat membutuhkan Subjek frasa benda: "My friend".`
+      },
+      {
+        id: 4, type: 'Part A', skill: 4, level: 'Dasar',
+        stem: `The child _____ playing in the yard with a small wooden train is my son.`,
+        options: [`now`, `is`, `he`, `was`],
+        ans: 0,
+        exp: `Kalimat sudah lengkap memiliki Subjek (The child) dan Verb utama (is). Kata "playing" di sini adalah present participle (adjective aktif), bukan verb. Maka jangan tambahkan "is", "was", atau subjek ganda "he". Kata keterangan "now" tepat.`
+      },
+      {
+        id: 5, type: 'Part A', skill: 5, level: 'Dasar',
+        stem: `The packages _____ at the main post office yesterday will arrive on Monday morning.`,
+        options: [`were mailed`, `mailing`, `mailed`, `they were mailed`],
+        ans: 2,
+        exp: `Verb utama kalimat ini adalah "will arrive". Maka di belakang "The packages" kita butuh Past Participle (V3) bermakna pasif ("yang dikirimkan"), yaitu "mailed". Pilihan A membuat dua verb tanpa konektor.`
+      },
+      {
+        id: 6, type: 'Part A', skill: 6, level: 'Dasar',
+        stem: `A power failure occurred, _____ the lamps went out across the entire neighborhood.`,
+        options: [`then`, `so`, `later`, `next`],
+        ans: 1,
+        exp: `Ada dua klausa lengkap ("A power failure occurred" dan "the lamps went out") dipisahkan koma. Kita wajib memakai coordinate connector (FANBOYS), yaitu "so" (sehingga). "Then/later/next" adalah adverb, bukan konektor.`
+      },
+      {
+        id: 7, type: 'Part A', skill: 8, level: 'Dasar',
+        stem: `_____ they are tropical birds, parrots can live in temperate or even cold climates.`,
+        options: [`Despite`, `Even though`, `Nevertheless`, `But`],
+        ans: 1,
+        exp: `Bagian pertama berupa klausa lengkap (they are tropical birds). "Despite" hanya diikuti frasa benda; "Nevertheless" dan "But" tidak mengawali kalimat kontras dua klausa dengan koma seperti ini. "Even though" (Meskipun) tepat.`
+      },
+      {
+        id: 8, type: 'Part A', skill: 7, level: 'Dasar',
+        stem: `Small sailboats can easily capsize _____ they are not handled carefully in strong winds.`,
+        options: [`but`, `which`, `if`, `so`],
+        ans: 2,
+        exp: `Hubungan logis antara dua klausa adalah syarat (conditional): perahu layar mudah terbalik JIKA tidak ditangani hati-hati -> "if".`
+      },
+      {
+        id: 9, type: 'Part A', skill: 9, level: 'Menengah',
+        stem: `In order to grow vegetables properly, gardeners must know _____.`,
+        options: [`what the requirements for each vegetable are`, `that the requirements for each vegetable`, `what are each vegetable's requirements`, `that is required by each vegetable`],
+        ans: 0,
+        exp: `Objek dari kata kerja "know" adalah Noun Clause. Dalam pernyataan (bukan pertanyaan), urutan Noun Clause wajib: Connector + Subject + Verb ("what + the requirements... + are"). Pilihan C salah karena terinversi ("what are...").`
+      },
+      {
+        id: 10, type: 'Part A', skill: 9, level: 'Menengah',
+        stem: `For many years people have wondered _____ elsewhere in the universe.`,
+        options: [`that life`, `life which`, `whether life`, `life as it`],
+        ans: 2,
+        exp: `Kata kerja "wondered" (bertanya-tanya) cocok dengan konektor noun clause ketidakpastian "whether" (apakah) + Subject "life" + Verb "exists".`
+      },
+      {
+        id: 11, type: 'Part A', skill: 10, level: 'Menengah',
+        stem: `_____ was on television made me angry because it ignored the core facts.`,
+        options: [`It`, `The story`, `What`, `When`],
+        ans: 2,
+        exp: `Ada dua kata kerja ("was" dan "made"). Maka diperlukan 1 konektor yang sekaligus bisa menjadi subjek untuk "was", dan keseluruhan klausa menjadi subjek bagi "made". "What" (= the thing that) memenuhi fungsi ganda ini.`
+      },
+      {
+        id: 12, type: 'Part A', skill: 11, level: 'Menengah',
+        stem: `The gift _____ selected for the bride was rather expensive.`,
+        options: [`because`, `was`, `since`, `which we`],
+        ans: 3,
+        exp: `"The gift" adalah subjek untuk verb utama "was". "Selected" membutuhkan pelaku + konektor adjective clause: "which we" (yang kami pilih).`
+      },
+      {
+        id: 13, type: 'Part A', skill: 12, level: 'Menengah',
+        stem: `It is traditionally assumed _____ designed for mass audiences avoids controversial themes.`,
+        options: [`that mass media content is`, `mass media content`, `that is mass media content`, `mass media content that`],
+        ans: 0,
+        exp: `Struktur "It is assumed..." diikuti noun clause objek dengan konektor "that" + Subject "mass media content" + "is" (membentuk pasif "is designed"). Tanpa "that", dua klausa tidak tersambung.`
+      },
+      {
+        id: 14, type: 'Part A', skill: 13, level: 'Menengah',
+        stem: `_____, Sarah rarely misses a basketball shot during tournament finals.`,
+        options: [`An excellent basketball player`, `An excellent basketball player is`, `Sarah is an excellent basketball player`, `Her excellent basketball play`],
+        ans: 0,
+        exp: `Klausa utama sudah lengkap: "Sarah rarely misses...". Maka bagian sebelum koma harus berupa Appositive tanpa verb ("An excellent basketball player"). Pilihan B dan C menambahkan verb tanpa konektor.`
+      },
+      {
+        id: 15, type: 'Part A', skill: 14, level: 'Lanjut',
+        stem: `When _____ to the public next month, the new museum wing will display ancient artifacts.`,
+        options: [`opening`, `it opened`, `opened`, `to open`],
+        ans: 2,
+        exp: `Ini adalah Reduced Adverb Clause (asalnya: "When it is opened to the public..."). Karena subjek utamanya "the new museum wing" bersifat pasif (dibuka, bukan membuka), ringkasannya wajib V3: "opened".`
+      },
+      {
+        id: 16, type: 'Part A', skill: 16, level: 'Lanjut',
+        stem: `Around the corner from the main library _____ that sells rare manuscripts.`,
+        options: [`a small shop is`, `is a small shop`, `there is a small shop`, `where a small shop`],
+        ans: 1,
+        exp: `Keterangan tempat wajib di awal kalimat ("Around the corner from the main library") memicu Inversi Place Expression: Place + Verb + Subject -> "is a small shop".`
+      },
+      {
+        id: 17, type: 'Part A', skill: 17, level: 'Lanjut',
+        stem: `Not until the early nineteenth century _____ to measure ocean currents systematically.`,
+        options: [`scientists began`, `did scientists begin`, `when scientists began`, `were scientists begin`],
+        ans: 1,
+        exp: `Ekspresi negatif pembatas "Not until..." di awal kalimat memicu inversi pada klausa utama (Aux + Subject + V1). Karena lampau tanpa aux lain, pakai "did scientists begin".`
+      },
+      {
+        id: 18, type: 'Part A', skill: 17, level: 'Lanjut',
+        stem: `Seldom _____ such a rapid shift in public opinion over an environmental policy.`,
+        options: [`political analysts have seen`, `have political analysts seen`, `political analysts saw`, `saw political analysts`],
+        ans: 1,
+        exp: `Kata negatif "Seldom" di awal kalimat mewajibkan inversi: Aux + Subject + Verb -> "have political analysts seen".`
+      },
+      {
+        id: 19, type: 'Part A', skill: 18, level: 'Lanjut',
+        stem: `_____ the safety protocols been followed, the laboratory accident could have been prevented.`,
+        options: [`If`, `Had`, `Were`, `Should`],
+        ans: 1,
+        exp: `Ini adalah Conditional Tipe 3 yang diinversi (tanpa 'if') karena terdapat V3 ("been followed") dan klausa utama memakai "could have been prevented". Rumus: Had + Subject + V3 -> "Had".`
+      },
+      {
+        id: 20, type: 'Part A', skill: 18, level: 'Lanjut',
+        stem: `_____ to accept the fellowship, Maria would have to relocate to Geneva for two years.`,
+        options: [`If were she`, `Were she`, `She were`, `Was she`],
+        ans: 1,
+        exp: `Conditional Tipe 2 tanpa 'if' (Skill 18) menggunakan pola inversi: Were + Subject + to V1 -> "Were she to accept". Pilihan A salah karena menggabungkan "If" dengan urutan inversi ("If were she"); C dan D tidak memiliki konektor "if" maupun struktur inversi.`
+      },
+      {
+        id: 21, type: 'Part A', skill: 2, level: 'Dasar',
+        stem: `_____ the United States, the general movement of air masses is from west to east.`,
+        options: [`Across`, `To cross`, `They cross`, `It's across`],
+        ans: 0,
+        exp: `Klausa utama sudah lengkap ("the general movement ... is ..."). Maka bagian awal sebelum koma hanyalah frasa preposisi penunjuk wilayah: "Across" (Di seluruh).`
+      },
+      {
+        id: 22, type: 'Part A', skill: 25, level: 'Menengah',
+        stem: `Neither the director nor the assistant producers _____ satisfied with the final cut of the film.`,
+        options: [`was`, `were`, `has been`, `is`],
+        ans: 1,
+        exp: `Pada paired conjunction "Neither A nor B", jumlah kata kerja mengikuti subjek yang paling DEKAT dengan verb (yaitu B). Karena "the assistant producers" jamak, maka verb wajib jamak: "were".`
+      },
+      {
+        id: 23, type: 'Part A', skill: 26, level: 'Menengah',
+        stem: `The average annual rainfall in Seattle is slightly lower than _____ in New York City.`,
+        options: [`that`, `those`, `it`, `what`],
+        ans: 0,
+        exp: `Perbandingan tidak boleh membandingkan "curah hujan" dengan "kota". Karena "rainfall" tunggal/uncountable, penggantinya adalah "that" (merujuk pada "the rainfall").`
+      },
+      {
+        id: 24, type: 'Part A', skill: 29, level: 'Menengah',
+        stem: `The deeper the ocean trench, _____ the water pressure becomes at the seabed.`,
+        options: [`the greater`, `greater`, `the greatest`, `more great`],
+        ans: 0,
+        exp: `Pola Double Comparative (Skill 29): "The + comparative, the + comparative". Maka pasangannya adalah "the greater".`
+      },
+      {
+        id: 25, type: 'Part A', skill: 14, level: 'Lanjut',
+        stem: `_____ charming shops and historic restaurants, Old Town is the most picturesque section of Albuquerque.`,
+        options: [`With its`, `It has`, `There are`, `Because`],
+        ans: 0,
+        exp: `"charming shops and historic restaurants" adalah frasa kata benda tanpa verb. Maka diperlukan preposisi "With its" untuk membentuk frasa preposisi di awal kalimat sebelum klausa utama.`
+      },
+
+      // --- PART B: WRITTEN EXPRESSION (26-50) ---
+      {
+        id: 26, type: 'Part B', skill: 20, level: 'Dasar',
+        stem: `The {A:results} of the recent clinical {B:trial} on sleep deprivation {C:suggests} that teenagers need {D:at least} nine hours of rest.`,
+        options: [`results`, `trial`, `suggests`, `at least`],
+        ans: 2,
+        exp: `Subjek utama kalimat ini adalah "The results" (JAMAK), sedangkan "of the recent clinical trial" hanyalah frasa preposisi penghalang. Kata kerja jamak tidak boleh berakhiran -s -> "suggests" seharusnya "suggest".`
+      },
+      {
+        id: 27, type: 'Part B', skill: 20, level: 'Dasar',
+        stem: `The mayor, {A:accompanied by} several city council {B:members}, {C:are} planning to visit {D:the damaged} bridge tomorrow.`,
+        options: [`accompanied by`, `members`, `are`, `the damaged`],
+        ans: 2,
+        exp: `Frasa "accompanied by..." tidak mengubah jumlah subjek utama. Subjek utamanya adalah "The mayor" (TUNGGAL), sehingga kata kerjanya harus "is", bukan "are".`
+      },
+      {
+        id: 28, type: 'Part B', skill: 24, level: 'Dasar',
+        stem: `A successful scientist must {A:observe} carefully, {B:collect} accurate data, and {C:analyzing} all experimental {D:outcomes}.`,
+        options: [`observe`, `collect`, `analyzing`, `outcomes`],
+        ans: 2,
+        exp: `Aturan Parallel Structure (Skill 24): kata kerja setelah modal "must" harus sejajar bentuk dasarnya (V1): observe, collect, dan "analyze" (bukan "analyzing").`
+      },
+      {
+        id: 29, type: 'Part B', skill: 27, level: 'Menengah',
+        stem: `Radar can determine the {A:direction}, distance, height, and speed of {B:objects} that are {C:too much} far away for the human eye {D:to see}.`,
+        options: [`direction`, `objects`, `too much`, `to see`],
+        ans: 2,
+        exp: `Di depan kata sifat/keterangan "far", tidak boleh memakai "too much" (yang khusus untuk uncountable noun). Seharusnya cukup "too" atau "much too far away".`
+      },
+      {
+        id: 30, type: 'Part B', skill: 38, level: 'Menengah',
+        stem: `{A:Establishing} outside Minneapolis, Minnesota, in 1976, the wildlife refuge {B:contains} more than 9,000 acres {C:of} forests, prairies, {D:and} lakes.`,
+        options: [`Establishing`, `contains`, `of`, `and`],
+        ans: 0,
+        exp: `Reduced Adverb Clause pasif (Skill 14 & 38): subjeknya "the wildlife refuge" tidak mendirikan dirinya sendiri, melainkan didirikan ("Established"). Jadi "Establishing" salah.`
+      },
+      {
+        id: 31, type: 'Part B', skill: 12, level: 'Menengah',
+        stem: `Most {A:animals} have salivary glands {B:what} resemble {C:those} in {D:humans}.`,
+        options: [`animals`, `what`, `those`, `humans`],
+        ans: 1,
+        exp: `Adjective Clause untuk menjelaskan kata benda "salivary glands" harus menggunakan "that" atau "which", BUKAN "what" (karena "what" dipakai di Noun Clause tanpa antecedent).`
+      },
+      {
+        id: 32, type: 'Part B', skill: 48, level: 'Menengah',
+        stem: `Used for {A:making} pottery, clay has two {B:characteristics distinctive}: it can be molded and it {C:retains} its shape {D:when} fired.`,
+        options: [`making`, `characteristics distinctive`, `retains`, `when`],
+        ans: 1,
+        exp: `Posisi Adjective di bahasa Inggris berada di DEPAN Noun: seharusnya "distinctive characteristics", bukan "characteristics distinctive".`
+      },
+      {
+        id: 33, type: 'Part B', skill: 56, level: 'Menengah',
+        stem: `The economy of Maine is {A:based} to a great extent {B:in} its forests, {C:which} cover 80 percent of {D:its} surface area.`,
+        options: [`based`, `in`, `which`, `its`],
+        ans: 1,
+        exp: `Preposisi berpasangan (Skill 56): kata "based" berpasangan dengan "on" ("based on"), bukan "based in".`
+      },
+      {
+        id: 34, type: 'Part B', skill: 60, level: 'Menengah',
+        stem: `The {A:removal} of waste {B:materials} is {C:essential} to all forms of {D:live}.`,
+        options: [`removal`, `materials`, `essential`, `live`],
+        ans: 3,
+        exp: `Word Form (Skill 60): setelah preposisi "of", dibutuhkan Kata Benda (Noun), yaitu "life" (kehidupan), bukan kata kerja/sifat "live".`
+      },
+      {
+        id: 35, type: 'Part B', skill: 45, level: 'Dasar',
+        stem: `About 8,000 years ago, people {A:began} using {B:animals} to carry {C:themselves} and {D:their} belongings.`,
+        options: [`began`, `animals`, `themselves`, `their`],
+        ans: 2,
+        exp: `Pronoun Agreement (Skill 45): orang-orang menggunakan hewan untuk membawa orang-orang itu ("them", object pronoun), bukan membawa diri hewan itu sendiri ("themselves", reflexive pronoun yang merujuk ke subjek terdekat "animals").`
+      },
+      {
+        id: 36, type: 'Part B', skill: 48, level: 'Menengah',
+        stem: `A successful salesperson {A:must have} an {B:intuitive} understanding of {C:psychology human} and buyer {D:behavior}.`,
+        options: [`must have`, `intuitive`, `psychology human`, `behavior`],
+        ans: 2,
+        exp: `Urutan Adjective + Noun: seharusnya "human psychology" (Adjective 'human' sebelum Noun 'psychology').`
+      },
+      {
+        id: 37, type: 'Part B', skill: 48, level: 'Menengah',
+        stem: `Some underground water is {A:enough safe} {B:to drink}, but all surface water {C:must be} carefully {D:treated}.`,
+        options: [`enough safe`, `to drink`, `must be`, `treated`],
+        ans: 0,
+        exp: `Posisi "enough" selalu berada SETELAH Adjective atau Adverb: seharusnya "safe enough", bukan "enough safe".`
+      },
+      {
+        id: 38, type: 'Part B', skill: 46, level: 'Menengah',
+        stem: `Although geologists have a {A:clearly} understanding of {B:how} earthquakes occur, they still cannot {C:predict} them {D:accurately}.`,
+        options: [`clearly`, `how`, `predict`, `accurately`],
+        ans: 0,
+        exp: `Kata "understanding" di sini adalah Noun (didahului artikel "a"). Yang menerangkan Noun adalah Adjective "clear", bukan Adverb "clearly".`
+      },
+      {
+        id: 39, type: 'Part B', skill: 30, level: 'Dasar',
+        stem: `By the time the rescue team {A:arrived}, the hikers {B:had already} {C:went} down the {D:northern} trail.`,
+        options: [`arrived`, `had already`, `went`, `northern`],
+        ans: 2,
+        exp: `Skill 30 (After Have, Use V3): setelah "had", kata kerja wajib berbentuk Past Participle (V3), yaitu "gone", bukan V2 "went".`
+      },
+      {
+        id: 40, type: 'Part B', skill: 32, level: 'Dasar',
+        stem: `Every applicant for the fellowship {A:must} {B:submits} two letters of {C:recommendation} before {D:the deadline}.`,
+        options: [`must`, `submits`, `recommendation`, `the deadline`],
+        ans: 1,
+        exp: `Skill 32 (After Modals, Use Base Form): setelah modal "must", verb harus berbentuk kata kerja dasar murni tanpa akhiran -s -> "submit".`
+      },
+      {
+        id: 41, type: 'Part B', skill: 40, level: 'Menengah',
+        stem: `The research institute {A:purchased} {B:many} new laboratory {C:equipments} to speed up {D:genetic} testing.`,
+        options: [`purchased`, `many`, `equipments`, `genetic`],
+        ans: 2,
+        exp: `Kata "equipment" adalah Uncountable Noun (Skill 40), jadi tidak boleh ditambah -s dan tidak boleh memakai "many" (seharusnya: much new laboratory equipment).`
+      },
+      {
+        id: 42, type: 'Part B', skill: 41, level: 'Lanjut',
+        stem: `Several {A:important} {B:phenomenons} in atmospheric physics {C:were} observed during the {D:solar} eclipse.`,
+        options: [`important`, `phenomenons`, `were`, `solar`],
+        ans: 1,
+        exp: `Irregular Plural (Skill 41): bentuk jamak baku dari "phenomenon" adalah "phenomena", bukan "phenomenons".`
+      },
+      {
+        id: 43, type: 'Part B', skill: 42, level: 'Menengah',
+        stem: `At the age of twenty-eight, she {A:became} one of the most {B:influential} {C:chemistry} in the {D:university}.`,
+        options: [`became`, `influential`, `chemistry`, `university`],
+        ans: 2,
+        exp: `Distinguish Person from Thing (Skill 42): kalimat merujuk pada orang ("she"), sehingga dibutuhkan "chemists" (ahli kimia), bukan "chemistry" (ilmu kimia).`
+      },
+      {
+        id: 44, type: 'Part B', skill: 43, level: 'Dasar',
+        stem: `The confidential report {A:on} annual spending {B:was} shared {C:between} the dean and {D:I}.`,
+        options: [`on`, `was`, `between`, `I`],
+        ans: 3,
+        exp: `Skill 43 (Subject vs Object Pronoun): setelah preposisi "between", wajib menggunakan Object Pronoun "me", bukan Subject Pronoun "I".`
+      },
+      {
+        id: 45, type: 'Part B', skill: 47, level: 'Menengah',
+        stem: `Despite {A:long hours} in the studio, the pianist {B:looked} {C:calmly} before stepping {D:onto} the stage.`,
+        options: [`long hours`, `looked`, `calmly`, `onto`],
+        ans: 2,
+        exp: `Skill 47 (Adjectives After Linking Verbs): "looked" di sini berfungsi sebagai linking verb (tampak), sehingga harus diikuti Adjective "calm", bukan Adverb "calmly".`
+      },
+      {
+        id: 46, type: 'Part B', skill: 53, level: 'Dasar',
+        stem: `She completed {A:an} university degree in {B:civil} engineering before {C:joining} a {D:major} firm.`,
+        options: [`an`, `civil`, `joining`, `major`],
+        ans: 0,
+        exp: `Skill 53 (A vs An): kata "university" diawali bunyi konsonan /yu:/, sehingga artikel yang benar adalah "a university", bukan "an".`
+      },
+      {
+        id: 47, type: 'Part B', skill: 58, level: 'Menengah',
+        stem: `Graduate students are {A:expected} to {B:make} independent {C:research} before {D:defending} their thesis.`,
+        options: [`expected`, `make`, `research`, `defending`],
+        ans: 1,
+        exp: `Skill 58 (Make vs Do): kata benda "research" berpasangan dengan kata kerja "do" ("do research"), bukan "make".`
+      },
+      {
+        id: 48, type: 'Part B', skill: 59, level: 'Lanjut',
+        stem: `{A:Alike} her older sister, Diana {B:prefers} reading historical {C:novels} rather than {D:watching} films.`,
+        options: [`Alike`, `prefers`, `novels`, `watching`],
+        ans: 0,
+        exp: `Skill 59 (Like vs Alike): "Alike" hanya boleh digunakan sebagai predikat di akhir kalimat. Untuk membandingkan di depan kata benda ("her older sister"), wajib memakai preposisi "Like".`
+      },
+      {
+        id: 49, type: 'Part B', skill: 23, level: 'Lanjut',
+        stem: `{A:The number} of renewable energy projects {B:funded} by the government {C:have} increased {D:dramatically}.`,
+        options: [`The number`, `funded`, `have`, `dramatically`],
+        ans: 2,
+        exp: `Perhatikan perbedaan krusial: "A number of + Plural" memakai verb jamak, sedangkan "The number of + Plural" berarti "jumlahnya" (TUNGGAL), sehingga verb wajib tunggal: "has", bukan "have".`
+      },
+      {
+        id: 50, type: 'Part B', skill: 17, level: 'Lanjut',
+        stem: `No sooner {A:had} the conference {B:begun} {C:when} the electricity {D:went out}.`,
+        options: [`had`, `begun`, `when`, `went out`],
+        ans: 2,
+        exp: `Pasangan mutlak ekspresi negatif (Skill 17): "No sooner ... THAN", sedangkan "Hardly/Scarcely ... WHEN". Jadi "when" harus diganti "than".`
+      }
+    ];
+
+    // =========================================================================
+    // 4. APPLICATION STATE & PERSISTENCE (notebookAppApi)
+    // =========================================================================
+    let appState = {
+      activeView: 'skills',
+      activeDictTab: 'irregular',
+      activeDomain: 'all',
+      masteredSkills: [],
+      quizAnswers: {},
+      bookmarks: [],
+      currentQuestionIdx: 0
+    };
+
+    let filteredSkills = SKILLS.slice();
+    let filteredQuestions = QUESTIONS.slice();
+    let timerSeconds = 25 * 60;
+    let timerInterval = null;
+    let timerRunning = false;
+
+    // Raw-to-Scaled Section 2 ETS Estimation
+    function estimateScaledScore(rawOutOf40) {
+      if (rawOutOf40 >= 40) return 68;
+      if (rawOutOf40 >= 38) return 65;
+      if (rawOutOf40 >= 35) return 60;
+      if (rawOutOf40 >= 32) return 56;
+      if (rawOutOf40 >= 28) return 52;
+      if (rawOutOf40 >= 24) return 48;
+      if (rawOutOf40 >= 20) return 44;
+      if (rawOutOf40 >= 15) return 40;
+      if (rawOutOf40 >= 10) return 35;
+      return 31;
+    }
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Silent fallback in preview
+      }
+    }
+
+    async function loadState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = {
+              activeView: saved.activeView || 'skills',
+              activeDictTab: saved.activeDictTab || 'irregular',
+              activeDomain: saved.activeDomain || 'all',
+              masteredSkills: Array.isArray(saved.masteredSkills) ? saved.masteredSkills : [],
+              quizAnswers: saved.quizAnswers && typeof saved.quizAnswers === 'object' ? saved.quizAnswers : {},
+              bookmarks: Array.isArray(saved.bookmarks) ? saved.bookmarks : [],
+              currentQuestionIdx: typeof saved.currentQuestionIdx === 'number' ? saved.currentQuestionIdx : 0
+            };
+          }
+        }
+      } catch (e) {
+        // Default initial state
+      }
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION & KPI UPDATES
+    // =========================================================================
+    function switchView(viewName) {
+      appState.activeView = viewName;
+      const views = ['skills', 'dict', 'quiz', 'progress'];
+      views.forEach(function (v) {
+        const panel = document.getElementById('view-' + v);
+        const tab = document.getElementById('tab-' + v);
+        if (panel) panel.classList.toggle('hidden', v !== viewName);
+        if (tab) tab.classList.toggle('active', v === viewName);
+      });
+      if (viewName === 'progress') renderAnalytics();
+      saveState();
+    }
+
+    function updateKPIs() {
+      const mCount = appState.masteredSkills.length;
+      const pctSkills = Math.round((mCount / SKILLS.length) * 100);
+      const elSkills = document.getElementById('kpi-skills');
+      const elSkillsSub = document.getElementById('kpi-skills-sub');
+      if (elSkills) elSkills.textContent = mCount + ' / 60';
+      if (elSkillsSub) elSkillsSub.textContent = pctSkills + '% kurikulum ditandai';
+
+      const ansKeys = Object.keys(appState.quizAnswers);
+      const ansCount = ansKeys.length;
+      let correctCount = 0;
+      ansKeys.forEach(function (qid) {
+        const q = QUESTIONS.find(function (item) { return String(item.id) === String(qid); });
+        if (q && appState.quizAnswers[qid] === q.ans) correctCount++;
+      });
+
+      const acc = ansCount > 0 ? Math.round((correctCount / ansCount) * 100) : 0;
+      const elAns = document.getElementById('kpi-answered');
+      const elAnsSub = document.getElementById('kpi-answered-sub');
+      const elAcc = document.getElementById('kpi-accuracy');
+      const elAccSub = document.getElementById('kpi-accuracy-sub');
+      const elScaled = document.getElementById('kpi-scaled');
+      const elScaledSub = document.getElementById('kpi-scaled-sub');
+
+      if (elAns) elAns.textContent = ansCount + ' / 50';
+      if (elAnsSub) elAnsSub.textContent = correctCount + ' benar · ' + (ansCount - correctCount) + ' salah';
+      if (elAcc) elAcc.textContent = acc + '%';
+      if (elAccSub) elAccSub.textContent = acc >= 70 ? 'Memenuhi ambang aman 52+' : 'Target aman: ≥ 70% (28/40)';
+
+      const projectedRaw = ansCount > 0 ? Math.round((correctCount / ansCount) * 40) : 0;
+      const scaled = ansCount > 0 ? estimateScaledScore(projectedRaw) : 31;
+      if (elScaled) elScaled.textContent = String(scaled);
+      if (elScaledSub) elScaledSub.textContent = ansCount > 0 ? 'Proyeksi ' + projectedRaw + '/40 benar' : 'Jawab soal untuk estimasi';
+    }
+
+    // =========================================================================
+    // 6. VIEW 1: SKILLS 1-60 RENDERING & FILTERING
+    // =========================================================================
+    function renderDomainChips() {
+      const row = document.getElementById('domain-chips');
+      if (!row) return;
+      row.innerHTML = DOMAINS.map(function (d) {
+        const isActive = appState.activeDomain === d.id;
+        return `<button type="button" class="chip-btn ${isActive ? 'active' : ''}" onclick="setDomainFilter('${d.id}')">${d.name}</button>`;
+      }).join('');
+    }
+
+    function setDomainFilter(domainId) {
+      appState.activeDomain = domainId;
+      renderDomainChips();
+      filterSkills();
+      saveState();
+    }
+
+    function filterSkills() {
+      const searchInput = document.getElementById('skill-search');
+      const partSelect = document.getElementById('skill-part');
+      const statusSelect = document.getElementById('skill-status');
+      const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+      const partVal = partSelect ? partSelect.value : 'all';
+      const statusVal = statusSelect ? statusSelect.value : 'all';
+
+      filteredSkills = SKILLS.filter(function (s) {
+        if (appState.activeDomain !== 'all' && s.domain !== appState.activeDomain) return false;
+        if (partVal !== 'all' && s.part.indexOf(partVal) === -1) return false;
+        const isMastered = appState.masteredSkills.indexOf(s.id) !== -1;
+        if (statusVal === 'mastered' && !isMastered) return false;
+        if (statusVal === 'unmastered' && isMastered) return false;
+        if (query) {
+          const hay = (s.title + ' ' + s.formula + ' ' + s.explain + ' ' + s.trap + ' skill ' + s.id).toLowerCase();
+          if (hay.indexOf(query) === -1) return false;
+        }
+        return true;
+      });
+      renderSkills();
+    }
+
+    function toggleSkillMastery(skillId) {
+      const idx = appState.masteredSkills.indexOf(skillId);
+      if (idx === -1) {
+        appState.masteredSkills.push(skillId);
+      } else {
+        appState.masteredSkills.splice(idx, 1);
+      }
+      updateKPIs();
+      filterSkills();
+      saveState();
+    }
+
+    function jumpToSkillPractice(skillId) {
+      switchView('quiz');
+      const idx = filteredQuestions.findIndex(function (q) { return q.skill === skillId; });
+      if (idx !== -1) {
+        appState.currentQuestionIdx = idx;
+      } else {
+        const filterEl = document.getElementById('quiz-filter-part');
+        const lvlEl = document.getElementById('quiz-filter-level');
+        if (filterEl) filterEl.value = 'all';
+        if (lvlEl) lvlEl.value = 'all';
+        filteredQuestions = QUESTIONS.slice();
+        const globalIdx = filteredQuestions.findIndex(function (q) { return q.skill === skillId; });
+        appState.currentQuestionIdx = globalIdx !== -1 ? globalIdx : 0;
+      }
+      renderQuiz();
+    }
+
+    function renderSkills() {
+      const container = document.getElementById('skills-container');
+      const showing = document.getElementById('skills-showing');
+      if (showing) showing.textContent = 'Menampilkan ' + filteredSkills.length + ' dari ' + SKILLS.length + ' skill';
+      if (!container) return;
+
+      if (filteredSkills.length === 0) {
+        container.innerHTML = `<div class="empty-state"><p>Tidak ada skill yang cocok dengan kata kunci atau filter Anda.</p><button type="button" class="btn btn-secondary" onclick="resetSkillFilters()">Reset Filter Skill</button></div>`;
+        return;
+      }
+
+      container.innerHTML = filteredSkills.map(function (s) {
+        const isMastered = appState.masteredSkills.indexOf(s.id) !== -1;
+        const domObj = DOMAINS.find(function (d) { return d.id === s.domain; });
+        const domName = domObj ? domObj.name : '';
+        const padId = s.id < 10 ? '0' + s.id : String(s.id);
+        return `
+          <article class="skill-card ${isMastered ? 'mastered' : ''}">
+            <div class="skill-top">
+              <div class="skill-badges">
+                <span class="index-num">SKILL ${padId}</span>
+                <span class="tag-part">${s.part}</span>
+              </div>
+              <span class="skill-domain">${domName}</span>
+            </div>
+            <h3 class="skill-title">${s.title}</h3>
+            <div class="formula-box">${s.formula}</div>
+            <p class="skill-explain">${s.explain}</p>
+            <div class="trap-box"><strong>Jebakan ETS:</strong> ${s.trap}</div>
+            <div class="example-list">
+              <div class="ex-ok"><strong>Benar:</strong> ${s.ok}</div>
+              <div class="ex-bad"><strong>Salah:</strong> ${s.bad}</div>
+            </div>
+            <div class="skill-actions">
+              <button type="button" class="mastery-toggle ${isMastered ? 'done' : ''}" onclick="toggleSkillMastery(${s.id})">
+                ${isMastered ? '✓ Sudah Dikuasai' : 'Tandai Dikuasai'}
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="jumpToSkillPractice(${s.id})">Latihan Soal</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function resetSkillFilters() {
+      const s = document.getElementById('skill-search');
+      const p = document.getElementById('skill-part');
+      const st = document.getElementById('skill-status');
+      if (s) s.value = '';
+      if (p) p.value = 'all';
+      if (st) st.value = 'all';
+      appState.activeDomain = 'all';
+      renderDomainChips();
+      filterSkills();
+    }
+
+    // =========================================================================
+    // 7. VIEW 2: GRAMMAR DICTIONARY RENDERING
+    // =========================================================================
+    function switchDictTab(tabId) {
+      appState.activeDictTab = tabId;
+      const sel = document.getElementById('dict-category');
+      if (sel) sel.value = tabId;
+      const tabs = ['irregular', 'prepositions', 'wordforms', 'confusing', 'formulas'];
+      tabs.forEach(function (t) {
+        const chip = document.getElementById('dchip-' + t);
+        if (chip) chip.classList.toggle('active', t === tabId);
+      });
+      renderDictionary();
+      saveState();
+    }
+
+    function clearDictSearch() {
+      const input = document.getElementById('dict-search');
+      if (input) input.value = '';
+      renderDictionary();
+    }
+
+    function renderDictionary() {
+      const container = document.getElementById('dict-container');
+      const showing = document.getElementById('dict-showing');
+      const input = document.getElementById('dict-search');
+      const q = input ? input.value.trim().toLowerCase() : '';
+      const tab = appState.activeDictTab;
+      if (!container) return;
+
+      if (tab === 'irregular') {
+        const rows = DICT_DATA.irregular.filter(function (r) {
+          return !q || (r.v1 + ' ' + r.v2 + ' ' + r.v3 + ' ' + r.meaning + ' ' + r.note).toLowerCase().indexOf(q) !== -1;
+        });
+        if (showing) showing.textContent = rows.length + ' entri Irregular Verbs';
+        container.innerHTML = rows.length === 0
+          ? `<div class="empty-state">Tidak ditemukan irregular verb untuk "${q}".</div>`
+          : `<div class="table-wrap"><table class="dossier-table"><thead><tr><th>V1 (Base)</th><th>V2 (Past)</th><th>V3 (Participle)</th><th>Arti</th><th>Catatan Jebakan TOEFL</th></tr></thead><tbody>` +
+            rows.map(function (r) {
+              return `<tr><td class="mono-cell">${r.v1}</td><td class="mono-cell">${r.v2}</td><td class="mono-cell">${r.v3}</td><td>${r.meaning}</td><td>${r.note}</td></tr>`;
+            }).join('') + `</tbody></table></div>`;
+      } else if (tab === 'prepositions') {
+        const rows = DICT_DATA.prepositions.filter(function (r) {
+          return !q || (r.phrase + ' ' + r.meaning + ' ' + r.example).toLowerCase().indexOf(q) !== -1;
+        });
+        if (showing) showing.textContent = rows.length + ' pasangan Preposisi Wajib';
+        container.innerHTML = rows.length === 0
+          ? `<div class="empty-state">Tidak ditemukan preposisi untuk "${q}".</div>`
+          : `<div class="table-wrap"><table class="dossier-table"><thead><tr><th>Kolokasi Preposisi</th><th>Makna</th><th>Contoh Kalimat Baku</th></tr></thead><tbody>` +
+            rows.map(function (r) {
+              return `<tr><td class="mono-cell">${r.phrase}</td><td>${r.meaning}</td><td>${r.example}</td></tr>`;
+            }).join('') + `</tbody></table></div>`;
+      } else if (tab === 'wordforms') {
+        const rows = DICT_DATA.wordforms.filter(function (r) {
+          return !q || (r.root + ' ' + r.noun + ' ' + r.verb + ' ' + r.adj + ' ' + r.adv).toLowerCase().indexOf(q) !== -1;
+        });
+        if (showing) showing.textContent = rows.length + ' keluarga kata Word Forms';
+        container.innerHTML = rows.length === 0
+          ? `<div class="empty-state">Tidak ditemukan word form untuk "${q}".</div>`
+          : `<div class="table-wrap"><table class="dossier-table"><thead><tr><th>Noun (Benda)</th><th>Verb (Kerja)</th><th>Adjective (Sifat)</th><th>Adverb (Ket.)</th></tr></thead><tbody>` +
+            rows.map(function (r) {
+              return `<tr><td class="mono-cell">${r.noun}</td><td>${r.verb}</td><td>${r.adj}</td><td>${r.adv}</td></tr>`;
+            }).join('') + `</tbody></table></div>`;
+      } else if (tab === 'confusing') {
+        const rows = DICT_DATA.confusing.filter(function (r) {
+          return !q || (r.pair + ' ' + r.rule + ' ' + r.example).toLowerCase().indexOf(q) !== -1;
+        });
+        if (showing) showing.textContent = rows.length + ' pasangan Confusing Words';
+        container.innerHTML = rows.length === 0
+          ? `<div class="empty-state">Tidak ditemukan confusing word untuk "${q}".</div>`
+          : `<div class="skill-grid">` +
+            rows.map(function (r) {
+              return `<div class="figure-card"><strong style="color:var(--secondary);font-size:1.05rem;">${r.pair}</strong><p style="margin:0;font-size:0.9375rem;">${r.rule}</p><div class="formula-box" style="margin-top:var(--space-xs);">${r.example}</div></div>`;
+            }).join('') + `</div>`;
+      } else {
+        const rows = DICT_DATA.formulas.filter(function (r) {
+          return !q || (r.code + ' ' + r.title + ' ' + r.formula).toLowerCase().indexOf(q) !== -1;
+        });
+        if (showing) showing.textContent = rows.length + ' rumus emas ringkasan';
+        container.innerHTML = rows.length === 0
+          ? `<div class="empty-state">Tidak ditemukan rumus untuk "${q}".</div>`
+          : `<div class="skill-grid">` +
+            rows.map(function (r) {
+              return `<div class="figure-card"><span class="index-num" style="align-self:flex-start;">${r.code}</span><strong style="font-family:var(--font-headline);font-size:1.1rem;">${r.title}</strong><div class="formula-box">${r.formula}</div></div>`;
+            }).join('') + `</div>`;
+      }
+    }
+
+    // =========================================================================
+    // 8. VIEW 3: INTERACTIVE PRACTICE BANK (50 QUESTIONS)
+    // =========================================================================
+    function formatStem(q) {
+      if (q.type === 'Part A') {
+        return q.stem.replace(/_____/g, `<span class="blank-slot">_____</span>`);
+      }
+      return q.stem.replace(/\{([A-D]):([^}]+)\}/g, function (_, letter, text) {
+        return `<span class="we-segment">${text}<span class="we-tag">(${letter})</span></span>`;
+      });
+    }
+
+    function applyQuizFilter() {
+      const partEl = document.getElementById('quiz-filter-part');
+      const levelEl = document.getElementById('quiz-filter-level');
+      const pVal = partEl ? partEl.value : 'all';
+      const lVal = levelEl ? levelEl.value : 'all';
+
+      filteredQuestions = QUESTIONS.filter(function (q) {
+        if (pVal === 'Part A' || pVal === 'Part B') {
+          if (q.type !== pVal) return false;
+        } else if (pVal === 'unanswered') {
+          if (appState.quizAnswers.hasOwnProperty(q.id)) return false;
+        } else if (pVal === 'wrong') {
+          if (!appState.quizAnswers.hasOwnProperty(q.id) || appState.quizAnswers[q.id] === q.ans) return false;
+        } else if (pVal === 'bookmarked') {
+          if (appState.bookmarks.indexOf(q.id) === -1) return false;
+        }
+        if (lVal !== 'all' && q.level !== lVal) return false;
+        return true;
+      });
+
+      appState.currentQuestionIdx = 0;
+      renderQuiz();
+    }
+
+    function selectQuestion(idx) {
+      if (idx >= 0 && idx < filteredQuestions.length) {
+        appState.currentQuestionIdx = idx;
+        renderQuiz();
+        saveState();
+      }
+    }
+
+    function answerQuestion(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      updateKPIs();
+      renderQuiz();
+      saveState();
+    }
+
+    function toggleBookmark(qId) {
+      const idx = appState.bookmarks.indexOf(qId);
+      if (idx === -1) {
+        appState.bookmarks.push(qId);
+      } else {
+        appState.bookmarks.splice(idx, 1);
+      }
+      renderQuiz();
+      saveState();
+    }
+
+    function resetQuizProgress(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Ketuk sekali lagi untuk Reset';
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = 'Reset Semua Jawaban';
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = 'Reset Semua Jawaban';
+      }
+      appState.quizAnswers = {};
+      appState.currentQuestionIdx = 0;
+      updateKPIs();
+      applyQuizFilter();
+      saveState();
+    }
+
+    function renderQuiz() {
+      const stage = document.getElementById('quiz-stage');
+      const dots = document.getElementById('quiz-dots');
+      const countEl = document.getElementById('palette-count');
+      if (!stage || !dots) return;
+
+      if (countEl) countEl.textContent = filteredQuestions.length + ' Soal';
+
+      if (filteredQuestions.length === 0) {
+        stage.innerHTML = `<div class="empty-state"><p>Tidak ada soal dalam filter ini (misalnya belum ada jawaban salah atau soal yang ditandai).</p><button type="button" class="btn btn-secondary" onclick="clearQuizFilters()">Tampilkan Semua 50 Soal</button></div>`;
+        dots.innerHTML = '';
+        return;
+      }
+
+      if (appState.currentQuestionIdx >= filteredQuestions.length) {
+        appState.currentQuestionIdx = 0;
+      }
+
+      const q = filteredQuestions[appState.currentQuestionIdx];
+      const userAns = appState.quizAnswers.hasOwnProperty(q.id) ? appState.quizAnswers[q.id] : null;
+      const isAnswered = userAns !== null;
+      const isBookmarked = appState.bookmarks.indexOf(q.id) !== -1;
+      const letters = ['A', 'B', 'C', 'D'];
+
+      const optionsHtml = q.options.map(function (optText, i) {
+        let cls = 'option-btn';
+        if (isAnswered) {
+          if (i === q.ans) cls += ' correct';
+          else if (i === userAns) cls += ' wrong';
+        }
+        return `
+          <button type="button" class="${cls}" onclick="answerQuestion(${q.id}, ${i})">
+            <span class="opt-letter">${letters[i]}</span>
+            <span>${optText}</span>
+          </button>
+        `;
+      }).join('');
+
+      const feedbackHtml = isAnswered ? `
+        <div class="explanation-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-xs);">
+            <strong style="color:${userAns === q.ans ? 'var(--positive)' : 'var(--error)'};">
+              ${userAns === q.ans ? '✓ Jawaban Benar!' : '✕ Kurang Tepat — Kunci: (' + letters[q.ans] + ') ' + q.options[q.ans]}
+            </strong>
+            <span class="index-num">Skill ${q.skill}</span>
+          </div>
+          <p style="margin:0;font-size:0.9375rem;">${q.exp}</p>
+        </div>
+      ` : '';
+
+      stage.innerHTML = `
+        <article class="quiz-card">
+          <div class="quiz-meta-row">
+            <div class="skill-badges">
+              <span class="index-num">SOAL #${q.id}</span>
+              <span class="tag-part">${q.type}</span>
+              <span class="dossier-meta">${q.level}</span>
+            </div>
+            <button type="button" class="chip-btn ${isBookmarked ? 'active' : ''}" onclick="toggleBookmark(${q.id})">
+              ${isBookmarked ? '★ Ditandai' : '☆ Tandai Soal'}
+            </button>
+          </div>
+          <p class="quiz-stem">${formatStem(q)}</p>
+          <div class="options-list">${optionsHtml}</div>
+          ${feedbackHtml}
+          <div class="quiz-nav-row">
+            <button type="button" class="btn btn-secondary" ${appState.currentQuestionIdx === 0 ? 'disabled' : ''} onclick="selectQuestion(${appState.currentQuestionIdx - 1})">← Sebelumnya</button>
+            <span class="dossier-meta">${appState.currentQuestionIdx + 1} dari ${filteredQuestions.length}</span>
+            <button type="button" class="btn btn-primary" ${appState.currentQuestionIdx >= filteredQuestions.length - 1 ? 'disabled' : ''} onclick="selectQuestion(${appState.currentQuestionIdx + 1})">Berikutnya →</button>
+          </div>
+        </article>
+      `;
+
+      dots.innerHTML = filteredQuestions.map(function (item, idx) {
+        const ua = appState.quizAnswers.hasOwnProperty(item.id) ? appState.quizAnswers[item.id] : null;
+        const bm = appState.bookmarks.indexOf(item.id) !== -1;
+        let cls = 'q-dot';
+        if (idx === appState.currentQuestionIdx) cls += ' current';
+        if (ua !== null) cls += (ua === item.ans ? ' dot-ok' : ' dot-bad');
+        if (bm) cls += ' dot-bm';
+        return `<button type="button" class="${cls}" onclick="selectQuestion(${idx})">${item.id}</button>`;
+      }).join('');
+    }
+
+    function clearQuizFilters() {
+      const p = document.getElementById('quiz-filter-part');
+      const l = document.getElementById('quiz-filter-level');
+      if (p) p.value = 'all';
+      if (l) l.value = 'all';
+      applyQuizFilter();
+    }
+
+    function toggleTimer() {
+      const pill = document.getElementById('quiz-timer');
+      const btn = document.getElementById('timer-toggle-btn');
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        if (pill) pill.classList.remove('running');
+        if (btn) btn.textContent = 'Lanjut Timer';
+      } else {
+        if (timerSeconds <= 0) timerSeconds = 25 * 60;
+        timerRunning = true;
+        if (pill) pill.classList.add('running');
+        if (btn) btn.textContent = 'Jeda Timer';
+        timerInterval = setInterval(function () {
+          timerSeconds--;
+          if (timerSeconds <= 0) {
+            timerSeconds = 0;
+            clearInterval(timerInterval);
+            timerRunning = false;
+            if (pill) pill.classList.remove('running');
+            if (btn) btn.textContent = 'Waktu Habis (Reset)';
+          }
+          const mins = Math.floor(timerSeconds / 60);
+          const secs = timerSeconds % 60;
+          if (pill) pill.textContent = (mins < 10 ? '0' : '') + mins + ':' + (secs < 10 ? '0' : '') + secs;
+        }, 1000);
+      }
+    }
+
+    // =========================================================================
+    // 9. VIEW 4: ANALYTICS & EXPORT
+    // =========================================================================
+    function renderAnalytics() {
+      const domWrap = document.getElementById('domain-progress-bars');
+      const partWrap = document.getElementById('part-accuracy-bars');
+
+      if (domWrap) {
+        domWrap.innerHTML = DOMAINS.slice(1).map(function (d) {
+          const domSkills = SKILLS.filter(function (s) { return s.domain === d.id; });
+          const done = domSkills.filter(function (s) { return appState.masteredSkills.indexOf(s.id) !== -1; }).length;
+          const pct = Math.round((done / domSkills.length) * 100);
+          return `
+            <div class="bar-row">
+              <span style="font-size:0.875rem;font-weight:600;">${d.name}</span>
+              <span class="mono-cell" style="font-size:0.8125rem;">${done}/${domSkills.length} (${pct}%)</span>
+              <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      if (partWrap) {
+        const parts = ['Part A', 'Part B'];
+        partWrap.innerHTML = parts.map(function (pt) {
+          const qs = QUESTIONS.filter(function (q) { return q.type === pt; });
+          let answered = 0;
+          let correct = 0;
+          qs.forEach(function (q) {
+            if (appState.quizAnswers.hasOwnProperty(q.id)) {
+              answered++;
+              if (appState.quizAnswers[q.id] === q.ans) correct++;
+            }
+          });
+          const acc = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+          return `
+            <div class="bar-row">
+              <span style="font-size:0.875rem;font-weight:600;">${pt === 'Part A' ? 'Part A — Structure (Melengkapi Kalimat)' : 'Part B — Written Expression (Identifikasi Salah)'}</span>
+              <span class="mono-cell" style="font-size:0.8125rem;">${correct}/${answered} Benar (${acc}%)</span>
+              <div class="bar-track"><div class="bar-fill" style="width:${acc}%;background:${pt === 'Part A' ? 'var(--data-1)' : 'var(--data-2)'};"></div></div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function exportStudyReport() {
+      const ansKeys = Object.keys(appState.quizAnswers);
+      let correct = 0;
+      ansKeys.forEach(function (qid) {
+        const q = QUESTIONS.find(function (item) { return String(item.id) === String(qid); });
+        if (q && appState.quizAnswers[qid] === q.ans) correct++;
+      });
+      const acc = ansKeys.length > 0 ? Math.round((correct / ansKeys.length) * 100) : 0;
+      const lines = [
+        'LAPORAN PROGRES BELAJAR TOEFL ITP - STRUCTURE & WRITTEN EXPRESSION',
+        '==================================================================',
+        'Skill Dikuasai : ' + appState.masteredSkills.length + ' / 60',
+        'Soal Dijawab   : ' + ansKeys.length + ' / 50',
+        'Jawaban Benar  : ' + correct + ' (' + acc + '%)',
+        'Bookmark Soal  : ' + (appState.bookmarks.length > 0 ? appState.bookmarks.join(', ') : 'Tidak ada'),
+        '',
+        'Daftar Skill Belum Dikuasai (Prioritas Review):',
+        SKILLS.filter(function (s) { return appState.masteredSkills.indexOf(s.id) === -1; })
+          .map(function (s) { return '- Skill ' + s.id + ': ' + s.title; }).join('\n')
+      ];
+      const text = lines.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: text,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'progres-toefl-itp-structure.txt'
+        });
+      }
+    }
+
+    function resetAllProgress(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Ketuk lagi untuk Konfirmasi Reset Total';
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = 'Reset Seluruh Data Belajar';
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = 'Reset Seluruh Data Belajar';
+      }
+      appState = {
+        activeView: 'skills',
+        activeDictTab: 'irregular',
+        activeDomain: 'all',
+        masteredSkills: [],
+        quizAnswers: {},
+        bookmarks: [],
+        currentQuestionIdx: 0
+      };
+      updateKPIs();
+      renderDomainChips();
+      filterSkills();
+      switchDictTab('irregular');
+      applyQuizFilter();
+      renderAnalytics();
+      switchView('skills');
+      saveState();
+    }
+
+    // =========================================================================
+    // 10. INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      await loadState();
+      renderDomainChips();
+      filterSkills();
+      switchDictTab(appState.activeDictTab || 'irregular');
+      applyQuizFilter();
+      updateKPIs();
+      switchView(appState.activeView || 'skills');
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

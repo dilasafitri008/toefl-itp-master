@@ -1,0 +1,4283 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="briefing">
+  <title>Kamus Interaktif &amp; Panduan Kosakata TOEFL ITP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --outline-control: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e7f0f3;
+      --tertiary: #785008;
+      --tag-bg: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-bg: #fbeae8;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-bg: #e7f3ed;
+      --warning: #9a5b00;
+      --warning-bg: #fdf3dc;
+      --focus: #1f4e5f;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --control-border: 1px solid var(--outline-control);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Dashboard / Data Explorer) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-tap-highlight-color: transparent;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      padding-bottom: calc(var(--space-2xl) + env(safe-area-inset-bottom));
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Briefing Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0 0;
+      max-width: 68ch;
+      line-height: 1.45;
+    }
+    .lede-note {
+      margin: var(--space-sm) 0 0 0;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      font-size: var(--body-size);
+    }
+
+    h2.section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .section-desc {
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      letter-spacing: 0.04em;
+    }
+
+    /* Quick-Jump Mobile Bar */
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .jump-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--control-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .jump-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .jump-btn-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 1.25rem + 0.8vw, 2rem);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .figure-sub {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--positive);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Strategy Grid */
+    .strategy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .strategy-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .strategy-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .strategy-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .strategy-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+    .strategy-list li strong {
+      color: var(--secondary);
+    }
+
+    /* Aside / Context Clues Decoder */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      margin-top: var(--space-md);
+    }
+    .aside-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .aside-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin: 0;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    table.data-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container-low);
+      white-space: nowrap;
+    }
+    table.data-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Controls & Inputs (iPhone Safari 16px safe) */
+    .controls-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .search-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .text-input, .select-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 0.625rem 0.875rem;
+      font-size: 1rem; /* 16px prevents iOS Safari auto-zoom */
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: var(--control-border);
+      border-radius: var(--rounded);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .text-input {
+      padding-right: 2.75rem;
+    }
+    .select-input {
+      padding-right: 2.25rem;
+      cursor: pointer;
+    }
+    .text-input:focus, .select-input:focus {
+      border-color: var(--secondary);
+      outline: none;
+      box-shadow: 0 0 0 2px var(--secondary-soft);
+    }
+    .clear-search-btn {
+      position: absolute;
+      right: 4px;
+      min-width: 38px;
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      border-radius: var(--rounded);
+    }
+    .clear-search-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: var(--control-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container-high);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      border-color: var(--secondary-soft);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+      border-color: var(--secondary);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: 0.375rem 0.75rem;
+      font-size: 0.8125rem;
+    }
+
+    /* Filter Chip Groups */
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .filter-chip {
+      min-height: 44px;
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--rounded);
+      border: var(--control-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .filter-chip:hover {
+      background: var(--surface-container);
+    }
+    .filter-chip.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .chip-count {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      opacity: 0.85;
+    }
+
+    .results-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .status-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Dictionary Card Grid */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .vocab-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .vocab-card.is-mastered {
+      border-left: 4px solid var(--positive);
+    }
+    .vocab-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .vocab-word-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .vocab-word {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.35rem;
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .vocab-ipa {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+    .vocab-actions {
+      display: flex;
+      gap: var(--space-xs);
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded);
+      border: var(--control-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .icon-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .icon-btn.is-bookmarked {
+      background: var(--tag-bg);
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+    .icon-btn.is-mastered {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .tag {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .tag-amber {
+      background: var(--tag-bg);
+      color: var(--tertiary);
+    }
+    .tag-slate {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .tag-pos {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .tag-warn {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    .vocab-meaning {
+      font-weight: 600;
+      color: var(--on-surface);
+      font-size: 1rem;
+      margin: 0;
+    }
+
+    /* Relations (Synonyms / Antonyms / Word Families / Confusing Contrast) */
+    .rel-box {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: 0.875rem;
+    }
+    .rel-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: baseline;
+    }
+    .rel-key {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--secondary);
+      min-width: 72px;
+    }
+    .wf-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xs) var(--space-sm);
+    }
+    .wf-item {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface-container-low);
+      padding: 0.3rem 0.5rem;
+      border-radius: var(--badge-radius);
+      border: 1px solid var(--outline-variant);
+    }
+    .wf-pos {
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .wf-val {
+      font-weight: 600;
+      color: var(--on-surface);
+      font-size: 0.875rem;
+    }
+
+    .example-box {
+      border-left: 3px solid var(--secondary);
+      padding-left: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .example-en {
+      font-style: italic;
+      color: var(--on-surface);
+      font-size: 0.9rem;
+    }
+    .example-id {
+      color: var(--on-surface-variant);
+      font-size: 0.85rem;
+    }
+    .source-tag {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      color: var(--on-surface-variant);
+      margin-top: auto;
+      padding-top: var(--space-xs);
+    }
+
+    /* Collapsible Quick Index */
+    .collapse-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .collapse-trigger {
+      width: 100%;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+    }
+    .modul-word-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+    }
+    .modul-pill {
+      display: flex;
+      flex-direction: column;
+      padding: 0.45rem 0.6rem;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-align: left;
+      min-height: 44px;
+      justify-content: center;
+    }
+    .modul-pill:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .modul-en {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .modul-id {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Flashcard Studio */
+    .flashcard-shell {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .flashcard-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .flashcard-card {
+      background: var(--background);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .flashcard-card:hover {
+      background: var(--surface-container);
+    }
+    .flashcard-card.is-flipped {
+      background: var(--surface-container-low);
+      border-color: var(--secondary);
+      text-align: left;
+      align-items: stretch;
+      justify-content: flex-start;
+    }
+    .fc-word {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .fc-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .fc-nav {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    /* Quiz Section */
+    .quiz-shell {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .passage-box {
+      background: var(--surface-container);
+      border-left: 4px solid var(--secondary);
+      padding: var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+    }
+    .highlight-word {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 0.3rem;
+      font-weight: 700;
+      border-radius: var(--badge-radius);
+    }
+    .quiz-prompt {
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .options-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      min-height: 48px;
+      padding: 0.65rem 0.85rem;
+      border: var(--control-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+    .option-key {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+    }
+    .option-btn.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .option-btn.is-correct .option-key {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .option-btn.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .option-btn.is-wrong .option-key {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .explanation-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .explanation-box.is-right {
+      background: var(--positive-bg);
+      border-left: 4px solid var(--positive);
+    }
+    .explanation-box.is-wrong {
+      background: var(--error-bg);
+      border-left: 4px solid var(--error);
+    }
+
+    .empty-state {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Footer */
+    footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .strategy-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        padding-bottom: calc(var(--space-2xl) + env(safe-area-inset-bottom));
+        gap: var(--space-lg);
+      }
+      .search-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .options-list {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .fc-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .wf-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- HEADER -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">PANDUAN &amp; KAMUS TOEFL ITP</span>
+          <span class="dossier-meta">LEVEL 1 (SKOR 310–677) · OPTIMAL DI IPHONE / SAFARI</span>
+        </div>
+        <span class="dossier-meta" id="speech-status-badge">LAFAL AUDIO: SIAP</span>
+      </div>
+      <h1 class="title">Panduan Belajar &amp; Kamus Interaktif Kosakata TOEFL ITP</h1>
+      <p class="standfirst">Eksplorasi terstruktur Academic Word List, pasangan sinonim-antonim, idiom &amp; phrasal verbs, word families, kata pengecoh, serta bank latihan soal dengan pembahasan lengkap.</p>
+      <p class="lede-note">Dirangkum dari materi Longman Complete Course, Cliffs TOEFL Preparation Guide, Modul TOEFL Preparation, ETS ITP Practice Test Level 1 Vol. 3, dan latihan soal TOEFL ITP.</p>
+
+      <nav class="jump-nav" aria-label="Navigasi cepat bagian">
+        <button type="button" class="jump-btn" onclick="scrollToSection('sec-strategi')">
+          <span class="jump-btn-num">01</span> Strategi Per Seksi
+        </button>
+        <button type="button" class="jump-btn" onclick="scrollToSection('sec-kamus')">
+          <span class="jump-btn-num">02</span> Kamus Interaktif
+        </button>
+        <button type="button" class="jump-btn" onclick="scrollToSection('sec-flashcard')">
+          <span class="jump-btn-num">03</span> Studio Flashcard
+        </button>
+        <button type="button" class="jump-btn" onclick="scrollToSection('sec-kuis')">
+          <span class="jump-btn-num">04</span> Latihan Soal
+        </button>
+      </nav>
+    </header>
+
+    <!-- KPI SUMMARY STRIP -->
+    <section aria-label="Ringkasan progres belajar">
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <span class="figure-label">Entri Kamus Mendalam</span>
+          <span class="figure-value" id="kpi-total-vocab">0</span>
+          <span class="figure-sub">5 kategori utama + indeks modul</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">Kata Dikuasai</span>
+          <span class="figure-value" id="kpi-mastered">0%</span>
+          <span class="figure-sub" id="kpi-mastered-sub">0 dari 0 entri ditandai</span>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="kpi-mastered-bar"></div>
+          </div>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">Daftar Hafalan ★</span>
+          <span class="figure-value" id="kpi-bookmarks">0</span>
+          <span class="figure-sub">Tersimpan untuk diulang</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">Akurasi Latihan</span>
+          <span class="figure-value" id="kpi-quiz-acc">—</span>
+          <span class="figure-sub" id="kpi-quiz-sub">0 dari 0 soal dijawab</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: STRATEGI & PETUNJUK KONTEKS -->
+    <section id="sec-strategi" aria-labelledby="heading-strategi">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">01</span>
+          <span class="dossier-meta">ARSITEKTUR UJIAN &amp; TAKTIK KOSAKATA (140 SOAL / 115 MENIT)</span>
+        </div>
+      </div>
+      <h2 class="section-heading" id="heading-strategi">Strategi Penguasaan Kosakata di Tiga Seksi TOEFL ITP</h2>
+      <p class="section-desc">Di TOEFL ITP Level 1, kosakata tidak diuji sebagai hafalan definisi terpisah, melainkan melalui parafrasa di Listening, ketepatan bentuk kata di Structure, dan substitusi kontekstual di Reading.</p>
+
+      <div class="strategy-grid">
+        <article class="strategy-card">
+          <div class="strategy-head">
+            <h3 class="strategy-title">Listening Comprehension</h3>
+            <span class="tag tag-slate">50 Soal · ~35–40 Mnt</span>
+          </div>
+          <ul class="strategy-list">
+            <li><strong>Fokus Pembicara Kedua:</strong> Di Part A (30 dialog pendek), kunci jawaban hampir selalu berada pada ucapan pembicara kedua dalam bentuk <em>restatement</em> (parafrasa/sinonim).</li>
+            <li><strong>Jebakan Idiom &amp; Phrasal Verbs:</strong> Makna literal sering menipu (misal <em>“not broken in yet”</em> berarti sepatu masih kaku/menyakitkan kaki, bukan rusak).</li>
+            <li><strong>Hindari Bunyi Mirip:</strong> Pilihan jawaban yang mengulang bunyi kata persis dari audio umumnya jebakan; pilih sinonimnya.</li>
+          </ul>
+        </article>
+
+        <article class="strategy-card">
+          <div class="strategy-head">
+            <h3 class="strategy-title">Structure &amp; Written Expression</h3>
+            <span class="tag tag-amber">40 Soal · 25 Mnt</span>
+          </div>
+          <ul class="strategy-list">
+            <li><strong>Word Form (Skill 32):</strong> Cek posisi kata sebagai <em>Noun, Verb, Adjective,</em> atau <em>Adverb</em> serta bedakan orang vs bidang (<em>accountant</em> vs <em>accounting</em>).</li>
+            <li><strong>Kata Pengecoh (Usage):</strong> Bedakan pasangan klasik seperti <em>make/do</em>, <em>other/another</em>, adjektiva berakhiran <em>-ly</em> (<em>friendly, costly</em>), serta adjektiva <em>-ed/-ing</em>.</li>
+            <li><strong>Agreement &amp; Inversi:</strong> Waspadai frasa penyela (<em>along with, as well as</em>) dan pemicu inversi (<em>Never, Not only, Hardly</em> vs <em>Hardly anyone</em>).</li>
+          </ul>
+        </article>
+
+        <article class="strategy-card">
+          <div class="strategy-head">
+            <h3 class="strategy-title">Reading Comprehension</h3>
+            <span class="tag tag-pos">50 Soal · 55 Mnt</span>
+          </div>
+          <ul class="strategy-list">
+            <li><strong>Substitusi Kontekstual:</strong> Jangan mengandalkan satu arti kamus lepas. Masukkan pilihan jawaban langsung ke kalimat asal di bacaan untuk menguji kelogisan makna.</li>
+            <li><strong>Baca Kalimat Sebelum &amp; Sesudah:</strong> Cari penanda hubungan seperti <em>however, because, for example,</em> atau appositif (tanda koma/tanda hubung).</li>
+            <li><strong>Jebakan Kata Sama:</strong> Opsi yang menyalin kata persis dari teks namun arah kesimpulannya bertentangan adalah pengecoh utama.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="aside-box">
+        <div class="aside-header">
+          <h3 class="aside-title">Matriks Petunjuk Konteks (Context Clues) untuk Soal Vocabulary &amp; Inference</h3>
+          <span class="dossier-meta">SUMBER: WEBSTER · LONGMAN · MODUL TOEFL</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Jenis Petunjuk</th>
+                <th>Kata Sinyal di Bacaan</th>
+                <th>Cara Menebak Arti</th>
+                <th>Contoh Pola Kalimat TOEFL</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Definisi / Appositif</strong></td>
+                <td><em>is, means, refers to, or, that is, tanda koma ( , ... , )</em></td>
+                <td>Arti kata dijelaskan langsung tepat setelah koma atau kata hubung.</td>
+                <td><em>“<strong>An anomaly</strong>, or an unusual departure from the norm, puzzled scientists.”</em></td>
+              </tr>
+              <tr>
+                <td><strong>Kontras / Pertentangan</strong></td>
+                <td><em>however, although, whereas, in contrast, unlike, despite</em></td>
+                <td>Arti kata berlawanan dengan sifat atau kondisi di klausa pembanding.</td>
+                <td><em>“Unlike his <strong>capricious</strong> brother, Mark was remarkably steady and predictable.”</em></td>
+              </tr>
+              <tr>
+                <td><strong>Sebab–Akibat</strong></td>
+                <td><em>because, since, therefore, consequently, lead to, cause</em></td>
+                <td>Gunakan logika konsekuensi untuk menyimpulkan sifat kata yang ditanyakan.</td>
+                <td><em>“Because rainfall was <strong>depleted</strong>, farmers faced severe water shortages.”</em></td>
+              </tr>
+              <tr>
+                <td><strong>Contoh / Ilustrasi</strong></td>
+                <td><em>such as, for example, including, for instance</em></td>
+                <td>Rangkum kategori umum dari contoh-contoh spesifik yang disebutkan.</td>
+                <td><em>“<strong>Cumbersome</strong> equipment, such as heavy lead suits and bulky tanks, slowed divers.”</em></td>
+              </tr>
+              <tr>
+                <td><strong>Akar &amp; Imbuhan</strong></td>
+                <td><em>un-/in-/dis-, pre-, re-, -tion, -able, -ify, -less</em></td>
+                <td>Pecah prefiks (makna arah/negasi) dan sufiks (kelas kata).</td>
+                <td><em>“<strong>Inaccessible</strong>” = in- (tidak) + access + -ible (dapat) → tidak dapat dijangkau.</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: KAMUS INTERAKTIF -->
+    <section id="sec-kamus" aria-labelledby="heading-kamus">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">02</span>
+          <span class="dossier-meta">KAMUS INTERAKTIF · PENCARIAN INSTAN &amp; FILTER KATEGORI</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="exportBookmarksCsv()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Ekspor Hafalan (CSV)
+        </button>
+      </div>
+      <h2 class="section-heading" id="heading-kamus">Kamus Kosakata TOEFL ITP Lengkap</h2>
+      <p class="section-desc">Cari kata dalam bahasa Inggris atau Indonesia, saring berdasarkan kategori, dengarkan pelafalan bahasa Inggris (US), lalu tandai kata yang ingin diulang atau sudah dikuasai.</p>
+
+      <div class="controls-panel">
+        <div class="search-row">
+          <div class="field-group">
+            <label for="vocab-search" class="field-label">Cari Kata, Sinonim, Antonim, atau Arti</label>
+            <div class="search-input-wrap">
+              <input type="search" id="vocab-search" class="text-input" placeholder="Ketik misal: deplete, clout, lay my hands on, make vs do..." oninput="handleSearchInput(this.value)" autocomplete="off" autocapitalize="none" spellcheck="false">
+              <button type="button" class="clear-search-btn" id="clear-search-btn" onclick="clearSearch()" aria-label="Hapus pencarian" hidden>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="vocab-status-filter" class="field-label">Status Hafalan</label>
+            <select id="vocab-status-filter" class="select-input" onchange="setQuickFilter(this.value)">
+              <option value="all">Semua Status</option>
+              <option value="bookmarked">Daftar Hafalan ★</option>
+              <option value="unmastered">Belum Dikuasai</option>
+              <option value="mastered">Sudah Dikuasai ✓</option>
+              <option value="high">Prioritas Tinggi (Sering Muncul)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="vocab-sort" class="field-label">Urutkan</label>
+            <select id="vocab-sort" class="select-input" onchange="setSortMode(this.value)">
+              <option value="default">Urutan Rekomendasi</option>
+              <option value="az">Alfabet A–Z</option>
+              <option value="za">Alfabet Z–A</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Filter Kategori Materi</span>
+          <div class="chip-group" id="category-chips" role="group" aria-label="Filter kategori kamus"></div>
+        </div>
+
+        <div class="results-meta">
+          <span class="status-note" id="vocab-count-label">Menampilkan 0 entri</span>
+          <button type="button" class="btn btn-sm" id="reset-progress-btn" onclick="handleResetProgress(this)">Reset Progres Belajar</button>
+        </div>
+      </div>
+
+      <div id="vocab-grid" class="vocab-grid" style="margin-top: var(--space-md);"></div>
+      <div id="vocab-pagination" style="display: flex; justify-content: center; margin-top: var(--space-md);"></div>
+
+      <!-- Compact Reference: 400 Must-Have Words Excerpt from Modul TOEFL Prep -->
+      <div class="collapse-panel" style="margin-top: var(--space-lg);">
+        <button type="button" class="collapse-trigger" id="modul-toggle-btn" onclick="toggleModulIndex()" aria-expanded="false">
+          <span>Indeks Cepat Kosakata Inti Modul TOEFL (A–F, 120+ Kata Wajib)</span>
+          <span class="dossier-meta" id="modul-toggle-label">BUKA DAFTAR ▾</span>
+        </button>
+        <div id="modul-index-body" hidden>
+          <p class="section-desc" style="margin-top: var(--space-sm); margin-bottom: var(--space-sm);">Daftar kosakata akademik esensial dari bagian <em>400 Must-Have Words for the TOEFL</em> di Modul TOEFL Preparation. Ketuk kata mana saja untuk mendengar lafal bahasa Inggrisnya.</p>
+          <div class="modul-word-grid" id="modul-word-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: STUDIO FLASHCARD -->
+    <section id="sec-flashcard" aria-labelledby="heading-flashcard">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">03</span>
+          <span class="dossier-meta">LATIHAN HAFALAN AKTIF · TAP UNTUK MEMBALIK KARTU</span>
+        </div>
+      </div>
+      <h2 class="section-heading" id="heading-flashcard">Studio Flashcard Hafalan Cepat</h2>
+      <p class="section-desc">Dirancang nyaman untuk belajar satu tangan di layar iPhone. Pilih dek latihan, ketuk kartu untuk melihat arti &amp; contoh kalimat, lalu tandai penguasaanmu.</p>
+
+      <div class="flashcard-shell">
+        <div class="flashcard-controls">
+          <div class="field-group" style="flex: 1 1 220px;">
+            <label for="fc-deck-select" class="field-label">Pilih Dek Flashcard</label>
+            <select id="fc-deck-select" class="select-input" onchange="changeFlashcardDeck(this.value)">
+              <option value="all">Semua Kategori</option>
+              <option value="bookmarked">Daftar Hafalan ★ Saya</option>
+              <option value="unmastered">Kata Belum Dikuasai</option>
+              <option value="awl">Academic Word List (AWL)</option>
+              <option value="synant">Sinonim &amp; Antonim</option>
+              <option value="idiom">Idioms &amp; Phrasal Verbs</option>
+              <option value="wordfamily">Word Families (N–V–Adj–Adv)</option>
+              <option value="confusing">Kata Pengecoh (Confusing Words)</option>
+            </select>
+          </div>
+          <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+            <button type="button" class="btn" onclick="shuffleFlashcards()">Acak Urutan</button>
+            <button type="button" class="btn btn-secondary" onclick="speakCurrentFlashcard()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              Dengar Lafal
+            </button>
+          </div>
+        </div>
+
+        <div id="fc-progress-meta" class="status-note">Kartu 1 dari 1</div>
+
+        <div class="flashcard-card" id="flashcard-stage" role="button" tabindex="0" onclick="flipFlashcard()" onkeydown="handleFlashcardKey(event)" aria-label="Kartu flashcard, ketuk untuk membalik">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <div class="fc-nav">
+          <button type="button" class="btn" onclick="prevFlashcard()">← Sebelumnya</button>
+          <button type="button" class="btn" id="fc-bookmark-btn" onclick="toggleFlashcardBookmark()">★ Simpan</button>
+          <button type="button" class="btn btn-primary" id="fc-master-btn" onclick="toggleFlashcardMastered()">✓ Sudah Hafal</button>
+          <button type="button" class="btn" onclick="nextFlashcard()">Berikutnya →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: BANK LATIHAN SOAL INTERAKTIF -->
+    <section id="sec-kuis" aria-labelledby="heading-kuis">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">04</span>
+          <span class="dossier-meta">BANK SOAL INTERAKTIF · KUNCI JAWABAN &amp; PEMBAHASAN LANGSUNG</span>
+        </div>
+        <button type="button" class="btn btn-sm" id="reset-quiz-btn" onclick="handleResetQuiz(this)">Ulangi Semua Kuis</button>
+      </div>
+      <h2 class="section-heading" id="heading-kuis">Latihan Soal Kosakata TOEFL ITP</h2>
+      <p class="section-desc">Uji pemahaman melalui 32 soal berstandar ETS Practice Test Level 1 Vol. 3, CMedia Practice Test, Modul TOEFL, serta soal-toefl-01. Pilih jawaban untuk melihat kunci dan pembahasan lengkapnya.</p>
+
+      <div class="controls-panel" style="margin-bottom: var(--space-md);">
+        <div class="field-group">
+          <span class="field-label">Pilih Mode Latihan</span>
+          <div class="chip-group" id="quiz-mode-chips" role="group" aria-label="Filter mode latihan soal"></div>
+        </div>
+        <div class="results-meta">
+          <span class="status-note" id="quiz-score-banner">Skor Saat Ini: 0 benar dari 0 terjawab</span>
+          <span class="status-note" id="quiz-filter-note">Menampilkan 32 soal</span>
+        </div>
+      </div>
+
+      <div id="quiz-list" class="quiz-shell"></div>
+    </section>
+
+    <footer>
+      <strong>Referensi Sumber Materi:</strong>
+      <span>ETS TOEFL ITP Practice Tests Level 1, Volume 3 · Longman Complete Course for the TOEFL Test · Cliffs TOEFL Preparation Guide · Modul TOEFL Preparation Edisi I (CV Nata Karya / Kemdiktisaintek) · E-Book Practice Test TOEFL ITP 01 (CMedia) · Koleksi Soal TOEFL 01 · Panduan Analisis Psikometri &amp; Strategi Reading/Structure TOEFL ITP (Webster, Bahasa Inggris Net, BIC).</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATASET: KAMUS KOSAKATA TOEFL ITP LENGKAP (115 ENTRI TERSTRUKTUR)
+    // =========================================================================
+    const CATEGORIES = [
+      { id: `all`, label: `Semua` },
+      { id: `awl`, label: `Academic Word List` },
+      { id: `synant`, label: `Sinonim & Antonim` },
+      { id: `idiom`, label: `Idioms & Phrasal Verbs` },
+      { id: `wordfamily`, label: `Word Families` },
+      { id: `confusing`, label: `Kata Pengecoh` }
+    ];
+
+    const VOCAB_DB = [
+      // --- 1. ACADEMIC WORD LIST (AWL) — dari 400 Must-Have Words Modul & ETS ---
+      {
+        id: `awl-abandon`,
+        word: `abandon`,
+        ipa: `/əˈbæn.dən/`,
+        pos: `Verb`,
+        cat: `awl`,
+        freq: `high`,
+        meaning: `meninggalkan, menghentikan, atau membatalkan sepenuhnya`,
+        synonyms: `desert, forsake, relinquish, give up`,
+        antonyms: `maintain, retain, continue, uphold`,
+        exampleEn: `Early settlers had to abandon the arid valley after several consecutive droughts.`,
+        exampleId: `Para pemukim awal terpaksa meninggalkan lembah gersang itu setelah kekeringan berturut-turut.`,
+        source: `Modul TOEFL Prep (400 Must-Have Words)`
+      },
+      {
+        id: `awl-accumulate`,
+        word: `accumulate`,
+        ipa: `/əˈkjuː.mjə.leɪt/`,
+        pos: `Verb`,
+        cat: `awl`,
+        freq: `high`,
+        meaning: `mengumpulkan atau menumpuk secara bertahap`,
+        synonyms: `amass, gather, accrue, pile up`,
+        antonyms: `disperse, dissipate, squander, deplete`,
+        exampleEn: `Sediments accumulate on the ocean floor over millions of years to form rock strata.`,
+        exampleId: `Sedimen menumpuk di dasar laut selama jutaan tahun hingga membentuk lapisan batuan.`,
+        source: `Modul TOEFL Prep`
+      },
+      {
+        id: `awl-acquire`,
+        word: `acquire`,
+        ipa: `/əˈkwaɪər/`,
+        pos: `Verb`,
+        cat: `awl`,
+        freq: `high`,
+        meaning: `memperoleh, mendapatkan, atau menguasai (keterampilan/aset)`,
+        synonyms: `obtain, gain, attain, procure`,
+        antonyms: `forfeit, lose, surrender`,
+        exampleEn: `Young birds acquire distinct vocal patterns by listening to adult members of their flock.`,
+        exampleId: `Burung muda memperoleh pola suara khas dengan mendengarkan anggota dewasa di kawanannya.`,
+        source: `Modul TOEFL Prep`
+      },
+      {
+        id: `awl-adjacent`,
+        word: `adjacent`,
+        ipa: `/əˈdʒeɪ.sənt/`,
+        pos: `Adjective`,
+        cat: `awl`,
+        freq: `high`,
+        meaning: `bersebelahan, berdekatan langsung`,
+        synonyms: `neighboring, adjoining, contiguous, next to`,
+        antonyms: `distant, remote, detached`,
+        exampleEn: `The laboratory is located in the building adjacent to the main university library.`,
+        exampleId: `Laboratorium tersebut terletak di gedung yang bersebelahan dengan perpustakaan utama universitas.`,
+        source: `Modul TOEFL Prep`
+      },
+      {
+        id: `awl-advocate`,
+        word: `advocate`,
+        ipa: `/ˈæd.və.keɪt/`,
+        pos: `Verb / Noun`,
+        cat: `awl`,
+        freq: `high`,
+        meaning: `mendukung secara terbuka, menganjurkan; (N) pendukung/pembela`,
+        synonyms: `champion, endorse, promote, support`,
+        antonyms: `oppose, condemn, discourage`,
+        exampleEn: `Many marine biologists advocate stricter limits on commercial harvesting in the bay.`,
+        exampleId: `Banyak ahli biologi laut mendukung pembatasan lebih ketat atas penangkapan komersial di teluk.`,
+        source: `Modul TOEFL Prep`
+      },
+      {
+        id: `awl-affluence`,
+        word: `affluence`,
+        ipa: `/ˈæf.lu.əns/`,
+        pos: `Noun`,
+        cat: `awl`,
+        freq: `med`,
+        meaning: `kemakmuran, kekayaan materi yang berlimpah`,
+        synonyms: `wealth, prosperity, opulence`,
+        antonyms: `poverty, scarcity, destitution`,
+        exampleEn: `Rapid industrial growth brought unprecedented affluence to coastal trading cities.`,
+        exampleId: `Pertumbuhan industri yang cepat membawa kemakmuran luar biasa bagi kota-kota dagang pesisir.`,
+        source: `Modul TOEFL Prep`
+      },
+      {
+        id: `awl-aggravate`,
+        word: `aggravate`,
+        ipa: `/ˈæɡ.rə.veɪt/`,
+        pos: `Verb`,
+        cat: `awl`,
+        freq: `high`,
+        meaning: `memperburuk atau memperparah suatu keadaan/masalah`,
+        synonyms: `worsen, exacerbate, intensify`,
+        antonyms: `alleviate, mitigate, soothe, ease`,
+        exampleEn: `Deforestation on steep slopes can aggravate seasonal flooding in lowland areas.`,
+        exampleId: `Penggundulan hutan di lereng curam dapat memperparah banjir musiman di dataran rendah.`,
+        source: `Modul TOEFL Prep`
+      },
+      {
+        id: `awl-ambiguous`,
+        word: `ambiguous`,
+        ipa: `/æmˈbɪɡ.ju.əs/`,
+        pos: `Adjective`,
+        cat: `awl`,
+        freq: `high`,
+        meaning: `bermakna ganda, tidak jelas, atau membingungkan`,
+        synonyms: `vague, equivocal, unclear, cryptic`,
+        antonyms: `explicit, unambiguous, clear, definite`,
+        exampleEn: `Because the wording of the treaty was ambiguous, both nations interpreted it differently.`,
+        exampleId: `Karena redaksi perjanjian itu bermakna ganda, kedua negara menafsirkannya secara berbeda.`,
+        source: `Modul TOEFL Prep`
+      },
+      {
+        id: `awl-anomaly`,
+        word: `anomaly`,
+        ipa: `/əˈnɒm.ə.li/`,
+        pos: `Noun`,
+        cat: `awl`,
+        freq: `high`,
+        meaning: `kejanggalan, penyimpangan dari pola umum atau aturan`,
+        synonyms: `aberration, irregularity, exception, deviation`,
+        antonyms: `norm, regularity, standard`,
+        exampleEn: `Astronomers noticed an unexpected gravitational anomaly near the outer planet's orbit.`,
+        exampleId: `Para astronom melihat penyimpangan gravitasi tak terduga di dekat orbit planet terluar.`,
+        source: `Modul TOEFL Prep`
+      },
+      {
+        id: `awl-anticipate`,
+        word: `anticipate`,
+        ipa: `/ænˈtɪs.ɪ.peɪt/`,
+        pos: `Verb`,
+        cat: `awl`,
+        freq: `high`,
+        meaning: `memperkirakan, mengantisipasi, atau mengharapkan sebelumnya`,
+        synonyms: `foresee, predict, expect, forecast`,
+        antonyms: `be surprised by, overlook`,
+        exampleEn: `Urban planners did not anticipate how rapidly factory workers would migrate to the suburbs.`,
+        exampleId: `Perencana kota tidak memperkirakan seberapa cepat pekerja pabrik akan pindah ke pinggiran kota.`,
+        source: `Modul TOEFL Prep & EduPoint`
+      },
+      {
+        id: `awl-arbitrary`,
+        word: `arbitrary`,
+        ipa: `/ˈɑː.bɪ.trər.i/`,
+        pos: `Adjective`,
+        cat: `awl`,
+        freq: `high`,
+        meaning: `sewenang-wenang, acak, atau tanpa dasar aturan logis`,
+        synonyms: `random, capricious, discretionary, unsystematic`,
+        antonyms: `systematic, reasoned, objective, methodical`,
+        exampleEn: `The boundaries between those early districts were largely arbitrary rather than geographic.`,
+        exampleId: `Batas antar-distrik awal itu sebagian besar bersifat acak ketimbang mengikuti kondisi geografis.`,
+        source: `Modul TOEFL Prep`
+      },
+      {
+        id: `awl-ascertain`,
+        word: `ascertain`,
+        ipa: `/ˌæs.əˈteɪn/`,
+        pos: `Verb`,
+        cat: `awl`,
+        freq: `med`,
+        meaning: `memastikan atau menemukan fakta secara pasti lewat penyelidikan`,
+        synonyms: `determine, verify, establish, confirm`,
+        antonyms: `guess, assume, overlook`,
+        exampleEn: `Geologists use seismic waves to ascertain the density of Earth's inner core.`,
+        exampleId: `Ahli geologi menggunakan gelombang seismik untuk memastikan kepadatan inti dalam Bumi.`,
+        source: `Modul TOEFL Prep & ETS Vol. 3`
+      },
+      {
+        id: `awl-assess`,
+        word: `assess`,
+        ipa: `/əˈses/`,
+        pos: `Verb`,
+        cat: `awl`,
+        freq: `high`,
+        meaning: `menilai, mengevaluasi, atau menaksir mutu/nilai sesuatu`,
+        synonyms: `evaluate, appraise, gauge, estimate`,
+        antonyms: `ignore, neglect`,
+        exampleEn: `The committee will assess the environmental impact before approving the dam project.`,
+        exampleId: `Komite akan mengevaluasi dampak lingkungan sebelum menyetujui proyek bendungan tersebut.`,
+        source: `Modul TOEFL Prep`
+      },
+      {
+        id: `awl-augment`,
+        word: `augment`,
+        ipa: `/ɔːɡˈment/`,
+        pos: `Verb`,
+        cat: `awl`,
+        freq: `med`,
+        meaning: `menambah, memperbesar, atau meningkatkan jumlah/ukuran`,
+        synonyms: `increase, supplement, boost, expand`,
+        antonyms: `diminish, reduce, curtail`,
+        exampleEn: `Solar panels were installed to augment the facility's primary electrical supply.`,
+        exampleId: `Panel surya dipasang untuk menambah pasokan listrik utama fasilitas tersebut.`,
+        source: `Modul TOEFL Prep`
+      },
+      {
+        id: `awl-capricious`,
+        word: `capricious`,
+        ipa: `/kəˈprɪʃ.əs/`,
+        pos: `Adjective`,
+        cat: `awl`,
+        freq: `med`,
+        meaning: `berubah-ubah secara tiba-tiba, tidak menentu (sikap/cuaca)`,
+        synonyms: `fickle, erratic, unpredictable, volatile`,
+        antonyms: `steadfast, consistent, predictable`,
+        exampleEn: `Mountain weather is notoriously capricious, shifting from clear skies to blizzards in minutes.`,
+        exampleId: `Cuaca pegunungan terkenal tidak menentu, berubah dari langit cerah ke badai salju dalam hitungan menit.`,
+        source: `Modul TOEFL Prep`
+      },
+      {
+        id: `awl-catastrophic`,
+        word: `catastrophic`,
+        ipa: `/ˌkæt.əˈstrɒf.ɪk/`,
+        pos: `Adjective`,
+        cat: `awl`,
+        freq: `high`,
+        meaning: `bersifat bencana besar atau membawa kehancuran parah`,
+        synonyms: `disastrous, devastating, calamitous, ruinous`,
+        antonyms: `beneficial, favorable, harmless`,
+        exampleEn: `A catastrophic volcanic eruption blanketed the ancient settlement in thick ash.`,
+        exampleId: `Letusan gunung berapi yang dahsyat menyelimuti permukiman kuno itu dengan abu tebal.`,
+        source: `Modul TOEFL Prep`
+      },
+      {
+        id: `awl-cease`,
+        word: `cease`,
+        ipa: `/siːs/`,
+        pos: `Verb`,
+        cat: `awl`,
+        freq: `high`,
+        meaning: `berhenti, mengakhiri, atau tidak berlangsung lagi`,
+        synonyms: `halt, discontinue, stop, terminate`,
+        antonyms: `commence, initiate, persist, resume`,
+        exampleEn: `Production at the old textile mill did not cease until cheaper synthetic fibers arrived.`,
+        exampleId: `Produksi di pabrik tekstil tua itu baru berhenti setelah serat sintetis yang lebih murah hadir.`,
+        source: `Modul TOEFL Prep`
+      },
+      {
+        id: `awl-coerce`,
+        word: `coerce`,
+        ipa: `/kəʊˈɜːs/`,
+        pos: `Verb`,
+        cat: `awl`,
+        freq: `med`,
+        meaning: `memaksa seseorang melakukan sesuatu dengan tekanan atau ancaman`,
+        synonyms: `compel, force, intimidate, pressure`,
+        antonyms: `persuade, coax, allow freely`,
+        exampleEn: `Local merchants refused to be coerced into paying unauthorized transit fees.`,
+        exampleId: `Pedagang lokal menolak dipaksa membayar pungutan lintas yang tidak resmi.`,
+        source: `Modul TOEFL Prep`
+      },
+      {
+        id: `awl-coincide`,
+        word: `coincide`,
+        ipa: `/ˌkəʊ.ɪnˈsaɪd/`,
+        pos: `Verb`,
+        cat: `awl`,
+        freq: `high`,
+        meaning: `terjadi bersamaan pada waktu yang sama; sesuai/berimpit`,
+        synonyms: `concur, overlap, correspond, match`,
+        antonyms: `diverge, clash, differ`,
+        exampleEn: `The peak of the oyster harvest tended to coincide with cooler autumn temperatures.`,
+        exampleId: `Puncak panen tiram cenderung bertepatan dengan suhu musim gugur yang lebih sejuk.`,
+        source: `Modul TOEFL Prep & ETS Vol. 3`
+      },
+      {
+        id: `awl-compensate`,
+        word: `compensate`,
+        ipa: `/ˈkɒm.pən.seɪt/`,
+        pos: `Verb`,
+        cat: `awl`,
+        freq: `high`,
+        meaning: `mengimbangi kekurangan, atau memberi ganti rugi/imbalan`,
+        synonyms: `offset, balance, reimburse, make up for`,
+        antonyms: `penalize, deprive`,
+        exampleEn: `Some nocturnal mammals rely on acute hearing to compensate for poor eyesight.`,
+        exampleId: `Sebagian mamalia nokturnal mengandalkan pendengaran tajam untuk mengimbangi penglihatan yang lemah.`,
+        source: `Modul TOEFL Prep`
+      },
+      {
+        id: `awl-condemn`,
+        word: `condemn`,
+        ipa: `/kənˈdem/`,
+        pos: `Verb`,
+        cat: `awl`,
+        freq: `med`,
+        meaning: `mengecam keras, menyalahkan, atau menyatakan tidak layak`,
+        synonyms: `denounce, censure, criticize, disapprove`,
+        antonyms: `praise, commend, endorse`,
+        exampleEn: `Critics initially condemned the minimalist sculpture before recognizing its bold geometry.`,
+        exampleId: `Para kritikus awalnya mengecam patung minimalis itu sebelum mengakui keberanian geometrinya.`,
+        source: `Modul TOEFL Prep`
+      },
+      {
+        id: `awl-consequence`,
+        word: `consequence`,
+        ipa: `/ˈkɒn.sɪ.kwəns/`,
+        pos: `Noun`,
+        cat: `awl`,
+        freq: `high`,
+        meaning: `akibat, dampak, atau hasil dari suatu tindakan`,
+        synonyms: `outcome, result, ramification, aftermath`,
+        antonyms: `cause, origin, source`,
+        exampleEn: `Soil salinization is an unintended consequence of poorly drained irrigation networks.`,
+        exampleId: `Penggaraman tanah adalah dampak tak disengaja dari jaringan irigasi berdrainase buruk.`,
+        source: `Modul TOEFL Prep & BIC`
+      },
+      {
+        id: `awl-constraint`,
+        word: `constraint`,
+        ipa: `/kənˈstreɪnt/`,
+        pos: `Noun`,
+        cat: `awl`,
+        freq: `high`,
+        meaning: `batasan, kendala, atau kekangan yang membatasi ruang gerak`,
+        synonyms: `limitation, restriction, curb, restraint`,
+        antonyms: `freedom, latitude, liberation`,
+        exampleEn: `Budgetary constraints forced the observatory to delay launching its new telescope.`,
+        exampleId: `Keterbatasan anggaran memaksa observatorium menunda peluncuran teleskop barunya.`,
+        source: `Modul TOEFL Prep`
+      },
+      {
+        id: `awl-contemplate`,
+        word: `contemplate`,
+        ipa: `/ˈkɒn.təm.pleɪt/`,
+        pos: `Verb`,
+        cat: `awl`,
+        freq: `med`,
+        meaning: `merenungkan secara mendalam atau mempertimbangkan dengan saksama`,
+        synonyms: `ponder, consider, reflect on, deliberate`,
+        antonyms: `disregard, dismiss, act impulsively`,
+        exampleEn: `Philosophers have long contemplated the relationship between language and human thought.`,
+        exampleId: `Para filsuf sejak lama merenungkan hubungan antara bahasa dan pemikiran manusia.`,
+        source: `Modul TOEFL Prep`
+      },
+      {
+        id: `awl-convey`,
+        word: `convey`,
+        ipa: `/kənˈveɪ/`,
+        pos: `Verb`,
+        cat: `awl`,
+        freq: `high`,
+        meaning: `menyampaikan (ide/pesan/emosi) atau mengangkut`,
+        synonyms: `communicate, transmit, express, impart`,
+        antonyms: `withhold, suppress, conceal`,
+        exampleEn: `Oral storytellers use rhythm and gesture to convey moral lessons across generations.`,
+        exampleId: `Pencerita lisan memakai ritme dan gestur untuk menyampaikan pesan moral lintas generasi.`,
+        source: `Modul TOEFL Prep & ETS Vol. 3`
+      },
+      {
+        id: `awl-corrode`,
+        word: `corrode`,
+        ipa: `/kəˈrəʊd/`,
+        pos: `Verb`,
+        cat: `awl`,
+        freq: `med`,
+        meaning: `mengikis atau merusak logam/bahan secara bertahap akibat reaksi kimia`,
+        synonyms: `erode, rust, wear away, deteriorate`,
+        antonyms: `preserve, fortify, reinforce`,
+        exampleEn: `Sulfuric acid clouds in the atmosphere of Venus would rapidly corrode standard spacecraft metals.`,
+        exampleId: `Awan asam sulfat di atmosfer Venus akan cepat mengikis logam wahana antariksa biasa.`,
+        source: `Modul TOEFL Prep & soal-toefl-01`
+      },
+      {
+        id: `awl-cumbersome`,
+        word: `cumbersome`,
+        ipa: `/ˈkʌm.bə.səm/`,
+        pos: `Adjective`,
+        cat: `awl`,
+        freq: `high`,
+        meaning: `besar, berat, rumit, dan sulit ditangani atau dibawa`,
+        synonyms: `unwieldy, awkward, bulky, clumsy`,
+        antonyms: `compact, portable, streamlined, manageable`,
+        exampleEn: `Early mechanical calculators were too cumbersome to be carried from office to office.`,
+        exampleId: `Kalkulator mekanik awal terlalu besar dan berat untuk dibawa berpindah-pindah kantor.`,
+        source: `Modul TOEFL Prep`
+      },
+      {
+        id: `awl-decipher`,
+        word: `decipher`,
+        ipa: `/dɪˈsaɪ.fər/`,
+        pos: `Verb`,
+        cat: `awl`,
+        freq: `med`,
+        meaning: `menguraikan atau memecahkan kode, tulisan kuno, atau arti tersembunyi`,
+        synonyms: `decode, interpret, unravel, translate`,
+        antonyms: `encode, scramble, obscure`,
+        exampleEn: `Linguists spent decades trying to decipher the carved symbols on the stone tablet.`,
+        exampleId: `Ahli bahasa menghabiskan puluhan tahun mencoba menguraikan simbol pahatan di loh batu itu.`,
+        source: `Modul TOEFL Prep`
+      },
+      {
+        id: `awl-deplete`,
+        word: `deplete`,
+        ipa: `/dɪˈpliːt/`,
+        pos: `Verb`,
+        cat: `awl`,
+        freq: `high`,
+        meaning: `menguras habis atau sangat mengurangi cadangan sumber daya`,
+        synonyms: `exhaust, drain, consume, diminish`,
+        antonyms: `replenish, restore, augment`,
+        exampleEn: `Overfishing threatened to deplete commercial oyster beds along the northeastern coast.`,
+        exampleId: `Penangkapan berlebih mengancam menguras habis hamparan tiram komersial di pantai timur laut.`,
+        source: `Modul TOEFL Prep & ETS Vol. 3`
+      },
+      {
+        id: `awl-diminish`,
+        word: `diminish`,
+        ipa: `/dɪˈmɪn.ɪʃ/`,
+        pos: `Verb`,
+        cat: `awl`,
+        freq: `high`,
+        meaning: `berkurang, menyusut, atau menurunkan kadar/pentingnya sesuatu`,
+        synonyms: `decrease, dwindle, lessen, decline`,
+        antonyms: `escalate, expand, amplify, intensify`,
+        exampleEn: `Advances in refrigeration did not diminish the public's demand for fresh seasonal produce.`,
+        exampleId: `Kemajuan pendinginan tidak mengurangi permintaan masyarakat terhadap hasil bumi segar musiman.`,
+        source: `Modul TOEFL Prep`
+      },
+      {
+        id: `awl-distort`,
+        word: `distort`,
+        ipa: `/dɪˈstɔːt/`,
+        pos: `Verb`,
+        cat: `awl`,
+        freq: `high`,
+        meaning: `memutarbalikkan fakta atau mengubah bentuk/makna menjadi tidak akurat`,
+        synonyms: `twist, misrepresent, warp, falsify`,
+        antonyms: `clarify, represent accurately`,
+        exampleEn: `Thick atmospheric haze can distort telescopic observations of distant planetary surfaces.`,
+        exampleId: `Kabut atmosfer yang tebal dapat mendistorsi pengamatan teleskop terhadap permukaan planet jauh.`,
+        source: `Modul TOEFL Prep`
+      },
+      {
+        id: `awl-erode`,
+        word: `erode`,
+        ipa: `/ɪˈrəʊd/`,
+        pos: `Verb`,
+        cat: `awl`,
+        freq: `high`,
+        meaning: `mengikis permukaan tanah/batuan; melemahkan secara perlahan`,
+        synonyms: `wear away, weather, undermine, abrade`,
+        antonyms: `build up, reinforce, deposit`,
+        exampleEn: `Wind and seasonal flash floods slowly erode exposed sandstone formations in the desert.`,
+        exampleId: `Angin dan banjir bandang musiman perlahan mengikis formasi batu pasir terbuka di gurun.`,
+        source: `Modul TOEFL Prep`
+      },
+      {
+        id: `awl-erudite`,
+        word: `erudite`,
+        ipa: `/ˈer.ʊ.daɪt/`,
+        pos: `Adjective`,
+        cat: `awl`,
+        freq: `med`,
+        meaning: `berpengetahuan luas dan terpelajar (akademis mendalam)`,
+        synonyms: `scholarly, learned, knowledgeable, educated`,
+        antonyms: `ignorant, unlettered, uninformed`,
+        exampleEn: `The professor's erudite commentary illuminated subtle allusions in the classical epic.`,
+        exampleId: `Komentar terpelajar sang profesor menerangi kiasan halus dalam epos klasik tersebut.`,
+        source: `Modul TOEFL Prep`
+      },
+      {
+        id: `awl-evade`,
+        word: `evade`,
+        ipa: `/ɪˈveɪd/`,
+        pos: `Verb`,
+        cat: `awl`,
+        freq: `med`,
+        meaning: `menghindari atau mengelak secara cerdik dari bahaya/kewajiban`,
+        synonyms: `elude, dodge, avoid, sidestep`,
+        antonyms: `confront, face, encounter`,
+        exampleEn: `Small reef fish dart into coral crevices to evade larger nocturnal predators.`,
+        exampleId: `Ikan karang kecil melesat ke celah koral untuk menghindari predator nokturnal yang lebih besar.`,
+        source: `Modul TOEFL Prep`
+      },
+      {
+        id: `awl-evolve`,
+        word: `evolve`,
+        ipa: `/ɪˈvɒlv/`,
+        pos: `Verb`,
+        cat: `awl`,
+        freq: `high`,
+        meaning: `berkembang atau berevolusi secara bertahap menjadi lebih kompleks`,
+        synonyms: `develop, mature, progress, adapt`,
+        antonyms: `stagnate, regress, deteriorate`,
+        exampleEn: `Insect wings likely evolved from structures originally used for gliding or temperature regulation.`,
+        exampleId: `Sayap serangga kemungkinan berevolusi dari struktur yang awalnya dipakai untuk meluncur atau mengatur suhu.`,
+        source: `Modul TOEFL Prep & ETS Vol. 3`
+      },
+      {
+        id: `awl-feasible`,
+        word: `feasible`,
+        ipa: `/ˈfiː.zə.bəl/`,
+        pos: `Adjective`,
+        cat: `awl`,
+        freq: `high`,
+        meaning: `layak dikerjakan, mungkin dilakukan secara praktis`,
+        synonyms: `viable, practical, workable, achievable`,
+        antonyms: `impractical, unfeasible, impossible`,
+        exampleEn: `Engineers concluded that building a tidal barrier across the inlet was economically feasible.`,
+        exampleId: `Para insinyur menyimpulkan bahwa membangun penghalang pasang surut di teluk itu layak secara ekonomi.`,
+        source: `Modul TOEFL Prep (feasibly)`
+      },
+      {
+        id: `awl-fluctuate`,
+        word: `fluctuate`,
+        ipa: `/ˈflʌk.tʃu.eɪt/`,
+        pos: `Verb`,
+        cat: `awl`,
+        freq: `high`,
+        meaning: `naik-turun atau berubah secara tidak tetap dari waktu ke waktu`,
+        synonyms: `vary, waver, oscillate, shift`,
+        antonyms: `stabilize, remain constant, plateau`,
+        exampleEn: `Grain prices tend to fluctuate sharply whenever drought affects major agricultural regions.`,
+        exampleId: `Harga biji-bijian cenderung berfluktuasi tajam setiap kali kekeringan melanda sentra pertanian.`,
+        source: `Modul TOEFL Prep`
+      },
+
+      // --- 2. SINONIM & ANTONIM (Termasuk soal asli ETS Vol. 3 & CMedia) ---
+      {
+        id: `syn-constricted`,
+        word: `constricted`,
+        ipa: `/kənˈstrɪk.tɪd/`,
+        pos: `Adjective / Verb (V2/V3)`,
+        cat: `synant`,
+        freq: `high`,
+        meaning: `menyempit, terbatas, atau berkurang ruang/peluangnya`,
+        synonyms: `reduced, narrowed, restricted, compressed`,
+        antonyms: `expanded, broadened, widened, enlarged`,
+        exampleEn: `After the 1880s, employment opportunities in rural farming areas became severely constricted.`,
+        exampleId: `Setelah tahun 1880-an, peluang kerja di daerah pertanian pedesaan menjadi sangat terbatas/berkurang.`,
+        source: `ETS Practice Test Level 1 Vol. 3 (Reading #10)`
+      },
+      {
+        id: `syn-functioned`,
+        word: `functioned`,
+        ipa: `/ˈfʌŋk.ʃənd/`,
+        pos: `Verb (Past)`,
+        cat: `synant`,
+        freq: `high`,
+        meaning: `berfungsi, bertindak, atau bekerja menjalankan peran tertentu`,
+        synonyms: `acted, operated, served, worked`,
+        antonyms: `malfunctioned, failed, stalled`,
+        exampleEn: `The molten outer core functioned as a giant dynamo generating Earth's magnetic field.`,
+        exampleId: `Inti luar cair itu bertindak/berfungsi sebagai dinamo raksasa yang menghasilkan medan magnet Bumi.`,
+        source: `ETS Practice Test Level 1 Vol. 3 (Reading #17)`
+      },
+      {
+        id: `syn-clout`,
+        word: `clout`,
+        ipa: `/klaʊt/`,
+        pos: `Noun`,
+        cat: `synant`,
+        freq: `high`,
+        meaning: `pengaruh besar atau kekuatan politik/ekonomi`,
+        synonyms: `influence, sway, leverage, authority`,
+        antonyms: `powerlessness, impotence, insignificance`,
+        exampleEn: `Independent watermen wielded considerable political clout in state oyster regulations.`,
+        exampleId: `Para nelayan independen memegang pengaruh politik yang besar dalam regulasi tiram negara bagian.`,
+        source: `ETS Practice Test Level 1 Vol. 3 (Reading #24)`
+      },
+      {
+        id: `syn-link`,
+        word: `link`,
+        ipa: `/lɪŋk/`,
+        pos: `Verb / Noun`,
+        cat: `synant`,
+        freq: `high`,
+        meaning: `menghubungkan, menyambungkan, atau mengaitkan dua hal`,
+        synonyms: `join, connect, unite, associate`,
+        antonyms: `separate, sever, disconnect, detach`,
+        exampleEn: `Tiny hinge-like veins link the insect's wing membrane directly to its thorax muscles.`,
+        exampleId: `Urat kecil mirip engsel menghubungkan membran sayap serangga langsung ke otot toraksnya.`,
+        source: `ETS Practice Test Level 1 Vol. 3 (Reading #33)`
+      },
+      {
+        id: `syn-synonymous`,
+        word: `synonymous`,
+        ipa: `/sɪˈnɒn.ɪ.məs/`,
+        pos: `Adjective`,
+        cat: `synant`,
+        freq: `high`,
+        meaning: `identik, sebanding, atau selalu dikaitkan erat dengan suatu hal`,
+        synonyms: `comparable, equivalent, interchangeable, identical`,
+        antonyms: `distinct, unrelated, opposite`,
+        exampleEn: `Robert Capa is a name that has for many years been synonymous with war photography.`,
+        exampleId: `Robert Capa adalah nama yang selama bertahun-tahun identik/sebanding dengan fotografi perang.`,
+        source: `CMedia TOEFL ITP Practice Test 01 (#42)`
+      },
+      {
+        id: `syn-manufactured`,
+        word: `manufactured`,
+        ipa: `/ˌmæn.jəˈfæk.tʃərd/`,
+        pos: `Verb (Past) / Adj`,
+        cat: `synant`,
+        freq: `high`,
+        meaning: `diproduksi atau dibuat dalam skala industri/buatan`,
+        synonyms: `produced, fabricated, crafted, constructed`,
+        antonyms: `natural, raw, unrefined`,
+        exampleEn: `The town of Pullman manufactured luxury railway sleeping cars in the late nineteenth century.`,
+        exampleId: `Kota Pullman memproduksi gerbong tidur kereta api mewah pada akhir abad kesembilan belas.`,
+        source: `ETS Practice Test Level 1 Vol. 3 (Reading #18)`
+      },
+      {
+        id: `syn-abundant`,
+        word: `abundant`,
+        ipa: `/əˈbʌn.dənt/`,
+        pos: `Adjective`,
+        cat: `synant`,
+        freq: `high`,
+        meaning: `berlimpah ruah, tersedia dalam jumlah sangat banyak`,
+        synonyms: `plentiful, ample, copious, bountiful`,
+        antonyms: `scarce, sparse, meager, deficient`,
+        exampleEn: `Estuaries provide abundant nutrients that support diverse shellfish populations.`,
+        exampleId: `Muara menyediakan nutrisi berlimpah yang menopang populasi kerang-kerangan yang beragam.`,
+        source: `Longman & Cliffs TOEFL`
+      },
+      {
+        id: `syn-obscure`,
+        word: `obscure`,
+        ipa: `/əbˈskjʊər/`,
+        pos: `Adjective / Verb`,
+        cat: `synant`,
+        freq: `high`,
+        meaning: `tidak jelas, samar, atau kurang dikenal; (V) mengaburkan`,
+        synonyms: `vague, indistinct, little-known, conceal`,
+        antonyms: `clear, prominent, obvious, illuminate`,
+        exampleEn: `Dense cloud layers permanently obscure the solid rocky surface of Venus from optical telescopes.`,
+        exampleId: `Lapisan awan tebal secara permanen mengaburkan permukaan berbatu Venus dari teleskop optik.`,
+        source: `Longman & soal-toefl-01`
+      },
+      {
+        id: `syn-ephemeral`,
+        word: `ephemeral`,
+        ipa: `/ɪˈfem.ər.əl/`,
+        pos: `Adjective`,
+        cat: `synant`,
+        freq: `med`,
+        meaning: `berumur sangat pendek, sementara, atau cepat berlalu`,
+        synonyms: `fleeting, transitory, short-lived, momentary`,
+        antonyms: `enduring, permanent, perpetual, lasting`,
+        exampleEn: `Unlike written manuscripts, oral performances are ephemeral and reshaped each time they are heard.`,
+        exampleId: `Berbeda dari naskah tertulis, pertunjukan lisan bersifat sesaat dan dibentuk ulang tiap kali diperdengarkan.`,
+        source: `Cliffs TOEFL & ETS Vol. 3`
+      },
+      {
+        id: `syn-pragmatic`,
+        word: `pragmatic`,
+        ipa: `/præɡˈmæt.ɪk/`,
+        pos: `Adjective`,
+        cat: `synant`,
+        freq: `med`,
+        meaning: `praktis dan realistis berdasarkan kenyataan lapangan`,
+        synonyms: `practical, realistic, matter-of-fact, sensible`,
+        antonyms: `idealistic, impractical, theoretical`,
+        exampleEn: `The city adopted a pragmatic approach to transit congestion by expanding existing rail lines.`,
+        exampleId: `Kota itu mengambil pendekatan praktis untuk kemacetan dengan memperluas jalur rel yang sudah ada.`,
+        source: `Longman TOEFL`
+      },
+      {
+        id: `syn-mitigate`,
+        word: `mitigate`,
+        ipa: `/ˈmɪt.ɪ.ɡeɪt/`,
+        pos: `Verb`,
+        cat: `synant`,
+        freq: `high`,
+        meaning: `meringankan, meredakan, atau mengurangi dampak buruk`,
+        synonyms: `alleviate, lessen, ease, moderate`,
+        antonyms: `aggravate, exacerbate, intensify`,
+        exampleEn: `Coastal wetlands help mitigate storm surges before they reach densely populated neighborhoods.`,
+        exampleId: `Lahan basah pesisir membantu meredam gelombang badai sebelum mencapai permukiman padat.`,
+        source: `Cliffs TOEFL`
+      },
+      {
+        id: `syn-proliferate`,
+        word: `proliferate`,
+        ipa: `/prəˈlɪf.ər.eɪt/`,
+        pos: `Verb`,
+        cat: `synant`,
+        freq: `med`,
+        meaning: `berkembang biak atau bertambah banyak dengan sangat cepat`,
+        synonyms: `multiply, mushroom, burgeon, escalate`,
+        antonyms: `dwindle, decline, shrink, vanish`,
+        exampleEn: `Once printing presses became affordable, regional newspapers began to proliferate across towns.`,
+        exampleId: `Begitu mesin cetak menjadi terjangkau, surat kabar daerah mulai menjamur di berbagai kota.`,
+        source: `Longman TOEFL`
+      },
+      {
+        id: `syn-discrepancy`,
+        word: `discrepancy`,
+        ipa: `/dɪˈskrep.ən.si/`,
+        pos: `Noun`,
+        cat: `synant`,
+        freq: `high`,
+        meaning: `ketidaksesuaian, selisih, atau perbedaan antara dua data/fakta`,
+        synonyms: `inconsistency, divergence, disparity, mismatch`,
+        antonyms: `agreement, consistency, parity, harmony`,
+        exampleEn: `Chemists investigated the discrepancy between the predicted mass and the measured laboratory sample.`,
+        exampleId: `Ahli kimia menyelidiki selisih antara massa prediksi dan sampel laboratorium yang terukur.`,
+        source: `Cliffs TOEFL`
+      },
+      {
+        id: `syn-resilient`,
+        word: `resilient`,
+        ipa: `/rɪˈzɪl.i.ənt/`,
+        pos: `Adjective`,
+        cat: `synant`,
+        freq: `high`,
+        meaning: `tangguh, lentur, dan cepat pulih setelah mengalami tekanan/kerusakan`,
+        synonyms: `hardy, adaptable, flexible, durable`,
+        antonyms: `fragile, brittle, vulnerable`,
+        exampleEn: `Prairie grasses have deep root networks that make them resilient against wildfire and frost.`,
+        exampleId: `Rumput padang rumput memiliki jaringan akar dalam yang membuatnya tangguh menghadapi api dan embun beku.`,
+        source: `Longman TOEFL`
+      },
+      {
+        id: `syn-scrutinize`,
+        word: `scrutinize`,
+        ipa: `/ˈskruː.tɪ.naɪz/`,
+        pos: `Verb`,
+        cat: `synant`,
+        freq: `med`,
+        meaning: `memeriksa dengan sangat teliti dan cermat sampai detail kecil`,
+        synonyms: `examine, inspect, analyze, audit`,
+        antonyms: `skim, overlook, glance over`,
+        exampleEn: `Historians must scrutinize primary sources carefully because ancient chronicles often mix myth and fact.`,
+        exampleId: `Sejarawan harus memeriksa sumber primer secara cermat karena kronik kuno kerap mencampur mitos dan fakta.`,
+        source: `CMedia TOEFL & Cliffs`
+      },
+      {
+        id: `syn-ubiquitous`,
+        word: `ubiquitous`,
+        ipa: `/juːˈbɪk.wɪ.təs/`,
+        pos: `Adjective`,
+        cat: `synant`,
+        freq: `med`,
+        meaning: `ada di mana-mana secara bersamaan, sangat lumrah ditemukan`,
+        synonyms: `omnipresent, pervasive, universal, widespread`,
+        antonyms: `rare, scarce, localized, unique`,
+        exampleEn: `Plastic packaging became ubiquitous in mid-twentieth-century supermarkets within a single decade.`,
+        exampleId: `Kemasan plastik menjadi ada di mana-mana di supermarket pertengahan abad ke-20 hanya dalam satu dekade.`,
+        source: `Longman TOEFL`
+      },
+      {
+        id: `syn-meticulous`,
+        word: `meticulous`,
+        ipa: `/məˈtɪk.jə.ləs/`,
+        pos: `Adjective`,
+        cat: `synant`,
+        freq: `high`,
+        meaning: `sangat teliti, rapi, dan memperhatikan setiap detail kecil`,
+        synonyms: `thorough, painstaking, scrupulous, exact`,
+        antonyms: `careless, sloppy, negligent`,
+        exampleEn: `Restoring fragile medieval murals requires meticulous cleaning under magnified lighting.`,
+        exampleId: `Memulihkan mural abad pertengahan yang rapuh membutuhkan pembersihan sangat teliti di bawah cahaya pembesar.`,
+        source: `Cliffs TOEFL`
+      },
+      {
+        id: `syn-volatile`,
+        word: `volatile`,
+        ipa: `/ˈvɒl.ə.taɪl/`,
+        pos: `Adjective`,
+        cat: `synant`,
+        freq: `med`,
+        meaning: `mudah menguap (kimia); atau mudah berubah drastis / tidak stabil`,
+        synonyms: `unstable, erratic, explosive, unpredictable`,
+        antonyms: `stable, steady, constant, calm`,
+        exampleEn: `Without regulatory buffers, commodity markets can remain volatile during supply disruptions.`,
+        exampleId: `Tanpa penyangga regulasi, pasar komoditas dapat tetap bergejolak selama gangguan pasokan.`,
+        source: `Longman TOEFL`
+      },
+      {
+        id: `syn-viable`,
+        word: `viable`,
+        ipa: `/ˈvaɪ.ə.bəl/`,
+        pos: `Adjective`,
+        cat: `synant`,
+        freq: `high`,
+        meaning: `dapat bertahan hidup atau dapat berjalan berhasil secara nyata`,
+        synonyms: `feasible, workable, sustainable, practicable`,
+        antonyms: `unworkable, impossible, unsustainable`,
+        exampleEn: `Desalination became a viable option for arid coastal cities once membrane costs dropped.`,
+        exampleId: `Desalinasi menjadi opsi yang layak bagi kota pesisir kering begitu biaya membran turun.`,
+        source: `Longman & Cliffs`
+      },
+      {
+        id: `syn-ambivalent`,
+        word: `ambivalent`,
+        ipa: `/æmˈbɪv.ə.lənt/`,
+        pos: `Adjective`,
+        cat: `synant`,
+        freq: `med`,
+        meaning: `memiliki perasaan mendua atau sikap bertentangan sekaligus`,
+        synonyms: `conflicted, uncertain, indecisive, torn`,
+        antonyms: `decisive, certain, resolute, unequivocal`,
+        exampleEn: `Town residents felt ambivalent about the new railroad: eager for trade yet worried about noise.`,
+        exampleId: `Warga kota bersikap mendua terhadap jalur kereta baru: antusias akan perdagangan namun khawatir soal kebisingan.`,
+        source: `Cliffs TOEFL`
+      },
+      {
+        id: `syn-disseminate`,
+        word: `disseminate`,
+        ipa: `/dɪˈsem.ɪ.neɪt/`,
+        pos: `Verb`,
+        cat: `synant`,
+        freq: `med`,
+        meaning: `menyebarluaskan informasi, gagasan, atau pengetahuan secara luas`,
+        synonyms: `circulate, broadcast, spread, propagate`,
+        antonyms: `conceal, suppress, hoard, withhold`,
+        exampleEn: `Scientific journals disseminate peer-reviewed findings to researchers around the world.`,
+        exampleId: `Jurnal ilmiah menyebarluaskan temuan teruji sejawat kepada para peneliti di seluruh dunia.`,
+        source: `Modul TOEFL Prep (circulate)`
+      },
+      {
+        id: `syn-tedious`,
+        word: `tedious`,
+        ipa: `/ˈtiː.di.əs/`,
+        pos: `Adjective`,
+        cat: `synant`,
+        freq: `high`,
+        meaning: `membosankan, panjang, dan melelahkan karena berulang-ulang`,
+        synonyms: `monotonous, tiresome, dreary, dull`,
+        antonyms: `stimulating, engaging, exciting, brief`,
+        exampleEn: `Before automated scanners, cataloging thousands of museum artifacts by hand was a tedious task.`,
+        exampleId: `Sebelum ada pemindai otomatis, mendata ribuan artefak museum secara manual adalah tugas yang membosankan.`,
+        source: `Cliffs TOEFL`
+      },
+
+      // --- 3. IDIOMS & PHRASAL VERBS (Listening Part A & Structure) ---
+      {
+        id: `idm-lay-hands-on`,
+        word: `lay one's hands on`,
+        ipa: `/leɪ wʌnz hændz ɒn/`,
+        pos: `Idiom`,
+        cat: `idiom`,
+        freq: `high`,
+        meaning: `menemukan atau berhasil mendapatkan sesuatu yang sedang dicari`,
+        synonyms: `find, locate, obtain, get hold of`,
+        antonyms: `misplace, lose`,
+        exampleEn: `“I hate to tell you this, but I can't seem to lay my hands on the tools.” (→ Tools are misplaced.)`,
+        exampleId: `“Maaf mengatakannya, tapi aku tidak bisa menemukan perkakasnya.” (Perkakasnya terselip/hilang.)`,
+        source: `soal-toefl-01 (Listening Part A #4)`
+      },
+      {
+        id: `idm-broken-in`,
+        word: `break in (shoes / equipment)`,
+        ipa: `/breɪk ɪn/`,
+        pos: `Phrasal Verb`,
+        cat: `idiom`,
+        freq: `high`,
+        meaning: `memakai sesuatu yang baru berulang kali hingga lentur dan nyaman`,
+        synonyms: `wear until comfortable, adjust, soften`,
+        antonyms: `brand-new and stiff`,
+        exampleEn: `“It's these shoes; they're not broken in yet.” (→ His shoes hurt his feet.)`,
+        exampleId: `“Ini gara-gara sepatuku; masih baru dan belum lentur dipakai.” (Sepatunya membuat kakinya sakit.)`,
+        source: `soal-toefl-01 (Listening Part A #9)`
+      },
+      {
+        id: `idm-whats-the-rush`,
+        word: `what's the rush?`,
+        ipa: `/wɒts ðə rʌʃ/`,
+        pos: `Idiom (Listening)`,
+        cat: `idiom`,
+        freq: `high`,
+        meaning: `mengapa terburu-buru? (menanyakan alasan ketergesaan)`,
+        synonyms: `why are you in a hurry?`,
+        antonyms: `take your time`,
+        exampleEn: `M: “We'd better leave right now.” / W: “What's the rush, Mark?” (→ Why he is in a hurry.)`,
+        exampleId: `Pria: “Sebaiknya kita berangkat sekarang.” / Wanita: “Kenapa buru-buru sekali, Mark?”`,
+        source: `soal-toefl-01 (Listening Part A #6)`
+      },
+      {
+        id: `idm-call-off`,
+        word: `call off`,
+        ipa: `/kɔːl ɒf/`,
+        pos: `Phrasal Verb`,
+        cat: `idiom`,
+        freq: `high`,
+        meaning: `membatalkan acara atau rencana (sering diuji vs “call on”)`,
+        synonyms: `cancel, abort, scrap`,
+        antonyms: `proceed with, schedule`,
+        exampleEn: `The outdoor graduation ceremony was called off because of heavy rain.`,
+        exampleId: `Upacara wisuda luar ruangan dibatalkan karena hujan deras.`,
+        source: `Modul TOEFL Prep (Skill Preposisi #3)`
+      },
+      {
+        id: `idm-call-on`,
+        word: `call on`,
+        ipa: `/kɔːl ɒn/`,
+        pos: `Phrasal Verb`,
+        cat: `idiom`,
+        freq: `high`,
+        meaning: `mengunjungi seseorang; atau meminta mahasiswa menjawab di kelas`,
+        synonyms: `visit, appeal to, ask to speak`,
+        antonyms: `ignore, avoid`,
+        exampleEn: `Professor Osborne tends to call on students who sit in the front row during seminars.`,
+        exampleId: `Profesor Osborne cenderung menunjuk mahasiswa yang duduk di baris depan saat seminar.`,
+        source: `Modul TOEFL Prep & Longman`
+      },
+      {
+        id: `idm-put-off`,
+        word: `put off`,
+        ipa: `/pʊt ɒf/`,
+        pos: `Phrasal Verb`,
+        cat: `idiom`,
+        freq: `high`,
+        meaning: `menunda sesuatu hingga waktu nanti (bukan membatalkan)`,
+        synonyms: `postpone, delay, defer`,
+        antonyms: `expedite, advance, carry out`,
+        exampleEn: `You shouldn't put off registering for the TOEFL ITP exam until the final deadline.`,
+        exampleId: `Kamu sebaiknya tidak menunda mendaftar ujian TOEFL ITP hingga batas akhir.`,
+        source: `Longman & Cliffs TOEFL`
+      },
+      {
+        id: `idm-look-into`,
+        word: `look into`,
+        ipa: `/lʊk ˈɪn.tuː/`,
+        pos: `Phrasal Verb`,
+        cat: `idiom`,
+        freq: `high`,
+        meaning: `menyelidiki atau memeriksa suatu masalah lebih lanjut`,
+        synonyms: `investigate, examine, inspect, research`,
+        antonyms: `overlook, ignore`,
+        exampleEn: `The dean promised to look into the discrepancy in the scholarship application records.`,
+        exampleId: `Dekan berjanji akan menyelidiki ketidaksesuaian pada catatan aplikasi beasiswa.`,
+        source: `Longman TOEFL`
+      },
+      {
+        id: `idm-run-out-of`,
+        word: `run out of`,
+        ipa: `/rʌn aʊt ɒv/`,
+        pos: `Phrasal Verb`,
+        cat: `idiom`,
+        freq: `high`,
+        meaning: `kehabisan persediaan atau waktu`,
+        synonyms: `exhaust, deplete, have none left`,
+        antonyms: `stock up on, replenish`,
+        exampleEn: `Many test takers run out of time on Section 3 because they read every line word-for-word.`,
+        exampleId: `Banyak peserta kehabisan waktu di Section 3 karena membaca setiap baris kata demi kata.`,
+        source: `Cliffs & Webster`
+      },
+      {
+        id: `idm-figure-out`,
+        word: `figure out`,
+        ipa: `/ˈfɪɡ.ər aʊt/`,
+        pos: `Phrasal Verb`,
+        cat: `idiom`,
+        freq: `high`,
+        meaning: `memahami, memecahkan, atau menemukan jawaban atas persoalan`,
+        synonyms: `solve, decipher, understand, deduce`,
+        antonyms: `be baffled by`,
+        exampleEn: `It took several tries to figure out why the chemical solution turned cloudy.`,
+        exampleId: `Butuh beberapa kali percobaan untuk memahami mengapa larutan kimia itu menjadi keruh.`,
+        source: `Longman TOEFL`
+      },
+      {
+        id: `idm-turn-down`,
+        word: `turn down`,
+        ipa: `/tɜːn daʊn/`,
+        pos: `Phrasal Verb`,
+        cat: `idiom`,
+        freq: `high`,
+        meaning: `menolak tawaran/permintaan; atau mengecilkan volume/suhu`,
+        synonyms: `reject, decline, refuse; lower`,
+        antonyms: `accept, approve; turn up`,
+        exampleEn: `Despite the generous salary, she decided to turn down the job offer in another state.`,
+        exampleId: `Meski gajinya besar, ia memutuskan menolak tawaran kerja di negara bagian lain tersebut.`,
+        source: `ETS Vol. 3 & Longman`
+      },
+      {
+        id: `idm-bring-about`,
+        word: `bring about`,
+        ipa: `/brɪŋ əˈbaʊt/`,
+        pos: `Phrasal Verb`,
+        cat: `idiom`,
+        freq: `high`,
+        meaning: `menyebabkan terjadinya suatu perubahan atau peristiwa`,
+        synonyms: `cause, trigger, engender, induce`,
+        antonyms: `prevent, halt`,
+        exampleEn: `Mechanization helped bring about a dramatic shift from rural farms to urban factories.`,
+        exampleId: `Mekanisasi turut menyebabkan pergeseran besar dari pertanian desa ke pabrik perkotaan.`,
+        source: `ETS Vol. 3 & Longman`
+      },
+      {
+        id: `idm-get-over`,
+        word: `get over`,
+        ipa: `/ɡet ˈəʊ.vər/`,
+        pos: `Phrasal Verb`,
+        cat: `idiom`,
+        freq: `high`,
+        meaning: `pulih dari sakit, kekecewaan, atau kesulitan`,
+        synonyms: `recover from, overcome, bounce back`,
+        antonyms: `succumb to`,
+        exampleEn: `It took Mark nearly two weeks to get over the flu before final exams.`,
+        exampleId: `Mark butuh hampir dua minggu untuk pulih dari flu sebelum ujian akhir.`,
+        source: `Longman TOEFL`
+      },
+      {
+        id: `idm-see-eye-to-eye`,
+        word: `see eye to eye`,
+        ipa: `/siː aɪ tuː aɪ/`,
+        pos: `Idiom`,
+        cat: `idiom`,
+        freq: `high`,
+        meaning: `sependapat atau memiliki pandangan yang sama dengan orang lain`,
+        synonyms: `agree completely, concur, share the same view`,
+        antonyms: `disagree, clash`,
+        exampleEn: `The two lab partners rarely see eye to eye on how to present their survey data.`,
+        exampleId: `Kedua rekan lab itu jarang sepakat tentang cara menyajikan data survei mereka.`,
+        source: `Cliffs TOEFL`
+      },
+      {
+        id: `idm-on-the-fence`,
+        word: `on the fence`,
+        ipa: `/ɒn ðə fens/`,
+        pos: `Idiom`,
+        cat: `idiom`,
+        freq: `high`,
+        meaning: `masih ragu-ragu dan belum mengambil keputusan`,
+        synonyms: `undecided, ambivalent, hesitating`,
+        antonyms: `decisive, committed`,
+        exampleEn: `She's still on the fence about whether to take the seminar this semester or next fall.`,
+        exampleId: `Ia masih ragu apakah akan mengambil seminar semester ini atau musim gugur depan.`,
+        source: `Longman & soal-toefl-01`
+      },
+      {
+        id: `idm-out-of-the-blue`,
+        word: `out of the blue`,
+        ipa: `/aʊt ɒv ðə bluː/`,
+        pos: `Idiom`,
+        cat: `idiom`,
+        freq: `med`,
+        meaning: `terjadi secara tiba-tiba tanpa tanda atau peringatan sebelumnya`,
+        synonyms: `unexpectedly, suddenly, without warning`,
+        antonyms: `predictably, as anticipated`,
+        exampleEn: `Out of the blue, the university announced an extension for scholarship submissions.`,
+        exampleId: `Secara tak terduga, universitas mengumumkan perpanjangan tenggat pengumpulan beasiswa.`,
+        source: `Cliffs TOEFL`
+      },
+      {
+        id: `idm-cut-corners`,
+        word: `cut corners`,
+        ipa: `/kʌt ˈkɔː.nərz/`,
+        pos: `Idiom`,
+        cat: `idiom`,
+        freq: `med`,
+        meaning: `mengambil jalan pintas demi hemat waktu/biaya tetapi mengorbankan mutu`,
+        synonyms: `skimp, economize carelessly, bypass standards`,
+        antonyms: `be thorough, follow every rule`,
+        exampleEn: `The contractor was fined after inspectors discovered they had cut corners on wiring.`,
+        exampleId: `Kontraktor itu didenda setelah pengawas mendapati mereka menghemat paksa pada instalasi kabel.`,
+        source: `Longman TOEFL`
+      },
+      {
+        id: `idm-under-the-weather`,
+        word: `under the weather`,
+        ipa: `/ˈʌn.dər ðə ˈweð.ər/`,
+        pos: `Idiom`,
+        cat: `idiom`,
+        freq: `high`,
+        meaning: `sedang merasa kurang sehat atau tidak enak badan`,
+        synonyms: `ill, unwell, sick, indisposed`,
+        antonyms: `healthy, fit, in good shape`,
+        exampleEn: `Since Anna was feeling under the weather, she asked her roommate to submit the paper.`,
+        exampleId: `Karena Anna merasa kurang sehat, ia meminta teman sekamarnya mengumpulkan makalah itu.`,
+        source: `Longman & Cliffs TOEFL`
+      },
+      {
+        id: `idm-rule-of-thumb`,
+        word: `rule of thumb`,
+        ipa: `/ruːl ɒv θʌm/`,
+        pos: `Idiom`,
+        cat: `idiom`,
+        freq: `med`,
+        meaning: `aturan praktis atau pedoman umum berdasarkan pengalaman (bukan rumus kaku)`,
+        synonyms: `general guideline, practical rule, heuristic`,
+        antonyms: `exact formula, strict law`,
+        exampleEn: `A good rule of thumb in Structure is to locate the main subject and verb before checking choices.`,
+        exampleId: `Pedoman praktis yang bagus di Structure adalah temukan subjek dan kata kerja utama sebelum mengecek opsi.`,
+        source: `EduPoint & Longman`
+      },
+      {
+        id: `idm-take-for-granted`,
+        word: `take for granted`,
+        ipa: `/teɪk fɔːr ˈɡrɑːn.tɪd/`,
+        pos: `Idiom`,
+        cat: `idiom`,
+        freq: `high`,
+        meaning: `menganggap remeh atau menganggap sesuatu sudah pasti tanpa menghargainya`,
+        synonyms: `undervalue, assume without questioning`,
+        antonyms: `appreciate, cherish`,
+        exampleEn: `Modern readers often take printed books for granted, forgetting how rare manuscripts once were.`,
+        exampleId: `Pembaca modern sering menganggap biasa buku cetak dan lupa betapa langkanya naskah dahulu.`,
+        source: `Cliffs TOEFL`
+      },
+      {
+        id: `idm-be-inclined-to`,
+        word: `be inclined to`,
+        ipa: `/biː ɪnˈklaɪnd tuː/`,
+        pos: `Idiom / Phrase`,
+        cat: `idiom`,
+        freq: `high`,
+        meaning: `cenderung atau memiliki kecondongan untuk melakukan sesuatu`,
+        synonyms: `tend to, lean toward, be apt to`,
+        antonyms: `be reluctant to, resist`,
+        exampleEn: `First-time test takers are often inclined to spend too much time on difficult vocabulary items.`,
+        exampleId: `Peserta tes pemula sering cenderung menghabiskan terlalu banyak waktu pada soal kosakata sulit.`,
+        source: `Modul TOEFL Prep (400 Must-Have Words)`
+      },
+
+      // --- 4. WORD FAMILIES (Noun - Verb - Adjective - Adverb) Skill 32 ---
+      {
+        id: `wf-analyze`,
+        word: `analyze (Word Family)`,
+        ipa: `/ˈæn.ə.laɪz/`,
+        pos: `Word Family`,
+        cat: `wordfamily`,
+        freq: `high`,
+        meaning: `menganalisis / analisis / analitis / secara analitis`,
+        wf: {
+          noun: `analysis / analyst`,
+          verb: `analyze`,
+          adj: `analytical`,
+          adv: `analytically`
+        },
+        exampleEn: `Scholars analyze (V) primary sources; their careful analysis (N) yields analytical (Adj) insight.`,
+        exampleId: `Sarjana menganalisis sumber primer; analisis cermat mereka menghasilkan wawasan analitis.`,
+        source: `Modul TOEFL Prep & Skill 32`
+      },
+      {
+        id: `wf-acquire`,
+        word: `acquire (Word Family)`,
+        ipa: `/əˈkwaɪər/`,
+        pos: `Word Family`,
+        cat: `wordfamily`,
+        freq: `high`,
+        meaning: `memperoleh / perolehan / bersifat ingin memiliki`,
+        wf: {
+          noun: `acquisition`,
+          verb: `acquire`,
+          adj: `acquisitive`,
+          adv: `acquisitively`
+        },
+        exampleEn: `Language acquisition (N) begins early as infants acquire (V) phonemes from caregivers.`,
+        exampleId: `Pemerolehan bahasa dimulai sejak dini saat bayi menyerap fonem dari pengasuhnya.`,
+        source: `Modul TOEFL Prep (400 Must-Have Words)`
+      },
+      {
+        id: `wf-comply`,
+        word: `comply (Word Family)`,
+        ipa: `/kəmˈplaɪ/`,
+        pos: `Word Family`,
+        cat: `wordfamily`,
+        freq: `med`,
+        meaning: `mematuhi / kepatuhan / patuh / dengan patuh`,
+        wf: {
+          noun: `compliance`,
+          verb: `comply`,
+          adj: `compliant`,
+          adv: `compliantly`
+        },
+        exampleEn: `All laboratories must comply (V) with safety codes to maintain regulatory compliance (N).`,
+        exampleId: `Semua laboratorium harus mematuhi kode keselamatan demi menjaga kepatuhan regulasi.`,
+        source: `Skill 32 Word Form`
+      },
+      {
+        id: `wf-conclude`,
+        word: `conclude (Word Family)`,
+        ipa: `/kənˈkluːd/`,
+        pos: `Word Family`,
+        cat: `wordfamily`,
+        freq: `high`,
+        meaning: `menyimpulkan / kesimpulan / meyakinkan-final / secara meyakinkan`,
+        wf: {
+          noun: `conclusion`,
+          verb: `conclude`,
+          adj: `conclusive`,
+          adv: `conclusively`
+        },
+        exampleEn: `Fossil evidence conclusively (Adv) supports the conclusion (N) that early reptiles lived near swamps.`,
+        exampleId: `Bukti fosil secara meyakinkan mendukung kesimpulan bahwa reptil awal hidup di dekat rawa.`,
+        source: `Longman & Skill 32`
+      },
+      {
+        id: `wf-create`,
+        word: `create (Word Family)`,
+        ipa: `/kriˈeɪt/`,
+        pos: `Word Family`,
+        cat: `wordfamily`,
+        freq: `high`,
+        meaning: `menciptakan / ciptaan-kreativitas / kreatif / secara kreatif`,
+        wf: {
+          noun: `creation / creativity`,
+          verb: `create`,
+          adj: `creative`,
+          adv: `creatively`
+        },
+        exampleEn: `Urban renewal sparked the creation (N) of creative (Adj) community spaces along old canals.`,
+        exampleId: `Pembaruan kota memicu penciptaan ruang komunitas kreatif di sepanjang kanal tua.`,
+        source: `ETS Vol. 3 & Skill 32`
+      },
+      {
+        id: `wf-define`,
+        word: `define (Word Family)`,
+        ipa: `/dɪˈfaɪn/`,
+        pos: `Word Family`,
+        cat: `wordfamily`,
+        freq: `high`,
+        meaning: `mendefinisikan / definisi / pasti-final / secara pasti`,
+        wf: {
+          noun: `definition`,
+          verb: `define`,
+          adj: `definitive / definite`,
+          adv: `definitely`
+        },
+        exampleEn: `A clear definition (N) helps define (V) the scope before any definitive (Adj) verdict is issued.`,
+        exampleId: `Definisi yang jelas membantu membatasi cakupan sebelum putusan final dikeluarkan.`,
+        source: `Skill 32 Word Form`
+      },
+      {
+        id: `wf-demonstrate`,
+        word: `demonstrate (Word Family)`,
+        ipa: `/ˈdem.ən.streɪt/`,
+        pos: `Word Family`,
+        cat: `wordfamily`,
+        freq: `high`,
+        meaning: `membuktikan-menunjukkan / demonstrasi / ekspresif-jelas`,
+        wf: {
+          noun: `demonstration`,
+          verb: `demonstrate`,
+          adj: `demonstrative`,
+          adv: `demonstrably`
+        },
+        exampleEn: `Seismic charts demonstrate (V) that outer-core density is demonstrably (Adv) lower than the inner core.`,
+        exampleId: `Grafik seismik membuktikan bahwa kepadatan inti luar terbukti lebih rendah daripada inti dalam.`,
+        source: `ETS Vol. 3 & Skill 32`
+      },
+      {
+        id: `wf-depend`,
+        word: `depend (Word Family)`,
+        ipa: `/dɪˈpend/`,
+        pos: `Word Family`,
+        cat: `wordfamily`,
+        freq: `high`,
+        meaning: `bergantung / ketergantungan / bergantung / secara bergantung`,
+        wf: {
+          noun: `dependence`,
+          verb: `depend`,
+          adj: `dependent`,
+          adv: `dependently`
+        },
+        exampleEn: `Many mountain villages depend (V) on meltwater, creating seasonal dependence (N) on winter snowpack.`,
+        exampleId: `Banyak desa pegunungan bergantung pada air lelehan, menciptakan ketergantungan musiman pada salju musim dingin.`,
+        source: `Cliffs TOEFL & Skill 32`
+      },
+      {
+        id: `wf-differ`,
+        word: `differ (Word Family)`,
+        ipa: `/ˈdɪf.ər/`,
+        pos: `Word Family`,
+        cat: `wordfamily`,
+        freq: `high`,
+        meaning: `berbeda / perbedaan / berbeda / secara berbeda`,
+        wf: {
+          noun: `difference`,
+          verb: `differ`,
+          adj: `different`,
+          adv: `differently`
+        },
+        exampleEn: `Insect wings differ (V) markedly across orders; those structural differences (N) affect flight speed.`,
+        exampleId: `Sayap serangga sangat berbeda antar-ordo; perbedaan struktural itu memengaruhi kecepatan terbang.`,
+        source: `ETS Vol. 3 & Skill 32`
+      },
+      {
+        id: `wf-economy`,
+        word: `economy (Word Family)`,
+        ipa: `/ɪˈkɒn.ə.mi/`,
+        pos: `Word Family`,
+        cat: `wordfamily`,
+        freq: `high`,
+        meaning: `ekonomi / menghemat / ekonomis vs ekonomi / secara hemat`,
+        wf: {
+          noun: `economy / economics`,
+          verb: `economize`,
+          adj: `economic / economical`,
+          adv: `economically`
+        },
+        exampleEn: `To economize (V) during downturns, firms adopt economical (Adj) fuel systems to stabilize the economy (N).`,
+        exampleId: `Untuk berhemat saat resesi, perusahaan memakai sistem bahan bakar hemat demi menstabilkan ekonomi.`,
+        source: `Longman & Skill 32`
+      },
+      {
+        id: `wf-emerge`,
+        word: `emerge (Word Family)`,
+        ipa: `/ɪˈmɜːdʒ/`,
+        pos: `Word Family`,
+        cat: `wordfamily`,
+        freq: `high`,
+        meaning: `muncul-timbul / kemunculan / baru muncul-darurat`,
+        wf: {
+          noun: `emergence`,
+          verb: `emerge`,
+          adj: `emergent`,
+          adv: `emergently`
+        },
+        exampleEn: `The emergence (N) of steam railways enabled emergent (Adj) industrial towns to trade year-round.`,
+        exampleId: `Kemunculan kereta uap memungkinkan kota-kota industri yang baru tumbuh berdagang sepanjang tahun.`,
+        source: `Cliffs TOEFL`
+      },
+      {
+        id: `wf-explain`,
+        word: `explain (Word Family)`,
+        ipa: `/ɪkˈspleɪn/`,
+        pos: `Word Family`,
+        cat: `wordfamily`,
+        freq: `high`,
+        meaning: `menjelaskan / penjelasan / bersifat menjelaskan`,
+        wf: {
+          noun: `explanation`,
+          verb: `explain`,
+          adj: `explanatory`,
+          adv: `explanatorily`
+        },
+        exampleEn: `Each diagram includes an explanatory (Adj) caption to explain (V) the volcanic formation.`,
+        exampleId: `Setiap diagram menyertakan takarir penjelas untuk menerangkan formasi vulkanik tersebut.`,
+        source: `Skill 32 Word Form`
+      },
+      {
+        id: `wf-innovate`,
+        word: `innovate (Word Family)`,
+        ipa: `/ˈɪn.ə.veɪt/`,
+        pos: `Word Family`,
+        cat: `wordfamily`,
+        freq: `high`,
+        meaning: `berinovasi / inovasi / inovatif / secara inovatif`,
+        wf: {
+          noun: `innovation`,
+          verb: `innovate`,
+          adj: `innovative`,
+          adv: `innovatively`
+        },
+        exampleEn: `Continuous innovation (N) allowed small workshops to design innovative (Adj) ceramic glazes.`,
+        exampleId: `Inovasi berkelanjutan memungkinkan bengkel kecil merancang glasir keramik yang inovatif.`,
+        source: `Longman TOEFL`
+      },
+      {
+        id: `wf-produce`,
+        word: `produce (Word Family)`,
+        ipa: `/prəˈdjuːs/`,
+        pos: `Word Family`,
+        cat: `wordfamily`,
+        freq: `high`,
+        meaning: `memproduksi / produksi-produk / produktif / secara produktif`,
+        wf: {
+          noun: `production / product`,
+          verb: `produce`,
+          adj: `productive`,
+          adv: `productively`
+        },
+        exampleEn: `Automation boosted factory production (N) while making assembly teams work more productively (Adv).`,
+        exampleId: `Otomasi mendongkrak produksi pabrik sekaligus membuat tim perakitan bekerja lebih produktif.`,
+        source: `Skill 32 Word Form`
+      },
+      {
+        id: `wf-signify`,
+        word: `signify (Word Family)`,
+        ipa: `/ˈsɪɡ.nɪ.faɪ/`,
+        pos: `Word Family`,
+        cat: `wordfamily`,
+        freq: `high`,
+        meaning: `menandakan / signifikansi-makna / penting-berarti / secara signifikan`,
+        wf: {
+          noun: `significance`,
+          verb: `signify`,
+          adj: `significant`,
+          adv: `significantly`
+        },
+        exampleEn: `Urban migration rose significantly (Adv), marking a shift of great historical significance (N).`,
+        exampleId: `Migrasi kota meningkat secara signifikan, menandai pergeseran yang memiliki signifikansi sejarah besar.`,
+        source: `ETS Vol. 3 & Skill 32`
+      },
+      {
+        id: `wf-vary`,
+        word: `vary (Word Family)`,
+        ipa: `/ˈveə.ri/`,
+        pos: `Word Family`,
+        cat: `wordfamily`,
+        freq: `high`,
+        meaning: `bervariasi / variasi-ragam / beragam / secara beragam`,
+        wf: {
+          noun: `variety / variation`,
+          verb: `vary`,
+          adj: `various / variable`,
+          adv: `variously`
+        },
+        exampleEn: `A wide variety (N) of dialects vary (V) across the islands, shaped by various (Adj) trade routes.`,
+        exampleId: `Ragam dialek yang luas bervariasi di seluruh kepulauan, dibentuk oleh berbagai jalur perdagangan.`,
+        source: `Longman & Skill 32`
+      },
+
+      // --- 5. KATA PENGECOH (CONFUSING WORDS — Modul TOEFL, Skill 25–40, Longman, Cliffs) ---
+      {
+        id: `cnf-make-do`,
+        word: `make vs do`,
+        ipa: `/meɪk/ vs /duː/`,
+        pos: `Usage Trap (Skill 36)`,
+        cat: `confusing`,
+        freq: `high`,
+        meaning: `make = mencipta/membangun (creating); do = mengerjakan/menyelesaikan (performing)`,
+        contrastA: `make: make clothes, make a cake, make a decision, make progress`,
+        contrastB: `do: do homework, do an examination, do the dishes, do research`,
+        exampleEn: `“You can do (✓) your examination after you make (✓) a clear study schedule.”`,
+        exampleId: `“Kamu bisa mengerjakan ujianmu setelah membuat jadwal belajar yang jelas.”`,
+        source: `Modul TOEFL Prep (Usage 13.1) & Skill 36`
+      },
+      {
+        id: `cnf-other-another`,
+        word: `other vs another vs others`,
+        ipa: `/ˈʌð.ər/ vs /əˈnʌð.ər/`,
+        pos: `Usage Trap (Skill 36)`,
+        cat: `confusing`,
+        freq: `high`,
+        meaning: `another + tunggal tak tentu; other + jamak / tak terhitung; others berdiri sendiri (jamak)`,
+        contrastA: `Tunggal: I have another book (adj) / I have the other book (definite)`,
+        contrastB: `Jamak: I have other books (adj) / I have others (pronoun jamak tanpa “s” di noun)`,
+        exampleEn: `“One student preferred biology, while other students (✓) [bukan another students] chose chemistry.”`,
+        exampleId: `“Satu mahasiswa memilih biologi, sementara mahasiswa-mahasiswa lain memilih kimia.”`,
+        source: `Modul TOEFL Prep (Tabel Singular/Plural) & Skill 36`
+      },
+      {
+        id: `cnf-person-thing`,
+        word: `accountant vs accounting`,
+        ipa: `/əˈkaʊn.tənt/ vs /əˈkaʊn.tɪŋ/`,
+        pos: `Person vs Thing (Skill 32)`,
+        cat: `confusing`,
+        freq: `high`,
+        meaning: `accountant = orang/profesi; accounting = bidang ilmu/pekerjaan (sering tertukar di Written Expression)`,
+        contrastA: `Person: accountant, musician, scientist, economist`,
+        contrastB: `Thing/Field: accounting, music, science, economics`,
+        exampleEn: `Salah: “There are many job opportunities in accountant.” → Benar: “...in accounting (✓).”`,
+        exampleId: `Banyak peluang kerja di bidang akuntansi (bukan “di dalam akuntan”).`,
+        source: `Modul TOEFL Prep (7.4 Distinguish Person from Thing)`
+      },
+      {
+        id: `cnf-ly-adjective`,
+        word: `friendly / costly (-ly Adjective)`,
+        ipa: `/ˈfrend.li/ · /ˈkɒst.li/`,
+        pos: `Adjective vs Adverb (Skill 29)`,
+        cat: `confusing`,
+        freq: `high`,
+        meaning: `Kata berakhiran -ly belum tentu adverb! friendly, costly, timely, lovely, lonely adalah ADJECTIVE`,
+        contrastA: `Adjective -ly: friendly, lovely, costly, lively, timely, scholarly (menerangkan Noun)`,
+        contrastB: `Adverb -ly: carefully, beautifully, quickly (menerangkan Verb/Adj/Adv lain)`,
+        exampleEn: `“She looks nice (✓)” [Adj setelah linking verb] & “a costly (✓) mistake” [bukan costfully].`,
+        exampleId: `Adjektiva menerangkan kata benda atau mengikuti linking verb (look, seem, feel, become).`,
+        source: `Modul TOEFL Prep (9–10 More Problems with Adjectives)`
+      },
+      {
+        id: `cnf-ed-ing-adj`,
+        word: `bored vs boring (-ed / -ing Adj)`,
+        ipa: `/bɔːd/ vs /ˈbɔː.rɪŋ/`,
+        pos: `Adjective Trap (Skill 35)`,
+        cat: `confusing`,
+        freq: `high`,
+        meaning: `-ed = merasakan perasaan (orang/penerima); -ing = menimbulkan sifat/perasaan (penyebab)`,
+        contrastA: `-ed (merasa): interested, bored, excited, confused, surprised`,
+        contrastB: `-ing (memicu): interesting, boring, exciting, confusing, surprising`,
+        exampleEn: `“The lecture was boring (✓), so the students became bored (✓).”`,
+        exampleId: `“Kuliahnya membosankan, sehingga para mahasiswa menjadi bosan.”`,
+        source: `Panduan Structure Skill 35`
+      },
+      {
+        id: `cnf-its-its`,
+        word: `its vs it's`,
+        ipa: `/ɪts/ vs /ɪts/`,
+        pos: `Possessive vs Contraction (Skill 39)`,
+        cat: `confusing`,
+        freq: `high`,
+        meaning: `its (tanpa apostrof) = kepemilikan (“-nya”); it's (dengan apostrof) = singkatan “it is” atau “it has”`,
+        contrastA: `its: “The bird flapped its (✓) wings.” (kepemilikan milik benda/hewan)`,
+        contrastB: `it's: “It's (✓) essential to read the directions.” (= It is essential)`,
+        exampleEn: `Di Written Expression: “Venus rotates slowly on it's axis” → SALAH, harusnya “its (✓) axis”.`,
+        exampleId: `Jangan tertukar antara kepemilikan (its) dan singkatan kalimat (it is / it has).`,
+        source: `Panduan Structure Skill 39`
+      },
+      {
+        id: `cnf-affect-effect`,
+        word: `affect vs effect`,
+        ipa: `/əˈfekt/ vs /ɪˈfekt/`,
+        pos: `Verb vs Noun`,
+        cat: `confusing`,
+        freq: `high`,
+        meaning: `affect (umumnya Verb) = memengaruhi; effect (umumnya Noun) = dampak/efek`,
+        contrastA: `affect (Verb): “Severe frost can affect (✓) citrus crops.”`,
+        contrastB: `effect (Noun): “The greenhouse effect (✓) warms the lower atmosphere.”`,
+        exampleEn: `Catatan lanjut: “to effect change” (Verb formal) berarti mewujudkan/menghasilkan perubahan.`,
+        exampleId: `Pada 95% soal TOEFL: “affect” butuh posisi kata kerja, sedangkan “effect” butuh posisi kata benda.`,
+        source: `Longman & Cliffs TOEFL`
+      },
+      {
+        id: `cnf-economic-economical`,
+        word: `economic vs economical`,
+        ipa: `/ˌiː.kəˈnɒm.ɪk/ vs /ˌiː.kəˈnɒm.ɪ.kəl/`,
+        pos: `Adjective Pair`,
+        cat: `confusing`,
+        freq: `high`,
+        meaning: `economic = berkaitan dengan perekonomian; economical = hemat biaya/efisien`,
+        contrastA: `economic: economic policy, economic growth, economic crisis`,
+        contrastB: `economical: an economical car, an economical way to heat a home`,
+        exampleEn: `“Rising fuel costs made compact hybrid cars a more economical (✓) choice for commuters.”`,
+        exampleId: `“Kenaikan biaya bahan bakar membuat mobil kompak menjadi pilihan yang lebih hemat.”`,
+        source: `Longman & Cliffs TOEFL`
+      },
+      {
+        id: `cnf-historic-historical`,
+        word: `historic vs historical`,
+        ipa: `/hɪˈstɒr.ɪk/ vs /hɪˈstɒr.ɪ.kəl/`,
+        pos: `Adjective Pair`,
+        cat: `confusing`,
+        freq: `med`,
+        meaning: `historic = sangat penting/bersejarah; historical = berhubungan dengan sejarah atau masa lalu`,
+        contrastA: `historic: a historic moon landing, a historic treaty (momen besar)`,
+        contrastB: `historical: historical documents, historical fiction, historical context`,
+        exampleEn: `“Scholars study historical (✓) records to interpret the causes of the historic (✓) 1880s migration.”`,
+        exampleId: `“Para sarjana mempelajari catatan sejarah untuk menafsirkan penyebab migrasi bersejarah 1880-an.”`,
+        source: `Cliffs TOEFL`
+      },
+      {
+        id: `cnf-fewer-less`,
+        word: `fewer / many vs less / much`,
+        ipa: `/ˈfjuː.ər/ vs /les/`,
+        pos: `Quantifier Trap (Skill 34)`,
+        cat: `confusing`,
+        freq: `high`,
+        meaning: `fewer / many untuk Countable Noun (bisa dihitung); less / much untuk Uncountable Noun`,
+        contrastA: `Countable: fewer mistakes, many questions, a few books`,
+        contrastB: `Uncountable: less water, much confusion, a little time, less money`,
+        exampleEn: `“After 1880, fewer people (✓) lived on farms, leaving less time (✓) for rural crafts.”`,
+        exampleId: `“Setelah 1880, lebih sedikit orang tinggal di pertanian, menyisakan lebih sedikit waktu.”`,
+        source: `Panduan Structure Skill 25 & 34`
+      },
+      {
+        id: `cnf-among-between`,
+        word: `among vs between`,
+        ipa: `/əˈmʌŋ/ vs /bɪˈtwiːn/`,
+        pos: `Preposition Trap (Skill 30)`,
+        cat: `confusing`,
+        freq: `high`,
+        meaning: `between = di antara dua pihak/titik spesifik; among = di antara tiga atau lebih secara kolektif`,
+        contrastA: `between: “The treaty was signed between France and Spain.” (2 pihak jelas)`,
+        contrastB: `among: “The veins of insect wings differ among species.” (banyak spesies)`,
+        exampleEn: `“How do the veins of insect wings differ among (✓) species?”`,
+        exampleId: `“Bagaimana urat sayap serangga berbeda di antara berbagai spesies?”`,
+        source: `ETS Vol. 3 (#34) & Skill 30`
+      },
+      {
+        id: `cnf-despite-although`,
+        word: `despite / in spite of vs although / because`,
+        ipa: `/dɪˈspaɪt/ vs /ɔːlˈðəʊ/`,
+        pos: `Connector vs Preposition (Skill 37)`,
+        cat: `confusing`,
+        freq: `high`,
+        meaning: `despite & because of diikuti Noun Phrase; although & because diikuti Klausa (Subjek + Verb)`,
+        contrastA: `Preposisi (+ Noun/V-ing): despite the rain, in spite of his fatigue, because of rain`,
+        contrastB: `Konektor (+ S + V): although it rained, even though he was tired, because it rained`,
+        exampleEn: `Salah: “Despite it was cold...” → Benar: “Despite the cold (✓)...” atau “Although it was cold (✓)...”`,
+        exampleId: `Jebakan paling sering: memakai “despite of” (salah!) atau meletakkan S+V tepat setelah “despite”.`,
+        source: `Panduan Structure Skill 37`
+      },
+      {
+        id: `cnf-beside-besides`,
+        word: `beside vs besides`,
+        ipa: `/bɪˈsaɪd/ vs /bɪˈsaɪdz/`,
+        pos: `Preposition / Adverb`,
+        cat: `confusing`,
+        freq: `med`,
+        meaning: `beside (tanpa s) = di sebelah/di samping (posisi); besides (pakai s) = selain itu / di samping itu`,
+        contrastA: `beside: “Place the answer sheet beside (✓) your test booklet.”`,
+        contrastB: `besides: “Besides (✓) Listening, Section 2 tests grammar accuracy.”`,
+        exampleEn: `Ingat triknya: huruf “s” pada “besides” seperti “surplus” (tambahan informasi).`,
+        exampleId: `Jangan tertukar antara posisi fisik (beside) dan penambahan argumen (besides).`,
+        source: `Longman & Cliffs TOEFL`
+      },
+      {
+        id: `cnf-adapt-adopt`,
+        word: `adapt vs adopt`,
+        ipa: `/əˈdæpt/ vs /əˈdɒpt/`,
+        pos: `Verb Pair`,
+        cat: `confusing`,
+        freq: `high`,
+        meaning: `adapt = menyesuaikan diri/memodifikasi; adopt = mengadopsi (anak/kebijakan/metode)`,
+        contrastA: `adapt (adjust): “Desert plants adapt (✓) to minimal rainfall.”`,
+        contrastB: `adopt (take on): “The university will adopt (✓) a new grading policy.”`,
+        exampleEn: `Huruf “a” pada adapt → adjust (sesuaikan); huruf “o” pada adopt → option (pilih/ambil).`,
+        exampleId: `Tanaman beradaptasi (adapt) dengan gurun; kampus mengadopsi (adopt) kebijakan baru.`,
+        source: `Modul TOEFL Prep & Longman`
+      },
+      {
+        id: `cnf-principal-principle`,
+        word: `principal vs principle`,
+        ipa: `/ˈprɪn.sə.pəl/`,
+        pos: `Homophone Trap`,
+        cat: `confusing`,
+        freq: `med`,
+        meaning: `principal = utama (Adj) atau kepala sekolah/modal (Noun); principle = prinsip/hukum dasar (Noun)`,
+        contrastA: `principal: “The principal (✓) cause of erosion...” / “school principal”`,
+        contrastB: `principle: “The basic principles (✓) of aerodynamics...”`,
+        exampleEn: `Trik ingat: “principLE” berakhiran LE sama seperti “ruLE” (aturan/prinsip).`,
+        exampleId: `Prinsip fisika menggunakan “principle”, sedangkan faktor utama menggunakan “principal”.`,
+        source: `Cliffs TOEFL`
+      },
+      {
+        id: `cnf-as-like-so-such`,
+        word: `as vs like · so vs such`,
+        ipa: `/æz/ vs /laɪk/`,
+        pos: `Usage Trap (Skill 40)`,
+        cat: `confusing`,
+        freq: `high`,
+        meaning: `like + Noun (mirip); as + S+V (seperti) atau “sebagai” jabatan; so + Adj/Adv + that; such + Noun Phrase + that`,
+        contrastA: `like/as: “She works as (✓) an architect” (jabatan) vs “It looks like (✓) rain” (+ Noun)`,
+        contrastB: `so/such: “so difficult (✓) that...” vs “such a difficult test (✓) that...”`,
+        exampleEn: `“Never have I seen such (✓) confusion” & “It was so (✓) confusing that few answered quickly.”`,
+        exampleId: `Pakai “such” bila ada kata benda utamanya (Noun Phrase), dan “so” bila hanya Adj/Adv sebelum “that”.`,
+        source: `Panduan Structure Skill 40 & BIC`
+      },
+      {
+        id: `cnf-hardly-anyone`,
+        word: `Hardly had we... vs Hardly anyone...`,
+        ipa: `/ˈhɑːd.li/`,
+        pos: `Inversion Trap (Skill 19)`,
+        cat: `confusing`,
+        freq: `high`,
+        meaning: `Negative adverb di awal klausa memicu inversi (Aux + S + V), kecuali bila memodifikasi subjek (Hardly anyone)`,
+        contrastA: `Inversi: “Hardly had we (✓) started when it rained.” / “No sooner... than...”`,
+        contrastB: `Tanpa Inversi: “Hardly anyone (✓) knew the answer.” (“hardly” menerangkan “anyone”)`,
+        exampleEn: `Waspadai juga pasangan wajib: “No sooner ... than” dan “Hardly / Scarcely ... when”.`,
+        exampleId: `Jangan asal membalik S–V saat melihat “Hardly”; cek apakah ia membuka klausa atau memodifikasi subjek.`,
+        source: `BIC Inversion Guide & Analisis Psikometri`
+      },
+      {
+        id: `cnf-along-with`,
+        word: `along with / as well as (Subject-Verb Trap)`,
+        ipa: `/əˈlɒŋ wɪð/`,
+        pos: `Agreement Trap (Skill 18)`,
+        cat: `confusing`,
+        freq: `high`,
+        meaning: `Frasa penyela (along with, together with, as well as, accompanied by) TIDAK mengubah jumlah subjek utama`,
+        contrastA: `Contoh: “The director's comments (jamak), along with his instructions, have caused (✓) a revision.”`,
+        contrastB: `Jebakan: Jangan terkecoh oleh kata benda di dalam frasa preposisi sebelum kata kerja.`,
+        exampleEn: `Garis bawahi subjek inti sebelum tanda koma/preposisi untuk menentukan verb tunggal atau jamak.`,
+        exampleId: `Subjek utama “comments” bersifat jamak, sehingga kata kerjanya harus “have caused”, bukan “has caused”.`,
+        source: `Analisis Psikometri & Modul TOEFL Prep`
+      }
+    ];
+
+    // Daftar ringkas 400 Must-Have Words (bagian A–F yang tercantum di Modul TOEFL Prep)
+    const MODUL_QUICK_WORDS = [
+      { en: `abduction`, id: `penculikan` }, { en: `abstract`, id: `abstrak / ringkasan` },
+      { en: `accuracy`, id: `ketepatan` }, { en: `accuse`, id: `menuduh` },
+      { en: `adapt`, id: `beradaptasi` }, { en: `addictive`, id: `membuat kecanduan` },
+      { en: `adjust`, id: `menyesuaikan` }, { en: `adolescent`, id: `remaja` },
+      { en: `advent`, id: `kedatangan / munculnya` }, { en: `adversely`, id: `secara merugikan` },
+      { en: `affection`, id: `kasih sayang` }, { en: `aggregate`, id: `keseluruhan / agregat` },
+      { en: `agnostic`, id: `agnostik` }, { en: `allegedly`, id: `konon / diduga` },
+      { en: `allegiance`, id: `kesetiaan` }, { en: `allocate`, id: `mengalokasikan` },
+      { en: `amateurish`, id: `amatiran` }, { en: `amend`, id: `mengubah / merevisi` },
+      { en: `ancestral`, id: `turun-temurun / leluhur` }, { en: `anesthesia`, id: `bius / anestesi` },
+      { en: `animism`, id: `animisme` }, { en: `annex`, id: `mencaplok / lampiran` },
+      { en: `antipathy`, id: `ketidaksukaan kuat` }, { en: `apex`, id: `puncak tertinggi` },
+      { en: `apprehend`, id: `menangkap / memahami` }, { en: `arrogantly`, id: `dengan angkuh` },
+      { en: `artillery`, id: `artileri / meriam` }, { en: `assail`, id: `menyerang` },
+      { en: `asset`, id: `aset / kelebihan` }, { en: `assimilate`, id: `berasimilasi / menyerap` },
+      { en: `associate`, id: `mengaitkan / rekan` }, { en: `astrological`, id: `bersifat astrologi` },
+      { en: `atheist`, id: `ateis` }, { en: `authority`, id: `otoritas / wewenang` },
+      { en: `battle`, id: `pertempuran / berjuang` }, { en: `berate`, id: `memarahi keras` },
+      { en: `biased`, id: `berat sebelah / bias` }, { en: `bitterly`, id: `dengan getir / sangat` },
+      { en: `bond`, id: `ikatan` }, { en: `bribery`, id: `penyuapan` },
+      { en: `bulk`, id: `sebagian besar / ukuran besar` }, { en: `burden`, id: `beban` },
+      { en: `bureaucratic`, id: `birokratis` }, { en: `candidate`, id: `kandidat` },
+      { en: `cartel`, id: `kartel` }, { en: `cast`, id: `melempar / mencetak` },
+      { en: `cause`, id: `menyebabkan / alasan` }, { en: `certifiably`, id: `secara sah / terbukti` },
+      { en: `charismatic`, id: `karismatik` }, { en: `chronologically`, id: `secara kronologis` },
+      { en: `circulate`, id: `beredar / menyebarkan` }, { en: `civil`, id: `sipil / sopan` },
+      { en: `clique`, id: `kelompok eksklusif` }, { en: `coalition`, id: `koalisi` },
+      { en: `cohesion`, id: `kepaduan / kohesi` }, { en: `collapse`, id: `runtuh / ambruk` },
+      { en: `combustion`, id: `pembakaran` }, { en: `commodity`, id: `komoditas` },
+      { en: `complex`, id: `rumit / kompleks` }, { en: `component`, id: `komponen` },
+      { en: `compress`, id: `memadatkan` }, { en: `concentrated`, id: `terpusat / pekat` },
+      { en: `confide`, id: `mempercayakan rahasia` }, { en: `conflict`, id: `konflik` },
+      { en: `connotation`, id: `makna kiasan / konotasi` }, { en: `conquest`, id: `penaklukan` },
+      { en: `consciously`, id: `secara sadar` }, { en: `contamination`, id: `pencemaran` },
+      { en: `contemptuous`, id: `meremehkan / menghina` }, { en: `contest`, id: `lomba / membantah` },
+      { en: `context`, id: `konteks` }, { en: `contrary`, id: `bertentangan` },
+      { en: `convict`, id: `memvonis bersalah` }, { en: `core`, id: `inti` },
+      { en: `counter`, id: `melawan / menangkis` }, { en: `cremation`, id: `kremasi` },
+      { en: `cultivation`, id: `budidaya / pengolahan` }, { en: `cure`, id: `menyembuhkan / obat` },
+      { en: `curriculum`, id: `kurikulum` }, { en: `cynically`, id: `secara sinis` },
+      { en: `de facto`, id: `pada kenyataannya` }, { en: `decline`, id: `menurun / menolak` },
+      { en: `decrepit`, id: `usang / rapuh` }, { en: `degrade`, id: `menurunkan mutu` },
+      { en: `delinquency`, id: `kenakalan / kelalaian` }, { en: `denominator`, id: `penyebut / kesamaan` },
+      { en: `denote`, id: `menunjukkan / bermakna` }, { en: `deny`, id: `menyangkal / menolak` },
+      { en: `depict`, id: `menggambarkan` }, { en: `derive`, id: `berasal dari / memperoleh` },
+      { en: `despise`, id: `sangat membenci` }, { en: `despondent`, id: `putus asa` },
+      { en: `detain`, id: `menahan` }, { en: `detection`, id: `pendeteksian` },
+      { en: `deviant`, id: `menyimpang` }, { en: `devise`, id: `merancang / menciptakan` },
+      { en: `devotion`, id: `pengabdian` }, { en: `dilemma`, id: `dilema` },
+      { en: `dimension`, id: `dimensi / ukuran` }, { en: `discretely`, id: `secara terpisah` },
+      { en: `discriminate`, id: `membedakan` }, { en: `disease`, id: `penyakit` },
+      { en: `dispose of`, id: `membuang / menyingkirkan` }, { en: `distill`, id: `menyuling / menyarikan` },
+      { en: `distinctly`, id: `dengan jelas / nyata` }, { en: `diverse`, id: `beragam` },
+      { en: `divination`, id: `ramalan` }, { en: `domesticate`, id: `menjinakkan` },
+      { en: `dynamic`, id: `dinamis` }, { en: `ecclesiastical`, id: `kegerejaan` },
+      { en: `election`, id: `pemilihan` }, { en: `elementally`, id: `secara mendasar` },
+      { en: `elite`, id: `kaum elit` }, { en: `emission`, id: `emisi / pancaran` },
+      { en: `engender`, id: `melahirkan / menimbulkan` }, { en: `enterprising`, id: `berjiwa usaha / giat` },
+      { en: `entrepreneurial`, id: `kewirausahaan` }, { en: `equity`, id: `keadilan / ekuitas` },
+      { en: `eruption`, id: `letusan` }, { en: `esthetically`, id: `secara estetis` },
+      { en: `evidence`, id: `bukti` }, { en: `exalt`, id: `mengagungkan / memuji` },
+      { en: `exclusive`, id: `eksklusif` }, { en: `exotic`, id: `eksotis / asing` },
+      { en: `expeditiously`, id: `dengan cepat dan efisien` }, { en: `exploit`, id: `memanfaatkan / mengeksploitasi` },
+      { en: `extinction`, id: `kepunahan` }, { en: `extract`, id: `mengekstrak / menyarikan` },
+      { en: `famine`, id: `kelaparan massal` }, { en: `fatally`, id: `secara fatal / mematikan` },
+      { en: `feature`, id: `ciri khas / menampilkan` }, { en: `fertilize`, id: `memupuk / membuahi` },
+      { en: `flood`, id: `banjir / membanjiri` }, { en: `folklore`, id: `cerita rakyat` },
+      { en: `forensics`, id: `ilmu forensik` }
+    ];
+
+    // =========================================================================
+    // DATASET: BANK LATIHAN SOAL INTERAKTIF (32 SOAL DALAM 4 MODE)
+    // =========================================================================
+    const QUIZ_MODES = [
+      { id: `all`, label: `Semua Soal (32)` },
+      { id: `synonym`, label: `Sinonim (8)` },
+      { id: `antonym`, label: `Antonim (8)` },
+      { id: `context`, label: `Vocabulary in Context (8)` },
+      { id: `idiomtrap`, label: `Idiom & Kata Pengecoh (8)` }
+    ];
+
+    const QUIZ_DB = [
+      // --- MODE 1: SINONIM (8 soal) ---
+      {
+        id: `q-syn-1`,
+        mode: `synonym`,
+        tag: `ETS Vol. 3 · Reading #10`,
+        prompt: `Kata “constricted” dalam kalimat “After the 1880s, work opportunities in rural areas became constricted” paling dekat maknanya dengan…`,
+        options: [`unappealing`, `reduced`, `low-paying`, `disappearing`],
+        answer: 1,
+        explanation: `Kunci jawaban adalah (B) reduced. Dalam teks ETS Practice Test Level 1 Vol. 3 tentang migrasi pedesaan–perkotaan AS, “constricted” berarti menyempit atau berkurang (reduced), bukan berarti hilang total (disappearing) atau bergaji rendah (low-paying).`
+      },
+      {
+        id: `q-syn-2`,
+        mode: `synonym`,
+        tag: `ETS Vol. 3 · Reading #17`,
+        prompt: `Kata “functioned” pada kalimat “Earth’s liquid outer core functioned as an electrical generator” memiliki sinonim paling tepat dengan…`,
+        options: [`acted`, `moved`, `appeared`, `grew`],
+        answer: 0,
+        explanation: `Kunci jawaban adalah (A) acted. Dalam konteks geologi di ETS Vol. 3, “functioned as” bermakna “bertindak atau berperan sebagai” (acted as), bukan bergerak (moved) atau tampak (appeared).`
+      },
+      {
+        id: `q-syn-3`,
+        mode: `synonym`,
+        tag: `ETS Vol. 3 · Reading #24`,
+        prompt: `Kata “clout” dalam kalimat “The oyster watermen exercised strong political clout in Maryland” paling dekat artinya dengan…`,
+        options: [`belief`, `influence`, `information`, `division`],
+        answer: 1,
+        explanation: `Kunci jawaban adalah (B) influence. Pada bacaan industri tiram Chesapeake Bay (ETS Vol. 3), “political clout” berarti pengaruh atau daya tekan politik (influence).`
+      },
+      {
+        id: `q-syn-4`,
+        mode: `synonym`,
+        tag: `ETS Vol. 3 · Reading #33`,
+        prompt: `Kata “link” dalam kalimat “Small veins link the wing membrane to the thorax” paling dekat maknanya dengan…`,
+        options: [`join`, `stop`, `reduce`, `flatten`],
+        answer: 0,
+        explanation: `Kunci jawaban adalah (A) join. Dalam bacaan evolusi sayap serangga (ETS Vol. 3), “link” berfungsi sebagai kata kerja yang berarti menghubungkan atau menyambungkan (join).`
+      },
+      {
+        id: `q-syn-5`,
+        mode: `synonym`,
+        tag: `CMedia Practice Test #42`,
+        prompt: `Dalam kalimat “Robert Capa is a name that has for many years been synonymous with war photography”, kata “synonymous” paling dekat artinya dengan…`,
+        options: [`contradictory`, `comparable`, `unfamiliar`, `inferior`],
+        answer: 1,
+        explanation: `Kunci jawaban adalah (B) comparable. “Synonymous with” bermakna identik atau sebanding/setara dengan (comparable), menegaskan reputasi Robert Capa di bidang fotografi perang.`
+      },
+      {
+        id: `q-syn-6`,
+        mode: `synonym`,
+        tag: `Modul TOEFL · AWL`,
+        prompt: `Pilih sinonim paling tepat untuk kata “aggravate” pada kalimat “Unregulated logging will aggravate soil erosion during monsoons”:`,
+        options: [`alleviate`, `exacerbate`, `postpone`, `stabilize`],
+        answer: 1,
+        explanation: `Kunci jawaban adalah (B) exacerbate. “Aggravate” dan “exacerbate” sama-sama berarti memperburuk atau memperparah suatu keadaan. Pilihan (A) alleviate justru antonimnya (meringankan).`
+      },
+      {
+        id: `q-syn-7`,
+        mode: `synonym`,
+        tag: `Modul TOEFL · AWL`,
+        prompt: `Kata “cumbersome” dalam kalimat “Early diving helmets were too cumbersome for deep exploration” paling dekat artinya dengan…`,
+        options: [`fragile`, `unwieldy`, `transparent`, `inexpensive`],
+        answer: 1,
+        explanation: `Kunci jawaban adalah (B) unwieldy. “Cumbersome” berarti besar, berat, dan sulit dikendalikan (unwieldy/bulky).`
+      },
+      {
+        id: `q-syn-8`,
+        mode: `synonym`,
+        tag: `Modul TOEFL · AWL`,
+        prompt: `Kata “feasible” dalam konteks “The committee agreed that the solar irrigation plan was feasible” bersinonim dengan…`,
+        options: [`workable`, `obsolete`, `arbitrary`, `hazardous`],
+        answer: 0,
+        explanation: `Kunci jawaban adalah (A) workable. “Feasible” berarti layak atau memungkinkan secara praktis untuk dijalankan (viable / workable).`
+      },
+
+      // --- MODE 2: ANTONIM (8 soal) ---
+      {
+        id: `q-ant-1`,
+        mode: `antonym`,
+        tag: `ETS Vol. 3 & Modul TOEFL`,
+        prompt: `Lawan kata (antonim) paling tepat untuk “deplete” (menguras habis sumber daya) adalah…`,
+        options: [`exhaust`, `replenish`, `consume`, `drain`],
+        answer: 1,
+        explanation: `Kunci jawaban adalah (B) replenish (mengisi kembali). Pilihan (A), (C), dan (D) semuanya merupakan sinonim dari “deplete”.`
+      },
+      {
+        id: `q-ant-2`,
+        mode: `antonym`,
+        tag: `Modul TOEFL · AWL`,
+        prompt: `Kata yang berlawanan makna dengan “ambiguous” (bermakna ganda/samar) adalah…`,
+        options: [`vague`, `cryptic`, `explicit`, `equivocal`],
+        answer: 2,
+        explanation: `Kunci jawaban adalah (C) explicit (jelas dan tegas). Pilihan “vague”, “cryptic”, dan “equivocal” semuanya bermakna tidak jelas atau membingungkan.`
+      },
+      {
+        id: `q-ant-3`,
+        mode: `antonym`,
+        tag: `Cliffs & Longman TOEFL`,
+        prompt: `Antonim paling tepat untuk kata “ephemeral” (berumur sangat pendek/sesaat) adalah…`,
+        options: [`fleeting`, `momentary`, `enduring`, `transitory`],
+        answer: 2,
+        explanation: `Kunci jawaban adalah (C) enduring (bertahan lama). Ketiga pilihan lainnya—fleeting, momentary, transitory—adalah sinonim dari “ephemeral”.`
+      },
+      {
+        id: `q-ant-4`,
+        mode: `antonym`,
+        tag: `Modul TOEFL · AWL`,
+        prompt: `Lawan kata dari “diminish” (menyusut/berkurang) pada konteks pertumbuhan populasi adalah…`,
+        options: [`dwindle`, `lessen`, `amplify`, `curtail`],
+        answer: 2,
+        explanation: `Kunci jawaban adalah (C) amplify (memperbesar/meningkatkan). Pilihan “dwindle”, “lessen”, dan “curtail” berarti mengurangi.`
+      },
+      {
+        id: `q-ant-5`,
+        mode: `antonym`,
+        tag: `Modul TOEFL · AWL`,
+        prompt: `Antonim untuk kata “affluence” (kemakmuran ekonomi yang berlimpah) adalah…`,
+        options: [`prosperity`, `opulence`, `destitution`, `surplus`],
+        answer: 2,
+        explanation: `Kunci jawaban adalah (C) destitution (kemiskinan ekstrem). Pilihan “prosperity” dan “opulence” adalah sinonim kekayaan/kemakmuran.`
+      },
+      {
+        id: `q-ant-6`,
+        mode: `antonym`,
+        tag: `Modul TOEFL · AWL`,
+        prompt: `Kata yang berlawanan arti dengan “arbitrary” (acak/tanpa dasar metode) adalah…`,
+        options: [`random`, `methodical`, `capricious`, `erratic`],
+        answer: 1,
+        explanation: `Kunci jawaban adalah (B) methodical (teratur/sistematis). Pilihan lainnya berarti berubah-ubah atau acak tanpa pola.`
+      },
+      {
+        id: `q-ant-7`,
+        mode: `antonym`,
+        tag: `Longman TOEFL`,
+        prompt: `Antonim paling tepat dari kata “ubiquitous” (ada di mana-mana) adalah…`,
+        options: [`pervasive`, `omnipresent`, `scarce`, `widespread`],
+        answer: 2,
+        explanation: `Kunci jawaban adalah (C) scarce (langka/jarang ditemukan). Pilihan “pervasive”, “omnipresent”, dan “widespread” merupakan sinonim “ubiquitous”.`
+      },
+      {
+        id: `q-ant-8`,
+        mode: `antonym`,
+        tag: `Longman TOEFL`,
+        prompt: `Lawan kata untuk “volatile” (tidak stabil/mudah berubah drastis) adalah…`,
+        options: [`steady`, `explosive`, `unpredictable`, `turbulent`],
+        answer: 0,
+        explanation: `Kunci jawaban adalah (A) steady (stabil/tetap). Pilihan lainnya menggambarkan keadaan bergejolak atau sulit diprediksi.`
+      },
+
+      // --- MODE 3: VOCABULARY IN CONTEXT (8 soal) ---
+      {
+        id: `q-ctx-1`,
+        mode: `context`,
+        tag: `ETS Vol. 3 · Urbanisasi AS 1880-an`,
+        passage: `“After the 1880s, new farm machinery allowed fewer workers to cultivate larger fields. Consequently, opportunities in rural agriculture <span class="highlight-word">constricted</span>, prompting millions to relocate to burgeoning industrial cities.”`,
+        prompt: `Berdasarkan konteks bacaan di atas, makna kata “constricted” adalah…`,
+        options: [`menjadi sangat menguntungkan`, `menyusut atau berkurang`, `diperluas ke wilayah barat`, `berubah menjadi industri manufaktur`],
+        answer: 1,
+        explanation: `Kunci jawaban adalah (B). Petunjuk sebab-akibat (“Consequently”) menjelaskan bahwa mesin baru membuat tenaga kerja yang dibutuhkan lebih sedikit (“fewer workers”), sehingga peluang kerja di desa menyusut/berkurang (reduced/constricted) dan mendorong migrasi ke kota.`
+      },
+      {
+        id: `q-ctx-2`,
+        mode: `context`,
+        tag: `ETS Vol. 3 · Industri Tiram Chesapeake`,
+        passage: `“During the 1880s, Chesapeake watermen harvested unprecedented quantities of oysters. Because their trade anchored coastal towns, local oystermen wielded substantial political <span class="highlight-word">clout</span> when state legislators debated conservation laws.”`,
+        prompt: `Kata “clout” dalam petikan tersebut paling tepat bermakna…`,
+        options: [`keahlian navigasi`, `pengaruh politik`, `perselisihan hukum`, `keuntungan ekspor`],
+        answer: 1,
+        explanation: `Kunci jawaban adalah (B) pengaruh politik. Konteks “when state legislators debated conservation laws” menunjukkan kemampuan para nelayan memengaruhi pembuat undang-undang (influence).`
+      },
+      {
+        id: `q-ctx-3`,
+        mode: `context`,
+        tag: `ETS Vol. 3 · Literatur Lisan Native American`,
+        passage: `“Unlike printed novels fixed permanently on paper, Native American oral literature is <span class="highlight-word">reshaped</span> each time it is performed, adapting subtly to the audience and occasion.”`,
+        prompt: `Apa yang diimplikasikan oleh kata “reshaped” pada konteks paragraf tersebut?`,
+        options: [`Karya tersebut tidak pernah dihargai oleh sejarawan`, `Bentuk dan penyampaiannya selalu seragam di setiap generasi`, `Setiap pementasan dapat menghadirkan variasi baru yang dinamis`, `Sastra lisan wajib diterjemahkan ke dalam bentuk tertulis`],
+        answer: 2,
+        explanation: `Kunci jawaban adalah (C). Kontras “Unlike printed novels fixed permanently on paper” menegaskan bahwa sastra lisan tidak kaku, melainkan dibentuk ulang (dinamis) sesuai audiens dan momennya.`
+      },
+      {
+        id: `q-ctx-4`,
+        mode: `context`,
+        tag: `soal-toefl-01 · Planet Venus`,
+        passage: `“For centuries, astronomers could see only the <span class="highlight-word">phases</span> of Venus through telescopes, as dense sulfuric clouds completely concealed any continents beneath. Some observers even speculated that lush jungles thrived under the overcast sky—a hypothesis later disproven by space probes.”`,
+        prompt: `Berdasarkan konteks bacaan, kata “concealed” atau frasa penjelasnya menunjukkan bahwa awan Venus…`,
+        options: [`memantulkan gambar benua Venus dengan jelas`, `menutupi dan menyembunyikan permukaan di bawahnya`, `terbentuk dari uap air dingin seperti di Bumi`, `menghasilkan dua bulan bernama Phosphorous dan Hesperus`],
+        answer: 1,
+        explanation: `Kunci jawaban adalah (B). Kata “concealed” berarti menyembunyikan/menutupi, sehingga teleskop hanya melihat fase cahaya Venus tanpa pernah melihat benua di permukaannya.`
+      },
+      {
+        id: `q-ctx-5`,
+        mode: `context`,
+        tag: `ETS Vol. 3 · Inti Bumi (Seismic Study)`,
+        passage: `“Although engineers cannot drill deep enough to sample Earth’s core directly, seismic waves traveling through the planet <span class="highlight-word">functioned</span> as diagnostic probes, revealing that the outer core is liquid while the inner core remains solid.”`,
+        prompt: `Jika disubstitusikan ke kalimat asal, kata mana yang paling tepat menggantikan “functioned”?`,
+        options: [`acted`, `melted`, `erupted`, `expanded`],
+        answer: 0,
+        explanation: `Kunci jawaban adalah (A) acted. Substitusi langsung: “…seismic waves acted as diagnostic probes…” logis secara tata bahasa dan makna ilmiahnya.`
+      },
+      {
+        id: `q-ctx-6`,
+        mode: `context`,
+        tag: `Modul TOEFL · Fonologi Bahasa Hawaii`,
+        passage: `“The Hawaiian language is famous for its melodic vowel-rich structure. In traditional Hawaiian words, every syllable ends in a vowel, and two consonants never appear <span class="highlight-word">adjacent</span> to one another without a vowel separating them.”`,
+        prompt: `Berdasarkan aturan bacaan tersebut, manakah yang BUKAN merupakan kata bahasa Hawaii tradisional (soal Implied Detail Modul)?`,
+        options: [`mahalo`, `aloha`, `meklea`, `kapa`],
+        answer: 2,
+        explanation: `Kunci jawaban adalah (C) meklea. Dalam teks, dua konsonan tidak pernah bersebelahan (“adjacent”) tanpa vokal pemisah. Pada “meklea”, huruf “k” dan “l” muncul beriringan, sehingga melanggar aturan teks.`
+      },
+      {
+        id: `q-ctx-7`,
+        mode: `context`,
+        tag: `ETS Vol. 3 · Kota Industri Pullman`,
+        passage: `“George Pullman designed a model company town where workers rented clean brick homes, yet his paternalistic rules were <span class="highlight-word">stringent</span>: residents followed strict daily schedules and faced careful monitoring by company inspectors.”`,
+        prompt: `Petunjuk konteks setelah tanda titik dua (:) menunjukkan bahwa “stringent” berarti…`,
+        options: [`sangat longgar dan bebas`, `ketat dan menuntut kepatuhan`, `murah dan terjangkau`, `sementara dan mudah berubah`],
+        answer: 1,
+        explanation: `Kunci jawaban adalah (B). Penjelasan setelah tanda titik dua (“followed strict daily schedules and faced careful monitoring”) secara langsung mendefinisikan arti “stringent” sebagai ketat.`
+      },
+      {
+        id: `q-ctx-8`,
+        mode: `context`,
+        tag: `CMedia Practice Test · Sejarah Yunani Kuno`,
+        passage: `“Homer’s epics were originally <span class="highlight-word">oral</span> tales passed down by word of mouth before being written in the 6th century BC. Consequently, they reflect a mixture of eras rather than a single historical city-state.”`,
+        prompt: `Kata “oral” dijelaskan langsung dalam kalimat oleh frasa…`,
+        options: [`written in the 6th century BC`, `passed down by word of mouth`, `a mixture of eras`, `a single historical city-state`],
+        answer: 1,
+        explanation: `Kunci jawaban adalah (B) passed down by word of mouth (diwariskan dari mulut ke mulut/secara lisan), yang merupakan definisi kontekstual langsung bagi kata “oral”.`
+      },
+
+      // --- MODE 4: IDIOM, PHRASAL VERB & KATA PENGECOH (8 soal) ---
+      {
+        id: `q-idm-1`,
+        mode: `idiomtrap`,
+        tag: `soal-toefl-01 · Listening Part A #4`,
+        passage: `W: “Adam, have you finished assembling those bookshelves yet?” / M: “Uh, well, I hate to tell you this, but I can’t seem to <span class="highlight-word">lay my hands on</span> the tools.”`,
+        prompt: `Apa yang diimplikasikan oleh Adam?`,
+        options: [`Dia tidak pandai bekerja dengan tangannya`, `Perkakasnya terselip dan tidak ia temukan`, `Dia tidak membutuhkan alat untuk merakit rak`, `Rak bukunya sudah selesai sejak kemarin`],
+        answer: 1,
+        explanation: `Kunci jawaban adalah (B). Idiom “can't lay my hands on [something]” berarti tidak dapat menemukan di mana benda itu berada (The tools have been misplaced).`
+      },
+      {
+        id: `q-idm-2`,
+        mode: `idiomtrap`,
+        tag: `soal-toefl-01 · Listening Part A #9`,
+        passage: `W: “Why are you walking that way, Richard? Did you hurt yourself skiing?” / M: “No, no—it’s these shoes; they’re <span class="highlight-word">not broken in yet</span>.”`,
+        prompt: `Apa masalah yang sebenarnya dialami Richard?`,
+        options: [`Sepatunya sudah tua dan rusak parah`, `Ia mengalami cedera lutut akibat ski`, `Sepatu barunya masih kaku dan melukai kakinya`, `Ia berjalan terlalu jauh hingga kakinya pegal`],
+        answer: 2,
+        explanation: `Kunci jawaban adalah (C). Phrasal verb “broken in” untuk sepatu/perlengkapan baru berarti sudah dipakai hingga lentur dan nyaman. “Not broken in yet” berarti sepatunya masih baru dan menyakiti kakinya (His shoes hurt his feet).`
+      },
+      {
+        id: `q-idm-3`,
+        mode: `idiomtrap`,
+        tag: `soal-toefl-01 · Listening Part A #6 & #8`,
+        passage: `M1: “We’d better leave right now.” / W: “<span class="highlight-word">What’s the rush</span>, Mark?”`,
+        prompt: `Apa maksud pertanyaan sang wanita kepada Mark?`,
+        options: [`Ke mana Mark akan pergi malam ini`, `Mengapa Mark begitu terburu-buru`, `Apa yang sedang ditulis oleh Mark`, `Di mana Mark tinggal sekarang`],
+        answer: 1,
+        explanation: `Kunci jawaban adalah (B). Ungkapan idiomatik “What's the rush?” digunakan untuk menanyakan alasan seseorang tergesa-gesa (Why he is in a hurry).`
+      },
+      {
+        id: `q-idm-4`,
+        mode: `idiomtrap`,
+        tag: `Modul TOEFL · Preposisi & Phrasal Verb`,
+        prompt: `Identifikasi bagian kalimat yang SALAH (Written Expression): “The championship baseball game (A) was called on (B) yesterday afternoon because of (C) a sudden thunderstorm (D).”`,
+        options: [`(A) baseball game`, `(B) called on`, `(C) because of`, `(D) thunderstorm`],
+        answer: 1,
+        explanation: `Kunci jawaban adalah (B) called on. “Call on” berarti mengunjungi atau menunjuk, sedangkan membatalkan acara karena hujan seharusnya menggunakan “called off” (canceled).`
+      },
+      {
+        id: `q-idm-5`,
+        mode: `idiomtrap`,
+        tag: `Modul TOEFL · Person vs Thing`,
+        prompt: `Perbaiki kesalahan kata pada kalimat Written Expression: “Following recent tax reforms, there are (A) growing job opportunities (B) in accountant (C) across international firms (D).”`,
+        options: [`(A) there are`, `(B) job opportunities`, `(C) in accountant`, `(D) international firms`],
+        answer: 2,
+        explanation: `Kunci jawaban adalah (C) in accountant. “Accountant” merujuk pada orang/profesi, sedangkan posisi setelah “in” membutuhkan nama bidang pekerjaan, yaitu “accounting”.`
+      },
+      {
+        id: `q-idm-6`,
+        mode: `idiomtrap`,
+        tag: `Modul TOEFL · Usage Make vs Do & Other/Another`,
+        prompt: `Pilih kalimat yang menggunakan kata “other / another” dan “make / do” secara BENAR sesuai kaidah TOEFL:`,
+        options: [
+          `She had to make all the examination before selecting another books.`,
+          `He did his homework carefully, while other students chose another topic.`,
+          `They made their research yesterday and ordered another two computers.`,
+          `Please do a cake for the reception and invite others guests.`
+        ],
+        answer: 1,
+        explanation: `Kunci jawaban adalah (B). “Do homework” benar (performing/completing task); “other students” benar karena “students” jamak; dan “another topic” benar karena “topic” tunggal tak tentu. Pilihan A salah (make exam, another + jamak), C salah (made research → did; another + two), D salah (do a cake → make; others + noun → other).`
+      },
+      {
+        id: `q-idm-7`,
+        mode: `idiomtrap`,
+        tag: `BIC & Analisis Psikometri · Jebakan Inversi`,
+        prompt: `Lengkapi kalimat berikut dengan tata bahasa paling akurat: “________ knew that the ancient manuscript had been misplaced for decades.”`,
+        options: [`Hardly did anyone`, `Hardly anyone`, `Did hardly anyone`, `Anyone hardly did`],
+        answer: 1,
+        explanation: `Kunci jawaban adalah (B) Hardly anyone. Ini adalah jebakan klasik Written Expression: di sini “hardly” memodifikasi frasa nominal “anyone” sebagai subjek kalimat, bukan membuka klausa untuk membalik verb, sehingga TIDAK terjadi inversi.`
+      },
+      {
+        id: `q-idm-8`,
+        mode: `idiomtrap`,
+        tag: `Analisis Psikometri · Subject-Verb Agreement`,
+        prompt: `Pilih bentuk kata kerja yang tepat: “The director’s detailed comments, along with his written instructions, ________ the research team to revise the study.”`,
+        options: [`has caused`, `have caused`, `is causing`, `was causing`],
+        answer: 1,
+        explanation: `Kunci jawaban adalah (B) have caused. Frasa penghalang “along with his written instructions” tidak mengubah jumlah subjek utama. Karena subjek utamanya adalah “comments” (jamak), kata kerjanya harus jamak (“have caused”).`
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT (notebookAppApi)
+    // =========================================================================
+    let appState = {
+      bookmarks: [],
+      mastered: [],
+      quizAnswers: {},
+      activeCategory: `all`,
+      activeQuickFilter: `all`,
+      activeSort: `default`,
+      activeQuizMode: `all`,
+      searchQuery: ``,
+      vocabPageLimit: 12,
+      flashcardDeck: `all`,
+      flashcardIndex: 0,
+      flashcardFlipped: false,
+      flashcardOrder: []
+    };
+
+    let speechSupported = typeof window !== `undefined` && `speechSynthesis` in window;
+
+    async function loadInitialState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.bookmarks)) appState.bookmarks = saved.bookmarks;
+            if (Array.isArray(saved.mastered)) appState.mastered = saved.mastered;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+            if (typeof saved.activeCategory === `string`) appState.activeCategory = saved.activeCategory;
+            if (typeof saved.activeQuickFilter === `string`) appState.activeQuickFilter = saved.activeQuickFilter;
+            if (typeof saved.activeQuizMode === `string`) appState.activeQuizMode = saved.activeQuizMode;
+            if (typeof saved.flashcardDeck === `string`) appState.flashcardDeck = saved.flashcardDeck;
+            if (typeof saved.flashcardIndex === `number`) appState.flashcardIndex = saved.flashcardIndex;
+          }
+        }
+      } catch (err) {
+        // Fallback silently to default empty state if shim unavailable
+      }
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            bookmarks: appState.bookmarks,
+            mastered: appState.mastered,
+            quizAnswers: appState.quizAnswers,
+            activeCategory: appState.activeCategory,
+            activeQuickFilter: appState.activeQuickFilter,
+            activeQuizMode: appState.activeQuizMode,
+            flashcardDeck: appState.flashcardDeck,
+            flashcardIndex: appState.flashcardIndex
+          });
+        }
+      } catch (err) {
+        // Ignore persistence error in non-shim preview
+      }
+    }
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function escapeHtml(str) {
+      if (typeof str !== `string`) return ``;
+      return str
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function speakText(text) {
+      const badge = document.getElementById(`speech-status-badge`);
+      if (!speechSupported) {
+        if (badge) badge.textContent = `AUDIO TIDAK TERSEDIA DI BROWSER INI`;
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const cleanText = String(text).replace(/\(Word Family\)/gi, ``).replace(/vs/g, `versus`).trim();
+        const utter = new SpeechSynthesisUtterance(cleanText);
+        utter.lang = `en-US`;
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+        if (badge) {
+          badge.textContent = `MEMUTAR: ` + cleanText.toUpperCase().slice(0, 26);
+          utter.onend = function () {
+            badge.textContent = `LAFAL AUDIO: SIAP`;
+          };
+        }
+      } catch (err) {
+        if (badge) badge.textContent = `LAFAL AUDIO: SIAP`;
+      }
+    }
+
+    function getCategoryLabel(catId) {
+      const found = CATEGORIES.find(function (c) { return c.id === catId; });
+      return found ? found.label : catId;
+    }
+
+    // =========================================================================
+    // KPI RENDERING
+    // =========================================================================
+    function renderKpis() {
+      const total = VOCAB_DB.length;
+      const masteredCount = appState.mastered.length;
+      const pct = total > 0 ? Math.round((masteredCount / total) * 100) : 0;
+
+      const totalEl = document.getElementById(`kpi-total-vocab`);
+      if (totalEl) totalEl.textContent = String(total);
+
+      const masteredEl = document.getElementById(`kpi-mastered`);
+      if (masteredEl) masteredEl.textContent = pct + `%`;
+
+      const masteredSub = document.getElementById(`kpi-mastered-sub`);
+      if (masteredSub) masteredSub.textContent = masteredCount + ` dari ` + total + ` entri ditandai`;
+
+      const masteredBar = document.getElementById(`kpi-mastered-bar`);
+      if (masteredBar) masteredBar.style.width = pct + `%`;
+
+      const bmEl = document.getElementById(`kpi-bookmarks`);
+      if (bmEl) bmEl.textContent = String(appState.bookmarks.length);
+
+      const answeredKeys = Object.keys(appState.quizAnswers);
+      let correctCount = 0;
+      answeredKeys.forEach(function (qId) {
+        const q = QUIZ_DB.find(function (item) { return item.id === qId; });
+        if (q && appState.quizAnswers[qId] === q.answer) {
+          correctCount += 1;
+        }
+      });
+
+      const accEl = document.getElementById(`kpi-quiz-acc`);
+      const accSub = document.getElementById(`kpi-quiz-sub`);
+      if (accEl) {
+        accEl.textContent = answeredKeys.length > 0
+          ? Math.round((correctCount / answeredKeys.length) * 100) + `%`
+          : `—`;
+      }
+      if (accSub) {
+        accSub.textContent = correctCount + ` benar · ` + answeredKeys.length + ` dari ` + QUIZ_DB.length + ` soal`;
+      }
+    }
+
+    // =========================================================================
+    // DICTIONARY FILTERING & RENDERING
+    // =========================================================================
+    function renderCategoryChips() {
+      const container = document.getElementById(`category-chips`);
+      if (!container) return;
+      let html = ``;
+      CATEGORIES.forEach(function (cat) {
+        const count = cat.id === `all`
+          ? VOCAB_DB.length
+          : VOCAB_DB.filter(function (v) { return v.cat === cat.id; }).length;
+        const activeClass = appState.activeCategory === cat.id ? ` active` : ``;
+        html += `<button type="button" class="filter-chip` + activeClass + `" onclick="setCategory('` + cat.id + `')">`
+          + escapeHtml(cat.label)
+          + ` <span class="chip-count">(` + count + `)</span></button>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function getFilteredVocab() {
+      const q = appState.searchQuery.trim().toLowerCase();
+      let list = VOCAB_DB.filter(function (item) {
+        if (appState.activeCategory !== `all` && item.cat !== appState.activeCategory) return false;
+        if (appState.activeQuickFilter === `bookmarked` && appState.bookmarks.indexOf(item.id) === -1) return false;
+        if (appState.activeQuickFilter === `mastered` && appState.mastered.indexOf(item.id) === -1) return false;
+        if (appState.activeQuickFilter === `unmastered` && appState.mastered.indexOf(item.id) !== -1) return false;
+        if (appState.activeQuickFilter === `high` && item.freq !== `high`) return false;
+
+        if (!q) return true;
+        const haystack = [
+          item.word,
+          item.meaning,
+          item.pos,
+          item.synonyms || ``,
+          item.antonyms || ``,
+          item.exampleEn || ``,
+          item.exampleId || ``,
+          item.contrastA || ``,
+          item.contrastB || ``,
+          item.wf ? (item.wf.noun + ` ` + item.wf.verb + ` ` + item.wf.adj + ` ` + item.wf.adv) : ``
+        ].join(` `).toLowerCase();
+        return haystack.indexOf(q) !== -1;
+      });
+
+      if (appState.activeSort === `az`) {
+        list = list.slice().sort(function (a, b) { return a.word.localeCompare(b.word); });
+      } else if (appState.activeSort === `za`) {
+        list = list.slice().sort(function (a, b) { return b.word.localeCompare(a.word); });
+      }
+      return list;
+    }
+
+    function renderVocabGrid() {
+      const grid = document.getElementById(`vocab-grid`);
+      const pagEl = document.getElementById(`vocab-pagination`);
+      const countLabel = document.getElementById(`vocab-count-label`);
+      if (!grid) return;
+
+      const filtered = getFilteredVocab();
+      const totalMatched = filtered.length;
+      const visible = filtered.slice(0, appState.vocabPageLimit);
+
+      if (countLabel) {
+        countLabel.textContent = `Menampilkan ` + visible.length + ` dari ` + totalMatched + ` entri cocok`;
+      }
+
+      if (totalMatched === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">
+          <strong>Tidak ada kosakata yang cocok dengan pencarian atau filter.</strong>
+          <span style="color: var(--on-surface-variant);">Coba kata kunci lain atau kembalikan ke semua kategori.</span>
+          <button type="button" class="btn btn-primary" onclick="resetDictionaryFilters()">Tampilkan Semua Kosakata</button>
+        </div>`;
+        if (pagEl) pagEl.innerHTML = ``;
+        return;
+      }
+
+      let html = ``;
+      visible.forEach(function (item) {
+        const isBm = appState.bookmarks.indexOf(item.id) !== -1;
+        const isMast = appState.mastered.indexOf(item.id) !== -1;
+        const safeSpeakWord = item.word.replace(/`/g, ``);
+
+        html += `<article class="vocab-card` + (isMast ? ` is-mastered` : ``) + `">`;
+        html += `<div class="vocab-top">
+          <div class="vocab-word-block">
+            <h3 class="vocab-word">` + escapeHtml(item.word) + `</h3>
+            <span class="vocab-ipa">` + escapeHtml(item.ipa) + `</span>
+          </div>
+          <div class="vocab-actions">
+            <button type="button" class="icon-btn" onclick="speakVocabById('` + item.id + `')" aria-label="Dengar lafal ` + escapeHtml(safeSpeakWord) + `" title="Dengar lafal">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            </button>
+            <button type="button" class="icon-btn` + (isBm ? ` is-bookmarked` : ``) + `" onclick="toggleBookmark('` + item.id + `')" aria-label="Simpan ke daftar hafalan" aria-pressed="` + isBm + `" title="Simpan ke Daftar Hafalan">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="` + (isBm ? `currentColor` : `none`) + `" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </button>
+            <button type="button" class="icon-btn` + (isMast ? ` is-mastered` : ``) + `" onclick="toggleMastered('` + item.id + `')" aria-label="Tandai sudah dikuasai" aria-pressed="` + isMast + `" title="Tandai Sudah Dikuasai">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+          </div>
+        </div>`;
+
+        html += `<div class="tag-row">
+          <span class="tag tag-slate">` + escapeHtml(getCategoryLabel(item.cat)) + `</span>
+          <span class="tag">` + escapeHtml(item.pos) + `</span>
+          ` + (item.freq === `high` ? `<span class="tag tag-amber">Sering Muncul</span>` : ``) + `
+          ` + (isMast ? `<span class="tag tag-pos">Dikuasai</span>` : ``) + `
+        </div>`;
+
+        html += `<p class="vocab-meaning">` + escapeHtml(item.meaning) + `</p>`;
+
+        if (item.synonyms || item.antonyms) {
+          html += `<div class="rel-box">`;
+          if (item.synonyms) {
+            html += `<div class="rel-line"><span class="rel-key">Sinonim</span><span>` + escapeHtml(item.synonyms) + `</span></div>`;
+          }
+          if (item.antonyms) {
+            html += `<div class="rel-line"><span class="rel-key">Antonim</span><span>` + escapeHtml(item.antonyms) + `</span></div>`;
+          }
+          html += `</div>`;
+        }
+
+        if (item.wf) {
+          html += `<div class="rel-box">
+            <div class="wf-grid">
+              <div class="wf-item"><span class="wf-pos">Noun</span><span class="wf-val">` + escapeHtml(item.wf.noun) + `</span></div>
+              <div class="wf-item"><span class="wf-pos">Verb</span><span class="wf-val">` + escapeHtml(item.wf.verb) + `</span></div>
+              <div class="wf-item"><span class="wf-pos">Adjective</span><span class="wf-val">` + escapeHtml(item.wf.adj) + `</span></div>
+              <div class="wf-item"><span class="wf-pos">Adverb</span><span class="wf-val">` + escapeHtml(item.wf.adv) + `</span></div>
+            </div>
+          </div>`;
+        }
+
+        if (item.contrastA || item.contrastB) {
+          html += `<div class="rel-box">`;
+          if (item.contrastA) html += `<div class="rel-line"><span class="rel-key">Pola A</span><span>` + escapeHtml(item.contrastA) + `</span></div>`;
+          if (item.contrastB) html += `<div class="rel-line"><span class="rel-key">Pola B</span><span>` + escapeHtml(item.contrastB) + `</span></div>`;
+          html += `</div>`;
+        }
+
+        html += `<div class="example-box">
+          <span class="example-en">` + escapeHtml(item.exampleEn) + `</span>
+          <span class="example-id">` + escapeHtml(item.exampleId) + `</span>
+        </div>`;
+
+        html += `<span class="source-tag">Sumber: ` + escapeHtml(item.source) + `</span>`;
+        html += `</article>`;
+      });
+
+      grid.innerHTML = html;
+
+      if (pagEl) {
+        if (visible.length < totalMatched) {
+          const remaining = totalMatched - visible.length;
+          pagEl.innerHTML = `<button type="button" class="btn btn-primary" onclick="loadMoreVocab()">Muat Lebih Banyak (` + remaining + ` tersisa)</button>`;
+        } else if (totalMatched > 12) {
+          pagEl.innerHTML = `<span class="status-note">Seluruh ` + totalMatched + ` entri pada filter ini telah ditampilkan.</span>`;
+        } else {
+          pagEl.innerHTML = ``;
+        }
+      }
+    }
+
+    function renderModulQuickIndex() {
+      const grid = document.getElementById(`modul-word-grid`);
+      if (!grid) return;
+      let html = ``;
+      MODUL_QUICK_WORDS.forEach(function (w, idx) {
+        html += `<button type="button" class="modul-pill" onclick="speakModulWord(` + idx + `)" title="Ketuk untuk mendengar lafal">
+          <span class="modul-en">` + escapeHtml(w.en) + `</span>
+          <span class="modul-id">` + escapeHtml(w.id) + `</span>
+        </button>`;
+      });
+      grid.innerHTML = html;
+    }
+
+    // Dictionary Event Handlers (hoisted function declarations)
+    function handleSearchInput(val) {
+      appState.searchQuery = val;
+      appState.vocabPageLimit = 12;
+      const clearBtn = document.getElementById(`clear-search-btn`);
+      if (clearBtn) clearBtn.hidden = val.trim().length === 0;
+      renderVocabGrid();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById(`vocab-search`);
+      if (input) input.value = ``;
+      handleSearchInput(``);
+      if (input) input.focus();
+    }
+
+    function setCategory(catId) {
+      appState.activeCategory = catId;
+      appState.vocabPageLimit = 12;
+      renderCategoryChips();
+      renderVocabGrid();
+      persistState();
+    }
+
+    function setQuickFilter(filterVal) {
+      appState.activeQuickFilter = filterVal;
+      appState.vocabPageLimit = 12;
+      renderVocabGrid();
+      persistState();
+    }
+
+    function setSortMode(sortVal) {
+      appState.activeSort = sortVal;
+      renderVocabGrid();
+    }
+
+    function resetDictionaryFilters() {
+      appState.activeCategory = `all`;
+      appState.activeQuickFilter = `all`;
+      appState.searchQuery = ``;
+      appState.vocabPageLimit = 12;
+      const input = document.getElementById(`vocab-search`);
+      if (input) input.value = ``;
+      const statusSel = document.getElementById(`vocab-status-filter`);
+      if (statusSel) statusSel.value = `all`;
+      const clearBtn = document.getElementById(`clear-search-btn`);
+      if (clearBtn) clearBtn.hidden = true;
+      renderCategoryChips();
+      renderVocabGrid();
+      persistState();
+    }
+
+    function loadMoreVocab() {
+      appState.vocabPageLimit += 15;
+      renderVocabGrid();
+    }
+
+    function toggleBookmark(id) {
+      const idx = appState.bookmarks.indexOf(id);
+      if (idx === -1) {
+        appState.bookmarks.push(id);
+      } else {
+        appState.bookmarks.splice(idx, 1);
+      }
+      renderKpis();
+      renderVocabGrid();
+      renderFlashcard();
+      persistState();
+    }
+
+    function toggleMastered(id) {
+      const idx = appState.mastered.indexOf(id);
+      if (idx === -1) {
+        appState.mastered.push(id);
+      } else {
+        appState.mastered.splice(idx, 1);
+      }
+      renderKpis();
+      renderVocabGrid();
+      renderFlashcard();
+      persistState();
+    }
+
+    function speakVocabById(id) {
+      const item = VOCAB_DB.find(function (v) { return v.id === id; });
+      if (item) speakText(item.word);
+    }
+
+    function speakModulWord(idx) {
+      const item = MODUL_QUICK_WORDS[idx];
+      if (item) speakText(item.en);
+    }
+
+    function toggleModulIndex() {
+      const body = document.getElementById(`modul-index-body`);
+      const btn = document.getElementById(`modul-toggle-btn`);
+      const lbl = document.getElementById(`modul-toggle-label`);
+      if (!body || !btn) return;
+      const isHidden = body.hidden;
+      body.hidden = !isHidden;
+      btn.setAttribute(`aria-expanded`, String(isHidden));
+      if (lbl) lbl.textContent = isHidden ? `TUTUP DAFTAR ▴` : `BUKA DAFTAR ▾`;
+    }
+
+    function exportBookmarksCsv() {
+      const rows = [`Kata,Kategori,Kelas Kata,Arti,Sinonim,Antonim,Contoh`];
+      const sourceList = appState.bookmarks.length > 0
+        ? VOCAB_DB.filter(function (v) { return appState.bookmarks.indexOf(v.id) !== -1; })
+        : VOCAB_DB;
+
+      sourceList.forEach(function (v) {
+        const cols = [
+          v.word,
+          getCategoryLabel(v.cat),
+          v.pos,
+          v.meaning,
+          v.synonyms || ``,
+          v.antonyms || ``,
+          v.exampleEn || ``
+        ].map(function (field) {
+          return `"` + String(field).replace(/"/g, `""`) + `"`;
+        });
+        rows.push(cols.join(`,`));
+      });
+
+      const csvContent = rows.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `kosakata-toefl-itp.csv`
+        });
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Ketuk lagi untuk konfirmasi reset`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reset Progres Belajar`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Progres Belajar`;
+      appState.bookmarks = [];
+      appState.mastered = [];
+      renderKpis();
+      renderVocabGrid();
+      renderFlashcard();
+      persistState();
+    }
+
+    // =========================================================================
+    // FLASHCARD STUDIO
+    // =========================================================================
+    function getFlashcardDeckItems() {
+      const deck = appState.flashcardDeck;
+      let items = VOCAB_DB.filter(function (item) {
+        if (deck === `all`) return true;
+        if (deck === `bookmarked`) return appState.bookmarks.indexOf(item.id) !== -1;
+        if (deck === `unmastered`) return appState.mastered.indexOf(item.id) === -1;
+        return item.cat === deck;
+      });
+      if (appState.flashcardOrder.length > 0) {
+        const orderMap = {};
+        appState.flashcardOrder.forEach(function (id, idx) { orderMap[id] = idx; });
+        items = items.slice().sort(function (a, b) {
+          const oa = typeof orderMap[a.id] === `number` ? orderMap[a.id] : 9999;
+          const ob = typeof orderMap[b.id] === `number` ? orderMap[b.id] : 9999;
+          return oa - ob;
+        });
+      }
+      return items;
+    }
+
+    function renderFlashcard() {
+      const stage = document.getElementById(`flashcard-stage`);
+      const meta = document.getElementById(`fc-progress-meta`);
+      const bmBtn = document.getElementById(`fc-bookmark-btn`);
+      const mastBtn = document.getElementById(`fc-master-btn`);
+      if (!stage) return;
+
+      const items = getFlashcardDeckItems();
+      if (items.length === 0) {
+        stage.classList.remove(`is-flipped`);
+        stage.innerHTML = `<p class="fc-word" style="font-size: 1.25rem;">Dek ini masih kosong</p>
+          <p style="color: var(--on-surface-variant); margin: 0;">Simpan kata dengan ikon bintang ★ di kamus atau pilih kategori lain di atas.</p>`;
+        if (meta) meta.textContent = `0 kartu tersedia pada dek ini`;
+        if (bmBtn) bmBtn.disabled = true;
+        if (mastBtn) mastBtn.disabled = true;
+        return;
+      }
+
+      if (bmBtn) bmBtn.disabled = false;
+      if (mastBtn) mastBtn.disabled = false;
+
+      if (appState.flashcardIndex >= items.length) appState.flashcardIndex = 0;
+      if (appState.flashcardIndex < 0) appState.flashcardIndex = items.length - 1;
+
+      const card = items[appState.flashcardIndex];
+      const isBm = appState.bookmarks.indexOf(card.id) !== -1;
+      const isMast = appState.mastered.indexOf(card.id) !== -1;
+
+      if (meta) {
+        meta.textContent = `Kartu ` + (appState.flashcardIndex + 1) + ` dari ` + items.length + ` · Kategori: ` + getCategoryLabel(card.cat);
+      }
+
+      if (bmBtn) bmBtn.textContent = isBm ? `★ Tersimpan` : `☆ Simpan`;
+      if (mastBtn) mastBtn.textContent = isMast ? `✓ Sudah Hafal` : `Tandai Hafal`;
+
+      if (!appState.flashcardFlipped) {
+        stage.classList.remove(`is-flipped`);
+        stage.innerHTML = `<span class="tag tag-slate">` + escapeHtml(card.pos) + `</span>
+          <h3 class="fc-word">` + escapeHtml(card.word) + `</h3>
+          <span class="vocab-ipa">` + escapeHtml(card.ipa) + `</span>
+          <span class="fc-hint" style="margin-top: var(--space-md);">Ketuk kartu untuk membuka arti &amp; contoh</span>`;
+      } else {
+        stage.classList.add(`is-flipped`);
+        let backHtml = `<div class="tag-row" style="justify-content: space-between; width: 100%;">
+          <span class="tag tag-slate">` + escapeHtml(getCategoryLabel(card.cat)) + ` · ` + escapeHtml(card.pos) + `</span>
+          <span class="fc-hint">Ketuk untuk kembali</span>
+        </div>`;
+        backHtml += `<h3 class="vocab-word">` + escapeHtml(card.word) + `</h3>`;
+        backHtml += `<p class="vocab-meaning">` + escapeHtml(card.meaning) + `</p>`;
+
+        if (card.synonyms || card.antonyms) {
+          backHtml += `<div class="rel-box">`;
+          if (card.synonyms) backHtml += `<div class="rel-line"><span class="rel-key">Sinonim</span><span>` + escapeHtml(card.synonyms) + `</span></div>`;
+          if (card.antonyms) backHtml += `<div class="rel-line"><span class="rel-key">Antonim</span><span>` + escapeHtml(card.antonyms) + `</span></div>`;
+          backHtml += `</div>`;
+        }
+
+        if (card.wf) {
+          backHtml += `<div class="rel-box"><div class="wf-grid">
+            <div class="wf-item"><span class="wf-pos">Noun</span><span class="wf-val">` + escapeHtml(card.wf.noun) + `</span></div>
+            <div class="wf-item"><span class="wf-pos">Verb</span><span class="wf-val">` + escapeHtml(card.wf.verb) + `</span></div>
+            <div class="wf-item"><span class="wf-pos">Adjective</span><span class="wf-val">` + escapeHtml(card.wf.adj) + `</span></div>
+            <div class="wf-item"><span class="wf-pos">Adverb</span><span class="wf-val">` + escapeHtml(card.wf.adv) + `</span></div>
+          </div></div>`;
+        }
+
+        if (card.contrastA || card.contrastB) {
+          backHtml += `<div class="rel-box">`;
+          if (card.contrastA) backHtml += `<div class="rel-line"><span class="rel-key">Pola A</span><span>` + escapeHtml(card.contrastA) + `</span></div>`;
+          if (card.contrastB) backHtml += `<div class="rel-line"><span class="rel-key">Pola B</span><span>` + escapeHtml(card.contrastB) + `</span></div>`;
+          backHtml += `</div>`;
+        }
+
+        backHtml += `<div class="example-box">
+          <span class="example-en">` + escapeHtml(card.exampleEn) + `</span>
+          <span class="example-id">` + escapeHtml(card.exampleId) + `</span>
+        </div>`;
+
+        stage.innerHTML = backHtml;
+      }
+    }
+
+    function flipFlashcard() {
+      const items = getFlashcardDeckItems();
+      if (items.length === 0) return;
+      appState.flashcardFlipped = !appState.flashcardFlipped;
+      renderFlashcard();
+    }
+
+    function handleFlashcardKey(e) {
+      if (e.key === `Enter` || e.key === ` `) {
+        e.preventDefault();
+        flipFlashcard();
+      }
+    }
+
+    function prevFlashcard() {
+      const items = getFlashcardDeckItems();
+      if (items.length === 0) return;
+      appState.flashcardIndex = (appState.flashcardIndex - 1 + items.length) % items.length;
+      appState.flashcardFlipped = false;
+      renderFlashcard();
+      persistState();
+    }
+
+    function nextFlashcard() {
+      const items = getFlashcardDeckItems();
+      if (items.length === 0) return;
+      appState.flashcardIndex = (appState.flashcardIndex + 1) % items.length;
+      appState.flashcardFlipped = false;
+      renderFlashcard();
+      persistState();
+    }
+
+    function changeFlashcardDeck(deckVal) {
+      appState.flashcardDeck = deckVal;
+      appState.flashcardIndex = 0;
+      appState.flashcardFlipped = false;
+      renderFlashcard();
+      persistState();
+    }
+
+    function shuffleFlashcards() {
+      const ids = VOCAB_DB.map(function (v) { return v.id; });
+      for (let i = ids.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = ids[i];
+        ids[i] = ids[j];
+        ids[j] = tmp;
+      }
+      appState.flashcardOrder = ids;
+      appState.flashcardIndex = 0;
+      appState.flashcardFlipped = false;
+      renderFlashcard();
+    }
+
+    function speakCurrentFlashcard() {
+      const items = getFlashcardDeckItems();
+      if (items.length === 0) return;
+      const card = items[appState.flashcardIndex];
+      if (card) speakText(card.word);
+    }
+
+    function toggleFlashcardBookmark() {
+      const items = getFlashcardDeckItems();
+      if (items.length === 0) return;
+      const card = items[appState.flashcardIndex];
+      if (card) toggleBookmark(card.id);
+    }
+
+    function toggleFlashcardMastered() {
+      const items = getFlashcardDeckItems();
+      if (items.length === 0) return;
+      const card = items[appState.flashcardIndex];
+      if (card) toggleMastered(card.id);
+    }
+
+    // =========================================================================
+    // INTERACTIVE QUIZ BANK
+    // =========================================================================
+    function renderQuizModeChips() {
+      const container = document.getElementById(`quiz-mode-chips`);
+      if (!container) return;
+      let html = ``;
+      QUIZ_MODES.forEach(function (mode) {
+        const activeClass = appState.activeQuizMode === mode.id ? ` active` : ``;
+        html += `<button type="button" class="filter-chip` + activeClass + `" onclick="setQuizMode('` + mode.id + `')">`
+          + escapeHtml(mode.label) + `</button>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function renderQuizList() {
+      const listEl = document.getElementById(`quiz-list`);
+      const scoreBanner = document.getElementById(`quiz-score-banner`);
+      const filterNote = document.getElementById(`quiz-filter-note`);
+      if (!listEl) return;
+
+      const filtered = appState.activeQuizMode === `all`
+        ? QUIZ_DB
+        : QUIZ_DB.filter(function (q) { return q.mode === appState.activeQuizMode; });
+
+      let totalAnswered = 0;
+      let totalCorrect = 0;
+      QUIZ_DB.forEach(function (q) {
+        if (typeof appState.quizAnswers[q.id] === `number`) {
+          totalAnswered += 1;
+          if (appState.quizAnswers[q.id] === q.answer) totalCorrect += 1;
+        }
+      });
+
+      if (scoreBanner) {
+        scoreBanner.textContent = `Skor Keseluruhan: ` + totalCorrect + ` benar dari ` + totalAnswered + ` soal terjawab`;
+      }
+      if (filterNote) {
+        filterNote.textContent = `Menampilkan ` + filtered.length + ` soal`;
+      }
+
+      const letters = [`A`, `B`, `C`, `D`];
+      let html = ``;
+
+      filtered.forEach(function (q, idx) {
+        const chosen = appState.quizAnswers[q.id];
+        const isAnswered = typeof chosen === `number`;
+        const isRight = isAnswered && chosen === q.answer;
+
+        html += `<article class="quiz-card" id="card-` + q.id + `">`;
+        html += `<div class="quiz-meta">
+          <div style="display: flex; align-items: center; gap: var(--space-xs); flex-wrap: wrap;">
+            <span class="index-num">SOAL ` + String(idx + 1).padStart(2, `0`) + `</span>
+            <span class="tag tag-slate">` + escapeHtml(q.tag) + `</span>
+          </div>
+          ` + (isAnswered
+            ? `<span class="tag ` + (isRight ? `tag-pos` : `tag-warn`) + `">` + (isRight ? `Benar` : `Kurang Tepat`) + `</span>`
+            : `<span class="tag">Belum Dijawab</span>`) + `
+        </div>`;
+
+        if (q.passage) {
+          html += `<div class="passage-box">` + q.passage + `</div>`;
+        }
+
+        html += `<p class="quiz-prompt">` + escapeHtml(q.prompt) + `</p>`;
+
+        html += `<div class="options-list">`;
+        q.options.forEach(function (opt, optIdx) {
+          let cls = `option-btn`;
+          if (isAnswered) {
+            if (optIdx === q.answer) cls += ` is-correct`;
+            else if (optIdx === chosen) cls += ` is-wrong`;
+          }
+          html += `<button type="button" class="` + cls + `" ` + (isAnswered ? `disabled` : ``)
+            + ` onclick="answerQuizQuestion('` + q.id + `', ` + optIdx + `)">`
+            + `<span class="option-key">` + letters[optIdx] + `</span>`
+            + `<span>` + escapeHtml(opt) + `</span>`
+            + `</button>`;
+        });
+        html += `</div>`;
+
+        if (isAnswered) {
+          html += `<div class="explanation-box ` + (isRight ? `is-right` : `is-wrong`) + `">
+            <strong>Kunci Jawaban: ` + letters[q.answer] + ` (` + escapeHtml(q.options[q.answer]) + `)</strong>
+            <span>` + escapeHtml(q.explanation) + `</span>
+          </div>`;
+        }
+
+        html += `</article>`;
+      });
+
+      listEl.innerHTML = html;
+    }
+
+    function setQuizMode(modeId) {
+      appState.activeQuizMode = modeId;
+      renderQuizModeChips();
+      renderQuizList();
+      persistState();
+    }
+
+    function answerQuizQuestion(qId, optIdx) {
+      if (typeof appState.quizAnswers[qId] === `number`) return;
+      appState.quizAnswers[qId] = optIdx;
+      renderKpis();
+      renderQuizList();
+      persistState();
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Ketuk lagi untuk reset kuis`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Ulangi Semua Kuis`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Ulangi Semua Kuis`;
+      appState.quizAnswers = {};
+      renderKpis();
+      renderQuizList();
+      persistState();
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    async function initApp() {
+      await loadInitialState();
+
+      // Sync UI selectors with restored state
+      const statusSel = document.getElementById(`vocab-status-filter`);
+      if (statusSel) statusSel.value = appState.activeQuickFilter;
+      const fcSel = document.getElementById(`fc-deck-select`);
+      if (fcSel) fcSel.value = appState.flashcardDeck;
+      const speechBadge = document.getElementById(`speech-status-badge`);
+      if (speechBadge && !speechSupported) {
+        speechBadge.textContent = `LAFAL AUDIO: TIDAK DIDUKUNG BROWSER`;
+      }
+
+      renderKpis();
+      renderCategoryChips();
+      renderVocabGrid();
+      renderModulQuickIndex();
+      renderFlashcard();
+      renderQuizModeChips();
+      renderQuizList();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

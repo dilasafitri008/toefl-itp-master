@@ -1,0 +1,3473 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="handbook">
+  <title>Panduan Lengkap &amp; Bank Latihan Listening TOEFL ITP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Handbook) */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+      --error-container: #fbeae7;
+
+      /* Semantic */
+      --positive: #00703c;
+      --on-positive: #ffffff;
+      --positive-container: #e6f4ec;
+      --warning: #c75a0a;
+      --focus: var(--primary);
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts */
+      --font-headline: 'Public Sans', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-label: 'Public Sans', sans-serif;
+
+      /* Shape (Handbook: square corners) */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-positive-rule: 5px solid var(--positive);
+      --inset-error-rule: 5px solid var(--error);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.125rem, 1.35rem + 3vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.25vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      padding-bottom: calc(var(--space-2xl) + env(safe-area-inset-bottom));
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-tap-highlight-color: transparent;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      touch-action: manipulation;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-md);
+      padding-left: max(var(--space-md), env(safe-area-inset-left));
+      padding-right: max(var(--space-md), env(safe-area-inset-right));
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    @media (min-width: 960px) {
+      .page-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+        gap: var(--space-xl);
+        align-items: start;
+      }
+      .side-toc {
+        position: sticky;
+        top: var(--space-lg);
+      }
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.08;
+      margin-top: var(--space-md);
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: var(--space-sm);
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: var(--space-xs);
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+    ul, ol {
+      margin: 0 0 var(--space-md) 0;
+      padding-left: var(--space-lg);
+      max-width: 68ch;
+    }
+    li {
+      margin-bottom: var(--space-xs);
+    }
+
+    a {
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+    a:hover {
+      text-decoration-thickness: 3px;
+    }
+    a:visited {
+      color: var(--secondary);
+    }
+    a:focus-visible {
+      outline: none;
+      background-color: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+
+    /* Handbook Treatments */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 var(--space-xs);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.8125rem;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .status-tag {
+      display: inline-block;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+      line-height: 1.2;
+    }
+    .status-tag--positive {
+      background-color: var(--positive-container);
+      color: var(--positive);
+    }
+    .status-tag--error {
+      background-color: var(--error-container);
+      color: var(--error);
+    }
+    .status-tag--neutral {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .inset {
+      border-left: var(--inset-rule);
+      background-color: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .inset--plain {
+      background-color: var(--background);
+    }
+    .inset--positive {
+      border-left: var(--inset-positive-rule);
+      background-color: var(--positive-container);
+    }
+    .inset--error {
+      border-left: var(--inset-error-rule);
+      background-color: var(--background);
+    }
+
+    /* Buttons (Grounded 44px+ iPhone Touch Targets) */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      line-height: 1.2;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .button:hover {
+      background-color: var(--tertiary);
+    }
+    .button:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .button--secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      border: 1px solid var(--outline-variant);
+    }
+    .button--secondary:hover {
+      background-color: var(--surface-container);
+    }
+    .button--secondary.is-active {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--tertiary);
+    }
+    .button--outline {
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: 2px solid var(--outline);
+      box-shadow: none;
+    }
+    .button--outline:hover {
+      background-color: var(--surface-container-low);
+    }
+    .button--outline.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .button--compact {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    .button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    summary:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Section Dividers */
+    .section-block {
+      padding-top: var(--space-xl);
+      border-top: 2px solid var(--outline);
+    }
+    .section-kicker {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .lead-text {
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      font-weight: 400;
+      line-height: 1.45;
+      max-width: 65ch;
+      margin-bottom: var(--space-md);
+    }
+    .hint-text {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Key Figures Grid */
+    .figures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-lg) 0;
+    }
+    .figure-item {
+      border-left: var(--inset-rule);
+      background-color: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+    .figure-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-desc {
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Quick Jump / TOC */
+    .mobile-toc-scroll {
+      display: flex;
+      gap: var(--space-sm);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      border-top: 1px solid var(--outline-variant);
+    }
+    .toc-list li {
+      margin: 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .toc-list a {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) 0;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      text-decoration: none;
+    }
+    .toc-list a:hover {
+      text-decoration: underline;
+    }
+    @media (min-width: 960px) {
+      .mobile-toc-only { display: none; }
+    }
+    @media (max-width: 959px) {
+      .side-toc { display: none; }
+    }
+
+    /* Progress Bar */
+    .progress-summary {
+      background-color: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--surface-container-high);
+      margin: var(--space-xs) 0 var(--space-sm) 0;
+    }
+    .progress-fill {
+      height: 100%;
+      background-color: var(--tertiary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Tables */
+    .table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: var(--space-md) 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    th, td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    th {
+      font-weight: 700;
+      border-bottom: 2px solid var(--outline);
+      color: var(--on-surface);
+    }
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Skill Rows */
+    .cluster-header {
+      background-color: var(--surface-container-low);
+      border-bottom: 2px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      margin-top: var(--space-lg);
+      margin-bottom: var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .skill-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .skill-item {
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-lg);
+    }
+    .skill-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .skill-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex: 1 1 260px;
+    }
+    .skill-check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      border: 2px solid var(--outline);
+      background-color: var(--background);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .skill-check-label.is-checked {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .skill-check-label input {
+      width: 20px;
+      height: 20px;
+      margin: 0;
+      accent-color: var(--positive);
+    }
+
+    .example-box {
+      background-color: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      padding: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+    .dialogue-line {
+      margin-bottom: var(--space-xs);
+      font-size: 0.9375rem;
+    }
+    .speaker-tag {
+      display: inline-block;
+      min-width: 78px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Form Controls */
+    .filter-panel {
+      background-color: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 220px;
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .field-input, .field-select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-size: 1rem; /* >=16px prevents iOS Safari auto-zoom */
+    }
+    .field-select {
+      padding-right: var(--space-xl);
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Dictionary List */
+    .dict-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .dict-entry {
+      border: 1px solid var(--outline-variant);
+      border-left: 5px solid var(--primary);
+      background-color: var(--background);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .dict-entry.is-mastered {
+      border-left-color: var(--positive);
+      background-color: var(--surface-container-low);
+    }
+    .dict-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .dict-term {
+      font-size: 1.125rem;
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .dict-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    /* Practice Quiz Cards */
+    .quiz-card {
+      border-top: 2px solid var(--outline);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-lg) 0;
+    }
+    .quiz-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .audio-bar {
+      background-color: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .audio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .audio-live-status {
+      margin-top: var(--space-sm);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      padding: var(--space-sm);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+    }
+    .timer-bar-wrap {
+      width: 100%;
+      height: 8px;
+      background-color: var(--surface-container-high);
+      margin-top: var(--space-sm);
+    }
+    .timer-bar-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--data-2);
+      transition: width var(--dur-micro) linear;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .option-btn {
+      width: 100%;
+      min-height: 48px;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover {
+      background-color: var(--surface-container-low);
+    }
+    .option-btn:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 26px;
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 800;
+      font-size: 0.875rem;
+      flex-shrink: 0;
+    }
+    .option-btn.is-correct {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+    }
+    .option-btn.is-correct .option-letter {
+      background-color: var(--positive);
+      color: var(--on-positive);
+    }
+    .option-btn.is-wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+    }
+    .option-btn.is-wrong .option-letter {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+
+    .transcript-panel {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+    .explanation-panel {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-left: var(--inset-positive-rule);
+      background-color: var(--surface-container-low);
+    }
+    .explanation-panel.is-wrong-feedback {
+      border-left: var(--inset-error-rule);
+    }
+
+    /* Topic Frame Simulator */
+    .frame-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .frame-slot {
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    /* Score Calculator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .slider-pair {
+      display: flex;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .slider-pair input[type="range"] {
+      flex: 1 1 auto;
+      min-height: 44px;
+      accent-color: var(--primary);
+    }
+    .slider-pair input[type="number"] {
+      width: 84px;
+      min-height: 44px;
+      border: 2px solid var(--outline);
+      padding: var(--space-xs) var(--space-sm);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      font-size: 1rem;
+    }
+
+    /* Floating Back-to-Top bar for mobile convenience */
+    .mobile-bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: var(--background);
+      border-top: 2px solid var(--outline);
+      padding: var(--space-xs) var(--space-md);
+      padding-bottom: max(var(--space-xs), env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      z-index: 40;
+    }
+    @media (min-width: 960px) {
+      .mobile-bottom-bar { display: none; }
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: var(--space-xs) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      gap: var(--space-md);
+    }
+
+    .svg-chart-wrap {
+      width: 100%;
+      min-height: 220px;
+      margin-top: var(--space-md);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md);
+        gap: var(--space-lg);
+      }
+      .inset, .filter-panel, .audio-bar {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Top Header -->
+    <header>
+      <div class="index-header">
+        <span>PANDUAN BELAJAR INTERAKTIF — TOEFL ITP</span>
+        <span>SECTION 1: LISTENING COMPREHENSION</span>
+      </div>
+      <h1>Panduan Lengkap &amp; Bank Latihan Listening TOEFL ITP</h1>
+      <p class="lead-text">
+        Materi terstruktur untuk menaklukkan Part A (Short Conversations), Part B (Longer Conversations), dan Part C (Talks &amp; Lectures) lengkap dengan 27 skill inti, kamus taktis Listening, pemutar simulasi suara, serta 36 soal latihan bertranskrip dan pembahasan detail.
+      </p>
+
+      <div class="inset" role="note">
+        <strong>Catatan Penggunaan di iPhone / Safari:</strong> Setiap tombol dirancang minimal setinggi 44px agar nyaman diketuk dengan satu tangan. Untuk memutar suara percakapan Inggris di latihan, pastikan tombol senyap (<em>Silent Mode</em>) iPhone tidak aktif. Jika audio sedang hening, pemutar teks berwaktu dan hitung mundur 12 detik tetap berjalan otomatis.
+      </div>
+
+      <!-- Mobile Quick Jump Strip -->
+      <nav aria-label="Navigasi Cepat Bagian" class="mobile-toc-only">
+        <div class="mobile-toc-scroll">
+          <a class="button button--secondary button--compact" href="#ringkasan">01 Anatomi</a>
+          <a class="button button--secondary button--compact" href="#part-a">02 Part A (17 Skill)</a>
+          <a class="button button--secondary button--compact" href="#part-b">03 Part B</a>
+          <a class="button button--secondary button--compact" href="#part-c">04 Part C</a>
+          <a class="button button--secondary button--compact" href="#kamus">05 Kamus (65)</a>
+          <a class="button button--secondary button--compact" href="#latihan">06 Bank Soal (36)</a>
+          <a class="button button--secondary button--compact" href="#kalkulator">07 Skor</a>
+        </div>
+      </nav>
+    </header>
+
+    <div class="page-layout">
+      <!-- Desktop Sidebar TOC & Live Progress -->
+      <aside class="side-toc" aria-label="Daftar Isi dan Progres">
+        <div class="progress-summary">
+          <div class="figure-label">Progres Belajar Anda</div>
+          <div class="summary-row">
+            <span>Skill Dikuasai</span>
+            <strong id="side-skill-count" class="num">0 / 27</strong>
+          </div>
+          <div class="summary-row">
+            <span>Kamus Dihafal</span>
+            <strong id="side-dict-count" class="num">0 / 65</strong>
+          </div>
+          <div class="summary-row">
+            <span>Akurasi Latihan</span>
+            <strong id="side-quiz-score" class="num">0 / 36</strong>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="side-progress-bar"></div>
+          </div>
+          <p class="hint-text" id="side-status-text" style="margin-bottom:0;">Mulai dengan menandai skill yang sudah dipahami atau mengerjakan soal latihan.</p>
+        </div>
+
+        <ul class="toc-list">
+          <li><a href="#ringkasan"><span class="step-badge">01</span> Anatomi &amp; Aturan Tes</a></li>
+          <li><a href="#part-a"><span class="step-badge">02</span> Part A: 17 Skill Inti</a></li>
+          <li><a href="#part-b"><span class="step-badge">03</span> Part B: Longer Conversations</a></li>
+          <li><a href="#part-c"><span class="step-badge">04</span> Part C: Talks &amp; Lectures</a></li>
+          <li><a href="#kamus"><span class="step-badge">05</span> Kamus Listening (65 Entri)</a></li>
+          <li><a href="#latihan"><span class="step-badge">06</span> Bank Soal Interaktif (36)</a></li>
+          <li><a href="#kalkulator"><span class="step-badge">07</span> Kalkulator Skor &amp; Ekspor</a></li>
+        </ul>
+      </aside>
+
+      <!-- Main Narrative Column -->
+      <main>
+        <!-- SECTION 1: OVERVIEW -->
+        <section id="ringkasan">
+          <div class="section-kicker">
+            <span class="step-badge">01</span>
+            <span class="status-tag">Dasar &amp; Protokol Ujian</span>
+          </div>
+          <h2>Anatomi Section 1, Aturan Emas, dan Strategi Memori Tunggal</h2>
+          <p>
+            Section 1 (Listening Comprehension) adalah gerbang pembuka ujian TOEFL ITP berbasis kertas. Berbeda dengan membaca teks yang bisa diulang kapan saja, seluruh rekaman di bagian ini <strong>hanya diputar satu kali</strong>. Peserta yang terbiasa menerjemahkan kata demi kata akan kehilangan fokus saat kalimat berlanjut ke pertanyaan berikutnya.
+          </p>
+
+          <div class="figures-grid">
+            <div class="figure-item">
+              <div class="figure-label">Total Pertanyaan</div>
+              <div class="figure-value">50 Soal</div>
+              <p class="figure-desc">30 soal Part A, 7–9 soal Part B, dan 11–13 soal Part C dalam waktu ~35–40 menit.</p>
+            </div>
+            <div class="figure-item">
+              <div class="figure-label">Jeda Menjawab</div>
+              <div class="figure-value">12 Detik</div>
+              <p class="figure-desc">Waktu efektif antar pertanyaan untuk membaca 4 opsi dan menghitamkan lingkaran jawaban.</p>
+            </div>
+            <div class="figure-item">
+              <div class="figure-label">Skala Skor Level 1</div>
+              <div class="figure-value">31 – 68</div>
+              <p class="figure-desc">Menyumbang sepertiga dari skor total TOEFL ITP Level 1 (rentang 310–677).</p>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Bagian</th>
+                  <th>Format Rekaman</th>
+                  <th class="num">Jumlah Soal</th>
+                  <th>Fokus Pengujian Utama</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Part A</strong></td>
+                  <td>30 percakapan pendek (2 baris dialog pria &amp; wanita + 1 suara narator)</td>
+                  <td class="num">30</td>
+                  <td>Makna ucapan kedua, parafrase sinonim, idiom, <em>phrasal verbs</em>, negasi, fungsi sosial, dan implikasi.</td>
+                </tr>
+                <tr>
+                  <td><strong>Part B</strong></td>
+                  <td>2–3 percakapan panjang (30–90 detik; hingga 3–4 pada <em>long form</em>)</td>
+                  <td class="num">7–9</td>
+                  <td>Topik pembicaraan, lokasi/waktu, siapa berkata apa, masalah &amp; solusi kampus/sehari-hari secara berurutan.</td>
+                </tr>
+                <tr>
+                  <td><strong>Part C</strong></td>
+                  <td>3 ceramah/monolog (kuliah kampus, siaran radio, tur museum/wisata)</td>
+                  <td class="num">11–13</td>
+                  <td>Ide pokok kalimat pertama, kerangka topik 5W+1H, urutan proses/sejarah, dan kesimpulan tersirat.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="inset">
+            <h3>Empat Aturan Emas Pelaksanaan Tes</h3>
+            <ul style="margin-bottom: 0;">
+              <li><strong>Larangan Mencatat pada Format Standar:</strong> Menurut buku pegangan peserta (<em>Test Taker Handbook</em>), peserta tidak diperbolehkan menulis atau membuat catatan di buku tes maupun lembar jawaban selama rekaman Listening berlangsung (selalu patuhi instruksi pengawas di sesi Anda). Latih daya ingat jangka pendek (<em>trained recall</em>) sejak masa persiapan.</li>
+              <li><strong>Tidak Ada Penalti Nilai Minus:</strong> Jangan pernah membiarkan satu nomor pun kosong. Jika benar-benar tidak yakin dalam sisa 12 detik, eliminasi opsi berbunyi mirip (<em>similar sounds</em>) dan pilih opsi yang paling masuk akal secara konteks.</li>
+              <li><strong>Manajemen Konsentrasi Seperti Baterai:</strong> Berikan fokus penuh selama 5–15 detik saat audio berbunyi, lalu gunakan jeda 12 detik untuk menghitamkan jawaban (pensil No. 2 / HB) dan menarik napas singkat sebelum soal berikutnya dimulai.</li>
+              <li><strong>Disiplin Waktu Latihan <em>Shadowing</em>:</strong> Luangkan 10 menit per sesi untuk memutar satu kalimat pendek berbahasa Inggris, menjedanya, lalu mengulangi kalimat tersebut persis dengan intonasi aslinya tanpa membaca teks terjemahan.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- SECTION 2: PART A -->
+        <section id="part-a" class="section-block">
+          <div class="section-kicker">
+            <span class="step-badge">02</span>
+            <span class="status-tag">Part A — 30 Soal</span>
+          </div>
+          <h2>Short Conversations: 17 Skill &amp; Pola Wajib Dikuasai</h2>
+          <p>
+            Part A menyumbang <strong>60% dari seluruh nilai Section 1</strong>. Karena percakapan hanya berlangsung dua baris, setiap detik sangat menentukan. Berikut adalah 17 skill lengkap yang dirangkum dari <em>Longman Complete Course</em>, <em>Cliffs TOEFL Preparation Guide</em>, serta modul latihan TOEFL ITP—dilengkapi pemutar suara instan dan penanda penguasaan.
+          </p>
+
+          <div id="part-a-skills-container"></div>
+        </section>
+
+        <!-- SECTION 3: PART B -->
+        <section id="part-b" class="section-block">
+          <div class="section-kicker">
+            <span class="step-badge">03</span>
+            <span class="status-tag">Part B — 7–9 Soal</span>
+          </div>
+          <h2>Longer Conversations: Menangkap Alur Dialog Panjang</h2>
+          <p>
+            Part B terdiri dari dua hingga tiga percakapan lebih panjang berdurasi 30 hingga 90 detik antara dua orang (mahasiswa dengan dosen, sesama teman kuliah, atau situasi layanan publik seperti bandara/bea cukai). Setiap percakapan diikuti oleh 2 sampai 5 pertanyaan dengan jeda 12 detik antar nomor.
+          </p>
+
+          <div id="part-b-skills-container"></div>
+        </section>
+
+        <!-- SECTION 4: PART C -->
+        <section id="part-c" class="section-block">
+          <div class="section-kicker">
+            <span class="step-badge">04</span>
+            <span class="status-tag">Part C — 11–13 Soal</span>
+          </div>
+          <h2>Talks &amp; Lectures: Membangun Kerangka Topik di Kepala</h2>
+          <p>
+            Part C menghadirkan tiga monolog atau kuliah universitas berbahasa Inggris (seputar astronomi, geologi, sejarah Amerika, sastra, atau orientasi kampus). Karena tidak diperbolehkan mencatat di buku soal pada tes standar, Anda harus melatih otak untuk menyusun <strong>Topic Frame (Kerangka Topik Mental)</strong> secara langsung saat pembicara berbicara.
+          </p>
+
+          <div id="part-c-skills-container"></div>
+
+          <!-- Interactive Mental Topic Frame Trainer -->
+          <div class="inset" style="margin-top: var(--space-lg);">
+            <h3>Pelatih Kerangka Topik Mental (Topic Frame Trainer)</h3>
+            <p class="hint-text">
+              Pilih skenario ceramah di bawah ini untuk melihat bagaimana kalimat pembuka dan kata transisi (<em>signpost</em>) langsung memetakan 4 kotak memori Anda sebelum pertanyaan dibacakan.
+            </p>
+            <div class="chip-row" style="margin-bottom: var(--space-md);">
+              <button type="button" class="button button--outline button--compact is-active" id="frame-btn-venus" onclick="selectTopicFrame('venus')">Kuliah Astronomi: Planet Venus</button>
+              <button type="button" class="button button--outline button--compact" id="frame-btn-earth" onclick="selectTopicFrame('earth')">Kuliah Geologi: Inti Bumi</button>
+              <button type="button" class="button button--outline button--compact" id="frame-btn-pullman" onclick="selectTopicFrame('pullman')">Kuliah Sejarah: Kota Pullman</button>
+            </div>
+            <div id="topic-frame-display"></div>
+          </div>
+        </section>
+
+        <!-- SECTION 5: DICTIONARY -->
+        <section id="kamus" class="section-block">
+          <div class="section-kicker">
+            <span class="step-badge">05</span>
+            <span class="status-tag">Referensi Kosakata</span>
+          </div>
+          <h2>Kamus Taktis Listening TOEFL ITP (65 Entri Esensial)</h2>
+          <p>
+            Banyak peserta gagal di Part A bukan karena tidak mendengar suaranya, melainkan tidak mengenal makna idiomatik atau bentuk parafrasenya. Cari istilah, dengarkan pelafalannya langsung, dan tandai entri yang sudah Anda hafal.
+          </p>
+
+          <div class="filter-panel">
+            <div class="control-row">
+              <div class="field-group">
+                <label class="field-label" for="dict-search">Cari Kata, Idiom, atau Arti Bahasa Indonesia</label>
+                <input type="search" id="dict-search" class="field-input" placeholder="Misal: break, call off, wish, customs, seismic..." oninput="handleDictSearch(this.value)">
+              </div>
+              <div class="field-group" style="flex: 0 1 200px;">
+                <label class="field-label" for="dict-cat-select">Filter Kategori</label>
+                <select id="dict-cat-select" class="field-select" onchange="handleDictCategory(this.value)">
+                  <option value="all">Semua Kategori (65)</option>
+                  <option value="idiom">Idiom Populer</option>
+                  <option value="phrasal">Phrasal Verbs</option>
+                  <option value="agreement">Persetujuan, Saran &amp; Sikap</option>
+                  <option value="restatement">Negasi, Asumsi &amp; Parafrase</option>
+                  <option value="academic">Kosakata Akademik Part B/C</option>
+                  <option value="mastered">Sudah Ditandai Hafal</option>
+                </select>
+              </div>
+            </div>
+            <div class="hint-text" id="dict-result-count" style="margin:0;">Menampilkan 65 dari 65 entri kamus.</div>
+          </div>
+
+          <div class="dict-grid" id="dict-grid-container"></div>
+        </section>
+
+        <!-- SECTION 6: PRACTICE BANK -->
+        <section id="latihan" class="section-block">
+          <div class="section-kicker">
+            <span class="step-badge">06</span>
+            <span class="status-tag">Bank Soal Interaktif</span>
+          </div>
+          <h2>Bank Latihan Soal TOEFL ITP Listening (36 Soal Bertranskrip)</h2>
+          <p>
+            Latih telinga Anda menggunakan soal-soal terkurasi dari paket latihan ETS Level 1 Vol. 3, bank soal <em>soal-toefl-01</em>, <em>Longman Diagnostic Pre-Test</em>, dan modul latihan Indonesia. Gunakan <strong>Mode Simulasi Ujian</strong> untuk menyembunyikan transkrip saat mendengarkan audio dan berlatih menjawab dalam 12 detik.
+          </p>
+
+          <div class="filter-panel">
+            <div class="control-row">
+              <div class="field-group">
+                <label class="field-label" for="quiz-part-filter">Tampilkan Bagian Soal</label>
+                <select id="quiz-part-filter" class="field-select" onchange="handleQuizPartFilter(this.value)">
+                  <option value="all">Semua Bagian (36 Soal)</option>
+                  <option value="part-a">Part A — Short Conversations (No. 1–20)</option>
+                  <option value="part-b">Part B — Longer Conversations (No. 21–28)</option>
+                  <option value="part-c">Part C — Talks &amp; Lectures (No. 29–36)</option>
+                  <option value="wrong">Hanya Soal Salah (Review Kesalahan)</option>
+                  <option value="unanswered">Belum Dijawab</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="quiz-speed-select">Kecepatan Suara Audio</label>
+                <select id="quiz-speed-select" class="field-select" onchange="handleSpeechSpeed(this.value)">
+                  <option value="0.85">0.85× (Pelan — Tahap Belajar)</option>
+                  <option value="1" selected>1.00× (Normal — Standar Tes)</option>
+                  <option value="1.15">1.15× (Cepat — Latihan Fokus)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="control-row" style="justify-content: space-between;">
+              <div>
+                <div class="field-label" style="margin-bottom: var(--space-xs);">Mode Latihan</div>
+                <div class="chip-row">
+                  <button type="button" class="button button--outline button--compact is-active" id="mode-btn-exam" onclick="setQuizMode('exam')">Mode Simulasi (Transkrip Tersembunyi)</button>
+                  <button type="button" class="button button--outline button--compact" id="mode-btn-study" onclick="setQuizMode('study')">Mode Belajar (Buka Transkrip)</button>
+                </div>
+              </div>
+              <div>
+                <div class="field-label" style="margin-bottom: var(--space-xs);">Skor Bank Soal Saat Ini</div>
+                <div class="status-tag status-tag--neutral" id="quiz-score-banner">0 Benar · 0 Salah · 36 Tersisa</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="quiz-container"></div>
+        </section>
+
+        <!-- SECTION 7: SCORE CALCULATOR & STATS -->
+        <section id="kalkulator" class="section-block">
+          <div class="section-kicker">
+            <span class="step-badge">07</span>
+            <span class="status-tag">Evaluasi &amp; Konversi Skor</span>
+          </div>
+          <h2>Kalkulator Estimasi Skor TOEFL ITP &amp; Grafik Penguasaan</h2>
+          <p>
+            Sesuai mekanisme konversi ETS TOEFL ITP Level 1, setiap jumlah jawaban benar dikonversi ke skor berskala (31–68 untuk Listening &amp; Structure, 31–67 untuk Reading), lalu total ketiga seksi dikali 10 dan dibagi 3. Gunakan kalkulator ini untuk memetakan target skor beasiswa atau kelulusan Anda (misalnya syarat minimal 500 atau 550).
+          </p>
+
+          <div class="inset">
+            <div class="control-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+              <div>
+                <h3 style="margin:0;">Simulasi Skor Listening &amp; Total ITP</h3>
+                <p class="hint-text" style="margin:0;">Geser pengatur atau ketik angka langsung untuk melihat proyeksi skor.</p>
+              </div>
+              <button type="button" class="button button--secondary button--compact" onclick="applyPracticeAccuracyToCalc()">Isi dari Akurasi Latihan Saya</button>
+            </div>
+
+            <div class="calc-grid">
+              <div class="field-group">
+                <label class="field-label" for="num-listening">Benar Section 1: Listening (0–50)</label>
+                <div class="slider-pair">
+                  <input type="range" id="slider-listening" min="0" max="50" value="32" oninput="syncListeningFromSlider(this.value)">
+                  <input type="number" id="num-listening" min="0" max="50" value="32" oninput="syncListeningFromNumber(this.value)">
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="num-structure">Estimasi Benar Section 2: Structure (0–40)</label>
+                <div class="slider-pair">
+                  <input type="range" id="slider-structure" min="0" max="40" value="26" oninput="syncStructureFromSlider(this.value)">
+                  <input type="number" id="num-structure" min="0" max="40" value="26" oninput="syncStructureFromNumber(this.value)">
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="num-reading">Estimasi Benar Section 3: Reading (0–50)</label>
+                <div class="slider-pair">
+                  <input type="range" id="slider-reading" min="0" max="50" value="30" oninput="syncReadingFromSlider(this.value)">
+                  <input type="number" id="num-reading" min="0" max="50" value="30" oninput="syncReadingFromNumber(this.value)">
+                </div>
+              </div>
+            </div>
+
+            <div class="figures-grid" style="margin-bottom:0;">
+              <div class="figure-item" style="background-color: var(--background);">
+                <div class="figure-label">Skor Konversi Listening</div>
+                <div class="figure-value" id="calc-listening-scaled">52</div>
+                <p class="figure-desc" id="calc-listening-cefr">Setara tingkat B1/B2 Menengah Atas.</p>
+              </div>
+              <div class="figure-item" style="background-color: var(--background);">
+                <div class="figure-label">Proyeksi Skor Total ITP</div>
+                <div class="figure-value" id="calc-total-score">510</div>
+                <p class="figure-desc" id="calc-total-note">Melampaui ambang kelulusan standar 500.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="inset inset--plain" style="border: 1px solid var(--outline-variant); border-left: var(--inset-rule);">
+            <h3>Distribusi Penguasaan Belajar Anda</h3>
+            <p class="hint-text">Grafik batang berikut memantau persentase ketuntasan di setiap kategori secara langsung.</p>
+            <div class="svg-chart-wrap" id="progress-svg-chart"></div>
+          </div>
+
+          <div class="control-row" style="margin-top: var(--space-lg);">
+            <button type="button" class="button" onclick="exportStudyReport()">Unduh Ringkasan &amp; Catatan Kesalahan (.txt)</button>
+            <button type="button" class="button button--secondary" id="reset-progress-btn" onclick="resetAllProgress(this)">Reset Semua Progres</button>
+          </div>
+          <p class="hint-text" id="export-status-msg" style="margin-top: var(--space-sm);"></p>
+        </section>
+
+        <!-- SOURCES FOOTER -->
+        <footer class="section-block" style="margin-top: var(--space-xl); padding-bottom: var(--space-lg);">
+          <h3>Sumber Materi &amp; Referensi Penyusunan</h3>
+          <p class="hint-text">
+            Seluruh materi strategi, aturan resmi ujian, daftar kamus, dan soal latihan pada panduan ini dirangkum dan diadaptasi dari sumber-sumber berikut:
+            ETS Official — <em>TOEFL ITP Practice Tests Level 1, Volume 3</em> dan <em>TOEFL ITP Test Taker Handbook</em>;
+            Deborah Phillips — <em>Longman Complete Course for the TOEFL Test</em>;
+            Michael A. Pyle &amp; Mary Ellen Muñoz Page — <em>Cliffs TOEFL Preparation Guide</em>;
+            <em>Modul TOEFL Preparation Edisi I</em> (CV Nata Karya);
+            <em>Modul TOEFL Prep</em> (LMS-SPADA Kemdiktisaintek RI);
+            <em>Panduan Strategi Listening Part A, B, dan C</em> (EduPoint Indonesia);
+            <em>56 Contoh Soal TOEFL Listening dan Pembahasan</em> (Edupac Indonesia);
+            <em>E-Book Practice Test TOEFL ITP 01</em> (Penerbit CMedia);
+            serta himpunan latihan <em>soal-toefl-01</em>.
+          </p>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Quick Action Bar for One-Thumb iPhone Navigation -->
+  <div class="mobile-bottom-bar" role="navigation" aria-label="Bilah Aksi Cepat Ponsel">
+    <span id="mobile-bar-stats" style="font-size: 0.8125rem; font-weight: 700;">Skor: 0/36 · Skill: 0/27</span>
+    <div style="display:flex; gap: var(--space-xs);">
+      <a class="button button--secondary button--compact" href="#latihan">Latihan</a>
+      <a class="button button--compact" href="#ringkasan">Ke Atas</a>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA: PART A SKILLS (17 SKILLS)
+    // =========================================================================
+    const PART_A_CLUSTERS = [
+      {
+        id: `klaster-1`,
+        title: `Klaster 1: Strategi Dasar Penentu Jawaban`,
+        subtitle: `Skill 01–03 (Fokus Baris Kedua, Parafrase Sinonim, Jebakan Bunyi Mirip)`,
+        skills: [
+          {
+            id: `skill-01`,
+            num: `01`,
+            title: `Fokus pada Pembicara Kedua (Focus on the Last Line)`,
+            rule: `Pembicara pertama umumnya hanya memberi konteks atau pancingan. Jawaban pertanyaan hampir selalu tersimpan dalam ucapan pembicara kedua.`,
+            trap: `Jangan terburu-buru memilih opsi yang hanya mengulang kata dari pembicara pertama.`,
+            speaker1: `Man: Billy really made a big mistake this time.`,
+            speaker2: `Woman: Yes, he forgot to turn in his research paper.`,
+            question: `Narrator: What does the woman say about Billy?`,
+            takeaway: `Fokus pada "forgot to turn in his research paper" = Billy gagal mengumpulkan makalah tepat waktu.`
+          },
+          {
+            id: `skill-02`,
+            num: `02`,
+            title: `Pilih Jawaban Bersinonim / Parafrase (Restatement)`,
+            rule: `Setelah menangkap kata kunci dari pembicara kedua, carilah pilihan jawaban yang menyampaikan makna sama menggunakan sinonim atau struktur kalimat berbeda.`,
+            trap: `Jika sebuah opsi mengulang kata persis seperti rekaman tanpa perubahan makna, besar kemungkinan opsi itu pengecoh.`,
+            speaker1: `Woman: Why is Barbara feeling so happy?`,
+            speaker2: `Man: She just started working in a real estate agency.`,
+            question: `Narrator: What does the man say about Barbara?`,
+            takeaway: `"Started working" diparafrasekan menjadi "began a new job".`
+          },
+          {
+            id: `skill-03`,
+            num: `03`,
+            title: `Hindari Jawaban Berbunyi Mirip (Avoid Similar Sounds)`,
+            rule: `Pengecoh klasik Part A memakai kata-kata yang pelafalannya hampir identik dengan kata pada rekaman (mis. week/weak, apartment/department, tall/ball).`,
+            trap: `Identifikasi kata berbunyi mirip pada pilihan jawaban, lalu coret opsi tersebut jika maknanya melenceng dari konteks.`,
+            speaker1: `Man: Why couldn't Mark come with us?`,
+            speaker2: `Woman: He was searching for a new apartment.`,
+            question: `Narrator: What does the woman say about Mark?`,
+            takeaway: `Waspadai pengecoh dengan kata "department" atau "research" yang sekadar mirip bunyinya dengan "apartment" dan "searching".`
+          }
+        ]
+      },
+      {
+        id: `klaster-2`,
+        title: `Klaster 2: Konteks & Struktur Kalimat`,
+        subtitle: `Skill 04–06 (Kesimpulan Who/What/Where, Kalimat Pasif, Banyak Kata Benda)`,
+        skills: [
+          {
+            id: `skill-04`,
+            num: `04`,
+            title: `Tarik Kesimpulan Siapa, Apa, dan Di Mana (Who, What, Where)`,
+            rule: `Jika rekaman tidak menyebut lokasi atau profesi secara gamblang, gabungkan petunjuk benda/aktivitas dari kedua pembicara (mis. customs + suitcase = bandara; prescription + pharmacy = apotek).`,
+            trap: `Menebak lokasi hanya dari satu kata tanpa membaca keseluruhan interaksi.`,
+            speaker1: `Woman: Look at the menu! Everything looks delicious, especially the seafood.`,
+            speaker2: `Man: Let's ask the waiter for today's specials before we order.`,
+            question: `Narrator: Where does this conversation probably take place?`,
+            takeaway: `Petunjuk "menu", "waiter", dan "order" mengarah kuat ke "In a restaurant".`
+          },
+          {
+            id: `skill-05`,
+            num: `05`,
+            title: `Kalimat Pasif vs Aktif (Who and What in Passives)`,
+            rule: `Apabila dialog menggunakan kalimat aktif, jawaban yang benar di lembar soal sangat sering berbentuk kalimat pasif (dan sebaliknya).`,
+            trap: `Tertukar antara pelaku (subject) dan objek penerima tindakan saat bentuk kalimat dibalik.`,
+            speaker1: `Man: Did Sally go to the bank this morning?`,
+            speaker2: `Woman: Yes, she did. She opened a new checking account.`,
+            question: `Narrator: What does the woman imply?`,
+            takeaway: `"She opened a new checking account" = "A new checking account was opened by Sally".`
+          },
+          {
+            id: `skill-06`,
+            num: `06`,
+            title: `Kalimat dengan Banyak Kata Benda (Multiple Nouns)`,
+            rule: `Ketika satu kalimat memuat dua atau lebih nama orang atau benda, catat urutan siapa melakukan apa kepada siapa agar tidak tertukar.`,
+            trap: `Mengira orang pertama yang disebut adalah pelaku utama aksi.`,
+            speaker1: `Man: Do you know who is in the band now?`,
+            speaker2: `Woman: I heard that Mara replaced Robert in the band.`,
+            question: `Narrator: What does the woman say about the band?`,
+            takeaway: `Mara yang masuk menggantikan Robert; artinya Robert keluar dan Mara anggota barunya.`
+          }
+        ]
+      },
+      {
+        id: `klaster-3`,
+        title: `Klaster 3: Ekspresi Negatif & Perbandingan`,
+        subtitle: `Skill 07–10 (Negatif Tunggal, Negatif Ganda, Hampir Negatif, Negatif Komparatif)`,
+        skills: [
+          {
+            id: `skill-07`,
+            num: `07`,
+            title: `Ekspresi Negatif Tunggal (Negative Expressions)`,
+            rule: `Pernyataan negatif (not, n't, nobody, none, nothing) biasanya diparafrasekan menjadi pernyataan positif dengan kata berlawanan makna (antonim) atau awalan un-/in-/im-.`,
+            trap: `Memilih opsi positif yang tidak membalik kata sifatnya.`,
+            speaker1: `Man: How did they get to their grandmother's house in Maine in only five hours?`,
+            speaker2: `Woman: They didn't drive slowly on the trip to Maine.`,
+            question: `Narrator: What does the woman say about the trip?`,
+            takeaway: `"Didn't drive slowly" bermakna positif berlawanan: "They drove rather quickly".`
+          },
+          {
+            id: `skill-08`,
+            num: `08`,
+            title: `Ekspresi Negatif Ganda (Double Negative Expressions)`,
+            rule: `Dua penanda negatif dalam satu kalimat saling meniadakan sehingga menghasilkan makna positif atau afirmatif yang kuat.`,
+            trap: `Mengira kalimat mengandung "not" pasti bermakna negatif.`,
+            speaker1: `Man: I can't believe the news that I heard about the concert.`,
+            speaker2: `Woman: Well, it isn't impossible for the concert to take place.`,
+            question: `Narrator: What does the woman say about the concert?`,
+            takeaway: `"Isn't" + "im-possible" (dua negatif) = "The concert might take place" (mungkin terjadi).`
+          },
+          {
+            id: `skill-09`,
+            num: `09`,
+            title: `Ekspresi Hampir Negatif (Almost Negative)`,
+            rule: `Kata keterangan seperti hardly, barely, scarcely, rarely, dan seldom berarti "hampir tidak ada" atau "sangat jarang"—perlakukan maknanya hampir sama dengan negatif.`,
+            trap: `Mengartikan "hardly" sebagai "bekerja keras" (hard).`,
+            speaker1: `Woman: Were you able to pay the electric bill?`,
+            speaker2: `Man: I had barely enough money.`,
+            question: `Narrator: What does the man imply?`,
+            takeaway: `"Barely enough" = uangnya pas sekali dan nyaris tidak cukup ("He almost didn't have enough").`
+          },
+          {
+            id: `skill-10`,
+            num: `10`,
+            title: `Negatif Disandingkan dengan Komparatif (Superlative Meaning)`,
+            rule: `Pola "No one / Nothing + comparative (-er / more)" berarti "paling ..." (makna superlatif tertinggi).`,
+            trap: `Mencari arti harfiah perbandingan dua hal, padahal maknanya adalah yang terbaik/terburuk.`,
+            speaker1: `Woman: What do you think of the new student in math class?`,
+            speaker2: `Man: No one is more intelligent than she is.`,
+            question: `Narrator: What does the man say about the new student?`,
+            takeaway: `"No one is more intelligent than she is" = "She is the smartest student in the class".`
+          }
+        ]
+      },
+      {
+        id: `klaster-4`,
+        title: `Klaster 4: Fungsi Bahasa, Saran, Harapan & Pengandaian`,
+        subtitle: `Skill 11–15 (Persetujuan, Saran, Rasa Terkejut, Wishes, Conditionals)`,
+        skills: [
+          {
+            id: `skill-11`,
+            num: `11`,
+            title: `Ekspresi Persetujuan (Expressions of Agreement)`,
+            rule: `Kenali frasa persetujuan singkat baik untuk kalimat positif (So do I, I'll say!, You can say that again!) maupun persetujuan untuk pernyataan negatif (Neither did I, Neither do I).`,
+            trap: `Salah memahami "You can say that again" sebagai perintah mengulang kalimat—padahal artinya "Saya sangat setuju!".`,
+            speaker1: `Man: I didn't think the team was very well prepared for that game.`,
+            speaker2: `Man 2: To tell you the truth, neither did I.`,
+            question: `Narrator: What does the second man mean?`,
+            takeaway: `"Neither did I" menyetujui kalimat negatif pertama = Ia juga mengira timnya kurang siap.`
+          },
+          {
+            id: `skill-12`,
+            num: `12`,
+            title: `Ekspresi Ketidakpastian & Saran (Uncertainty & Suggestion)`,
+            rule: `Ketidakpastian ditandai oleh "As far as I know", "As far as I can tell", atau tag question bernada naik. Saran ditandai oleh "Why not...?", "Why don't you...?", dan "Shouldn't you...?".`,
+            trap: `Menganggap "Shouldn't you put on a hat?" sebagai pertanyaan biasa, padahal itu saran tegas agar lawan bicara memakai topi.`,
+            speaker1: `Man: It's freezing out here! I'm going to put on my scarf and gloves.`,
+            speaker2: `Woman: Shouldn't you put on a hat, too?`,
+            question: `Narrator: What does the woman mean?`,
+            takeaway: `"Shouldn't you..." = Saran kuat ("The man ought to wear his hat").`
+          },
+          {
+            id: `skill-13`,
+            num: `13`,
+            title: `Ekspresi Terkejut yang Menunjukkan Asumsi Awal (Surprise)`,
+            rule: `Penekanan kata bantu (did, is, are, was) seperti "Then he DID pass!" menandakan pembicara kedua terkejut karena sebelumnya ia mengira hal sebaliknya terjadi.`,
+            trap: `Menjawab kondisi akhir, bukan asumsi sebelumnya yang ditanyakan narator ("What had the speaker assumed?").`,
+            speaker1: `Woman: Did you see Paul driving around in a Mustang?`,
+            speaker2: `Man: Then he DID get a new car!`,
+            question: `Narrator: What had the man thought?`,
+            takeaway: `Penekanan pada "DID" berarti semula pria itu mengira Paul TIDAK jadi membeli mobil baru.`
+          },
+          {
+            id: `skill-14`,
+            num: `14`,
+            title: `Harapan yang Berlawanan Kenyataan (Wishes)`,
+            rule: `Setiap kalimat dengan "wish" menyiratkan fakta yang berlawanan: "I wish I could..." artinya sebenarnya TIDAK BISA; "I wish I hadn't..." artinya sebenarnya SUDAH terjadi dan disesali.`,
+            trap: `Memilih jawaban yang menyatakan pembicara benar-benar melakukan keinginannya.`,
+            speaker1: `Woman: It's too bad that you have to stay here and work during the school break.`,
+            speaker2: `Man: I really wish I could go with you and the others to Palm Springs.`,
+            question: `Narrator: What does the man mean?`,
+            takeaway: `"Wish I could go" = kenyataannya "He is unable to go on the trip".`
+          },
+          {
+            id: `skill-15`,
+            num: `15`,
+            title: `Kalimat Pengandaian Tidak Nyata (Untrue Conditionals)`,
+            rule: `Pada pengandaian Tipe 2 dan Tipe 3 (if + past / had + V3), kenyataan sebenarnya adalah kebalikan dari kondisi dan hasil pengandaian tersebut.`,
+            trap: `Terjebak waktu lampau vs masa kini—jika kalimat pakai "had studied", fakta masa lalunya ia "didn't study".`,
+            speaker1: `Man: Do you think that you'll be able to go to the party?`,
+            speaker2: `Woman: If I had time, I would go.`,
+            question: `Narrator: What does the woman say about the party?`,
+            takeaway: `Kenyataannya ia tidak punya waktu sekarang ("It is impossible for her to go").`
+          }
+        ]
+      },
+      {
+        id: `klaster-5`,
+        title: `Klaster 5: Phrasal Verbs & Idiom`,
+        subtitle: `Skill 16–17 (Kata Kerja Gabungan & Ungkapan Kiasan)`,
+        skills: [
+          {
+            id: `skill-16`,
+            num: `16`,
+            title: `Kata Kerja Dua/Tiga Bagian (Phrasal Verbs)`,
+            rule: `Kata kerja yang diikuti preposisi/partikel (call off, put off, run into, lay hands on, broken in) memiliki makna baru yang tidak bisa ditebak dari arti kata dasarnya satu per satu.`,
+            trap: `Menerjemahkan secara harfiah kata dasarnya saja (misal "call" = menelepon, padahal "call off" = membatalkan).`,
+            speaker1: `Woman: What time are you going to call the meeting?`,
+            speaker2: `Man: Actually, we had to call it off because the manager is ill.`,
+            question: `Narrator: What does the man say about the meeting?`,
+            takeaway: `"Call it off" = "The meeting was canceled".`
+          },
+          {
+            id: `skill-17`,
+            num: `17`,
+            title: `Ungkapan Idiomatik (Idioms)`,
+            rule: `Frasa kiasan seperti "under the weather", "piece of cake", "hit the books", atau "easier said than done" wajib dikenali maknanya sebagai satu kesatuan ide.`,
+            trap: `Opsi pengecoh hampir selalu mengambil arti harfiah kata di dalam idiom (misal opsi tentang kue atau cuaca).`,
+            speaker1: `Man: I think you should just ask the professor for an extension.`,
+            speaker2: `Woman: Well, that's easier said than done!`,
+            question: `Narrator: What does the woman mean?`,
+            takeaway: `"Easier said than done" = Meminta perpanjangan jauh lebih sulit praktiknya daripada mengucapkannya.`
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // DATA: PART B & PART C SKILLS
+    // =========================================================================
+    const PART_B_SKILLS = [
+      {
+        id: `skill-18`,
+        num: `18`,
+        title: `Antisipasi Topik dari Pilihan Jawaban (Previewing)`,
+        rule: `Saat narator membacakan petunjuk Part B atau saat jeda 12 detik antar nomor, layangkan mata secara cepat ke 4 opsi jawaban pada buku soal.`,
+        action: `Jika opsi berisi nama tempat (In a bank, In customs, At a hotel), Anda tahu pertanyaan pasti menanyakan lokasi. Jika berisi angka (2, 3, 4), fokuslah menangkap kuantitas saat audio diputar.`
+      },
+      {
+        id: `skill-19`,
+        num: `19`,
+        title: `Tangkap Kalimat Pengantar Narator (Introductory Comment)`,
+        rule: `Sebelum dialog dimulai, suara narator selalu memberi konteks: "Listen to a conversation between a student and an advisor" atau "between two friends".`,
+        action: `Gunakan kalimat pembuka ini untuk mengunci peran masing-masing pembicara dan memprediksi topik akademik atau informal.`
+      },
+      {
+        id: `skill-20`,
+        num: `20`,
+        title: `Dengarkan Jawaban Secara Berurutan (Listen in Order)`,
+        rule: `Pertanyaan nomor 1 pada satu set Part B hampir selalu dijawab di bagian awal percakapan, nomor 2 di bagian tengah, dan nomor terakhir di penutup.`,
+        action: `Jangan mencari jawaban nomor 3 ketika pembicara masih berada di paragraf pembuka.`
+      },
+      {
+        id: `skill-21`,
+        num: `21`,
+        title: `Lacak Siapa Mengatakan Apa (Track Who Says What)`,
+        rule: `Dalam percakapan kampus (seperti mahasiswa dan dosen atau dua teman), soal detail sering menanyakan saran siapa atau masalah siapa.`,
+        action: `Pisahkan posisi mental: "Pembicara Pria punya masalah X -> Pembicara Wanita memberi solusi Y".`
+      },
+      {
+        id: `skill-22`,
+        num: `22`,
+        title: `Petakan Masalah & Dua Solusi (Problem-Solution Pattern)`,
+        rule: `Mayoritas dialog Part B bertema kampus memiliki struktur tetap: Seseorang mengalami kendala (jadwal, tugas, koper, beasiswa), lalu muncul 1–2 opsi penyelesaian dan keputusan akhir.`,
+        action: `Fokus pada alasan mengapa solusi pertama ditolak dan solusi apa yang akhirnya dipilih.`
+      }
+    ];
+
+    const PART_C_SKILLS = [
+      {
+        id: `skill-23`,
+        num: `23`,
+        title: `Kunci Kalimat Pembuka untuk Ide Pokok (Catch the Opening Line)`,
+        rule: `Pertanyaan pertama pada setiap ceramah Part C hampir selalu menanyakan topik utama atau tujuan pembicaraan. Jawabannya biasanya muncul langsung di 1–2 kalimat pertama.`,
+        action: `Jangan melamun saat narator mengakhiri pengantar; pusatkan 100% perhatian pada kalimat pertama dosen/pembicara.`
+      },
+      {
+        id: `skill-24`,
+        num: `24`,
+        title: `Susun Kerangka Topik Mental (Topic Frame)`,
+        rule: `Tanpa kertas catatan, kelompokkan informasi yang Anda dengar ke dalam 4 laci memori: (1) Topik Utama, (2) Sub-kategori/Definisi, (3) Contoh Spesifik/Angka, (4) Kesimpulan.`,
+        action: `Buang kata penghubung yang bertele-tele; simpan hanya kata kunci konsep inti.`
+      },
+      {
+        id: `skill-25`,
+        num: `25`,
+        title: `Tangkap Unsur 5W + 1H & Urutan Kronologis`,
+        rule: `Soal detail Part C menguji fakta spesifik: Who (tokoh/ilmuwan), What (fenomena), When (periode), Where (lokasi), Why (sebab), dan How (urutan tahap).`,
+        action: `Perhatikan kata penanda urutan seperti "First", "Before that", "Subsequently", dan "Finally".`
+      },
+      {
+        id: `skill-26`,
+        num: `26`,
+        title: `Peka terhadap Kata Penanda Transisi (Signpost Words)`,
+        rule: `Pembicara kuliah sering menandai informasi penting yang akan ditanyakan melalui penanda kontras ("However", "Unlike Earth"), penekanan ("Interestingly", "In fact"), atau definisi ("is known as...").`,
+        action: `Setiap kali mendengar kata "unlike" atau "however", waspadai pertanyaan perbandingan di akhir ceramah.`
+      },
+      {
+        id: `skill-27`,
+        num: `27`,
+        title: `Latih Stamina Single-Play & Shadowing`,
+        rule: `Part C datang di bagian akhir saat konsentrasi mulai lelah (soal nomor 39–50).`,
+        action: `Biasakan menyimak klip kuliah akademik 2–3 menit berbahasa Inggris tanpa teks terjemahan Indonesia agar telinga tidak malas dan kapasitas ingatan tetap prima.`
+      }
+    ];
+
+    const TOPIC_FRAMES = {
+      venus: {
+        title: `Kuliah Astronomi: Planet Venus (Sumber: soal-toefl-01)`,
+        opening: `"Today we'll discuss Venus, often called Earth's twin in size, yet vastly different in rotation and atmosphere."`,
+        slots: [
+          { label: `01 Topik Utama`, text: `Karakteristik Planet Venus dibandingkan Bumi & sejarah pengamatannya.` },
+          { label: `02 Fakta Kunci`, text: `Ukuran hampir sama dengan Bumi, tetapi berotasi berlawanan arah (retrograde) dan satu harinya lebih panjang dari satu tahun Venus.` },
+          { label: `03 Miskonsepsi Kuno`, text: `Dahulu dikira 2 benda (Phosphorus & Hesperus); sempat diduga ada kehidupan/hutan di balik awan tebalnya.` },
+          { label: `04 Urutan Misi`, text: `Urutan wahana antariksa (space probes) dan penampakan fase Venus melalui teleskop.` }
+        ]
+      },
+      earth: {
+        title: `Kuliah Geologi: Struktur Inti Bumi (Sumber: ETS Vol 3)`,
+        opening: `"Although we cannot drill directly to Earth's core, seismic waves allow geologists to map the inner and outer layers."`,
+        slots: [
+          { label: `01 Topik Utama`, text: `Cara ilmuwan mempelajari inti dalam (inner core) dan inti luar (outer core) Bumi.` },
+          { label: `02 Metode`, text: `Menggunakan gelombang seismik (gempa) karena pengeboran hanya menembus kerak Bumi.` },
+          { label: `03 Perbedaan Kunci`, text: `Inti luar bersifat cair/molten sedangkan inti dalam lebih padat karena tekanan ekstrem.` },
+          { label: `04 Kosakata Uji`, text: `Sinonim fungsi/peran: "functioned" ≈ acted; "crust" = lapisan luar Bumi.` }
+        ]
+      },
+      pullman: {
+        title: `Kuliah Sejarah: Kota Industri George Pullman (Sumber: ETS Vol 3)`,
+        opening: `"In the late nineteenth century, industrialist George Pullman built a model company town near Chicago to house his railway workers."`,
+        slots: [
+          { label: `01 Topik Utama`, text: `Pendirian kota terencana Pullman dan dampaknya bagi pekerja pabrik kereta api.` },
+          { label: `02 Latar Belakang`, text: `Masalah perumahan akibat industrialisasi cepat di kawasan Chicago.` },
+          { label: `03 Sikap Tokoh`, text: `Pullman meyakini pekerjanya butuh pengawasan ketat dan jadwal harian yang teratur.` },
+          { label: `04 Implikasi`, text: `Mengapa proyek kota ideal tersebut akhirnya memicu ketegangan buruh.` }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // DATA: LISTENING DICTIONARY (65 ENTRIES)
+    // =========================================================================
+    const DICTIONARY_ENTRIES = [
+      // Idioms (18)
+      { id: `d01`, cat: `idiom`, term: `Easier said than done`, meaning: `Lebih mudah diucapkan daripada dilakukan.`, para: `More difficult in practice than it sounds.`, example: `Getting an extension is easier said than done.`, trap: `Bukan tentang berbicara perlahan.` },
+      { id: `d02`, cat: `idiom`, term: `I'm all ears`, meaning: `Saya mendengarkan dengan penuh perhatian.`, para: `Listening attentively / ready to listen.`, example: `Tell me your plan—I'm all ears!`, trap: `Jangan pilih opsi tentang sakit telinga.` },
+      { id: `d03`, cat: `idiom`, term: `Under the weather`, meaning: `Merasa kurang sehat / agak sakit.`, para: `Feeling slightly ill or unwell.`, example: `She stayed home because she's under the weather.`, trap: `Tidak ada kaitannya dengan ramalan cuaca.` },
+      { id: `d04`, cat: `idiom`, term: `Break the ice`, meaning: `Mencairkan suasana kaku menjadi akrab.`, para: `Ease tension / start a friendly conversation.`, example: `His joke really helped break the ice at the seminar.`, trap: `Bukan memecahkan es secara fisik.` },
+      { id: `d05`, cat: `idiom`, term: `Lay my hands on`, meaning: `Menemukan atau mendapatkan sesuatu.`, para: `Find / locate something.`, example: `I can't seem to lay my hands on the tools.`, trap: `Di soal Adam: berarti perkakas hilang/terselip, bukan tidak bisa memegang.` },
+      { id: `d06`, cat: `idiom`, term: `Broken in (shoes)`, meaning: `Sudah nyaman dipakai (untuk sepatu/pakaian baru).`, para: `Softened and comfortable through wear.`, example: `These shoes hurt—they're not broken in yet.`, trap: `Bukan berarti sepatu rusak atau patah.` },
+      { id: `d07`, cat: `idiom`, term: `Piece of cake`, meaning: `Sangat mudah dikerjakan.`, para: `Very easy to do.`, example: `The Structure quiz was a piece of cake.`, trap: `Hindari opsi yang membahas makanan atau roti.` },
+      { id: `d08`, cat: `idiom`, term: `Hit the books`, meaning: `Belajar dengan tekun dan serius.`, para: `Study hard.`, example: `I have to hit the books for tomorrow's exam.`, trap: `Bukan memukul atau merusak buku.` },
+      { id: `d09`, cat: `idiom`, term: `Burn the midnight oil`, meaning: `Bekerja atau belajar hingga larut malam.`, para: `Stay up late studying or working.`, example: `Mike has been burning the midnight oil for his thesis.`, trap: `Tidak berhubungan dengan lampu minyak atau kebakaran.` },
+      { id: `d10`, cat: `idiom`, term: `Cost an arm and a leg`, meaning: `Harganya sangat mahal.`, para: `Very expensive.`, example: `That new textbook costs an arm and a leg.`, trap: `Bukan tentang cedera lengan atau kaki.` },
+      { id: `d11`, cat: `idiom`, term: `Get out of hand`, meaning: `Tidak terkendali / lepas kontrol.`, para: `Become uncontrollable.`, example: `The noise in the dorm got out of hand.`, trap: `Bukan tentang benda jatuh dari tangan.` },
+      { id: `d12`, cat: `idiom`, term: `Once in a blue moon`, meaning: `Sangat jarang terjadi.`, para: `Very rarely.`, example: `He visits the campus museum once in a blue moon.`, trap: `Bukan topik astronomi atau bulan biru.` },
+      { id: `d13`, cat: `idiom`, term: `On the tip of my tongue`, meaning: `Hampir ingat tapi belum terucap.`, para: `Almost remembered, cannot quite recall.`, example: `Her name is right on the tip of my tongue.`, trap: `Bukan tentang lidah sakit.` },
+      { id: `d14`, cat: `idiom`, term: `See eye to eye`, meaning: `Sependapat / memiliki pandangan yang sama.`, para: `Agree completely with someone.`, example: `The advisor and I don't see eye to eye on the topic.`, trap: `Bukan pemeriksaan mata.` },
+      { id: `d15`, cat: `idiom`, term: `Out of the question`, meaning: `Sama sekali tidak mungkin.`, para: `Impossible / definitely not allowed.`, example: `Extending the deadline is out of the question.`, trap: `Jangan disamakan dengan "out of questions" (kehabisan pertanyaan).` },
+      { id: `d16`, cat: `idiom`, term: `Up in the air`, meaning: `Belum pasti / belum diputuskan.`, para: `Uncertain / undecided.`, example: `Our graduation trip is still up in the air.`, trap: `Bukan sedang naik pesawat.` },
+      { id: `d17`, cat: `idiom`, term: `Cut corners`, meaning: `Mengambil jalan pintas dengan mengorbankan kualitas.`, para: `Do something hastily or cheaply.`, example: `Don't cut corners on your lab report.`, trap: `Bukan memotong kertas.` },
+      { id: `d18`, cat: `idiom`, term: `Bite off more than one can chew`, meaning: `Mengambil tanggung jawab terlalu besar di luar kemampuan.`, para: `Take on too much work.`, example: `Taking six courses means biting off more than you can chew.`, trap: `Bukan tentang makan berlebihan.` },
+
+      // Phrasal Verbs (15)
+      { id: `d19`, cat: `phrasal`, term: `Call off`, meaning: `Membatalkan acara/rencana.`, para: `Cancel.`, example: `They called off the outdoor concert due to rain.`, trap: `Jangan pilih arti menelepon.` },
+      { id: `d20`, cat: `phrasal`, term: `Put off`, meaning: `Menunda ke waktu lain.`, para: `Postpone / delay.`, example: `Don't put off registering for the seminar.`, trap: `Berbeda jauh dengan "put on" (memakai) dan "put out" (memadamkan).` },
+      { id: `d21`, cat: `phrasal`, term: `Turn down`, meaning: `Menolak tawaran / mengecilkan volume.`, para: `Reject or lower volume.`, example: `She turned down the scholarship offer.`, trap: `Cek konteks apakah menolak tawaran atau mengecilkan suara.` },
+      { id: `d22`, cat: `phrasal`, term: `Turn up`, meaning: `Muncul tiba-tiba / membesarkan volume.`, para: `Appear / increase volume.`, example: `Could you turn up the stereo?`, trap: `Lawan dari turn down.` },
+      { id: `d23`, cat: `phrasal`, term: `Run into`, meaning: `Bertemu seseorang secara kebetulan.`, para: `Meet unexpectedly.`, example: `I ran into Professor Osborne at the library.`, trap: `Jarang berarti menabrak secara fisik di TOEFL.` },
+      { id: `d24`, cat: `phrasal`, term: `Run out of`, meaning: `Kehabisan persediaan.`, para: `Exhaust the supply of.`, example: `We ran out of printer paper before finishing.`, trap: `Bukan berlari keluar ruangan.` },
+      { id: `d25`, cat: `phrasal`, term: `Put up with`, meaning: `Menahan diri / menoleransi sesuatu yang mengganggu.`, para: `Tolerate / endure.`, example: `I can't put up with that loud neighbor anymore.`, trap: `Bukan meletakkan sesuatu di atas.` },
+      { id: `d26`, cat: `phrasal`, term: `Look into`, meaning: `Menyelidiki atau memeriksa lebih lanjut.`, para: `Investigate / check.`, example: `The registrar will look into your transcript issue.`, trap: `Bukan sekadar melihat ke dalam kotak.` },
+      { id: `d27`, cat: `phrasal`, term: `Look up to`, meaning: `Menghormati atau mengagumi seseorang.`, para: `Respect / admire.`, example: `Many freshmen look up to senior mentors.`, trap: `Berbeda dengan "look up" (mencari kata di kamus).` },
+      { id: `d28`, cat: `phrasal`, term: `Come across`, meaning: `Menemukan sesuatu secara tidak sengaja.`, para: `Find by chance.`, example: `I came across an old article on Venus.`, trap: `Bukan menyeberangi jalan.` },
+      { id: `d29`, cat: `phrasal`, term: `Cut down on`, meaning: `Mengurangi konsumsi atau jumlah.`, para: `Reduce.`, example: `You should cut down on coffee before exams.`, trap: `Bukan menebang pohon.` },
+      { id: `d30`, cat: `phrasal`, term: `Figure out`, meaning: `Memahami atau memecahkan masalah.`, para: `Understand / solve.`, example: `Have you figured out how the scoring works?`, trap: `Sering muncul di dialog tugas kuliah.` },
+      { id: `d31`, cat: `phrasal`, term: `Keep up with`, meaning: `Mengimbangi kecepatan atau mengikuti perkembangan.`, para: `Stay at the same pace or level.`, example: `It's hard to keep up with all the reading.`, trap: `Jika tidak bisa "keep up", berarti tertinggal.` },
+      { id: `d32`, cat: `phrasal`, term: `Drop by`, meaning: `Mampir sebentar.`, para: `Visit briefly without an appointment.`, example: `Feel free to drop by my office at six.`, trap: `Bukan menjatuhkan barang.` },
+      { id: `d33`, cat: `phrasal`, term: `Get over`, meaning: `Sembuh dari sakit atau pulih dari kekecewaan.`, para: `Recover from.`, example: `He finally got over his cold last week.`, trap: `Bukan melompati sesuatu.` },
+
+      // Agreement, Suggestions & Attitude (11)
+      { id: `d34`, cat: `agreement`, term: `You can say that again!`, meaning: `Saya seratus persen setuju!`, para: `I completely agree.`, example: `A: This semester is exhausting. B: You can say that again!`, trap: `Bukan meminta lawan bicara mengulang ucapannya.` },
+      { id: `d35`, cat: `agreement`, term: `I'll say!`, meaning: `Memang benar sekali!`, para: `I definitely agree.`, example: `A: That lecture was long. B: I'll say!`, trap: `Bukan janji akan berbicara nanti.` },
+      { id: `d36`, cat: `agreement`, term: `Tell me about it!`, meaning: `Saya sangat tahu/merasakannya juga (setuju).`, para: `I agree—I know from experience.`, example: `A: Parking on campus is impossible. B: Tell me about it!`, trap: `Bukan meminta penjelasan detail.` },
+      { id: `d37`, cat: `agreement`, term: `Neither did I / So did I`, meaning: `Saya juga tidak / Saya juga begitu.`, para: `I agree with your negative/positive statement.`, example: `To tell you the truth, neither did I.`, trap: `Pastikan mengenali konteks positif (So) vs negatif (Neither).` },
+      { id: `d38`, cat: `agreement`, term: `Can't you think of anyone else?`, meaning: `Penolakan halus atas saran seseorang.`, para: `Dislikes the suggestion; wants another option.`, example: `A: How about Grace? B: Hmm... can't you think of anyone else?`, trap: `Di soal No. 5, artinya ia tidak setuju Grace menjadi teman sekamar.` },
+      { id: `d39`, cat: `agreement`, term: `Shouldn't you...? / Why don't you...?`, meaning: `Bentuk saran kuat kepada lawan bicara.`, para: `Suggests / recommends that the speaker do something.`, example: `Shouldn't you put on a hat, too?`, trap: `Jangan diartikan sebagai kritik kasar.` },
+      { id: `d40`, cat: `agreement`, term: `By all means`, meaning: `Tentu saja / silakan sekali.`, para: `Certainly / definitely yes.`, example: `May I borrow your notes? By all means!`, trap: `Sering disalahartikan sebagai "dengan segala cara yang sulit".` },
+      { id: `d41`, cat: `agreement`, term: `Be my guest`, meaning: `Silakan saja (memberi izin).`, para: `Go ahead / feel free to do it.`, example: `Can I use this chair? Be my guest.`, trap: `Bukan mengundang tamu menginap.` },
+      { id: `d42`, cat: `agreement`, term: `I wouldn't count on it`, meaning: `Saya rasa itu kecil kemungkinannya terjadi.`, para: `It is unlikely to happen.`, example: `Will the test be postponed? I wouldn't count on it.`, trap: `Menunjukkan keraguan atau penolakan harapan.` },
+      { id: `d43`, cat: `agreement`, term: `As far as I know`, meaning: `Sejauh yang saya ketahui (tidak 100% pasti).`, para: `Expresses uncertainty.`, example: `As far as I know, the seminar is optional.`, trap: `Bukan tentang jarak geografis.` },
+      { id: `d44`, cat: `agreement`, term: `What's the rush?`, meaning: `Mengapa terburu-buru sekali?`, para: `Asks why someone is in a hurry.`, example: `We'd better leave now. / What's the rush, Mark?`, trap: `Langsung mengarah ke opsi "Why he is in a hurry".` },
+
+      // Restatement, Negation & Assumptions (10)
+      { id: `d45`, cat: `restatement`, term: `Couldn't be better`, meaning: `Sangat bagus / kondisi terbaik.`, para: `It is excellent / as good as possible.`, example: `How is the new lab? It couldn't be better!`, trap: `Negatif + komparatif selalu bermakna positif maksimal.` },
+      { id: `d46`, cat: `restatement`, term: `Not uncommon / Not impossible`, meaning: `Cukup umum / sangat mungkin terjadi.`, para: `Common / possible.`, example: `It isn't impossible for them to finish early.`, trap: `Dua negatif saling meniadakan menjadi positif.` },
+      { id: `d47`, cat: `restatement`, term: `Hardly / Barely / Scarcely`, meaning: `Hampir tidak pernah / hampir tidak cukup.`, para: `Almost none / almost never.`, example: `I hardly ever skip morning classes.`, trap: `Jangan tertukar "hardly" (hampir tidak) dengan "hard" (keras).` },
+      { id: `d48`, cat: `restatement`, term: `I wish I could...`, meaning: `Kenyataannya saya TIDAK bisa.`, para: `Is unable to / cannot.`, example: `I wish I could attend the party tonight.`, trap: `Harapan masa kini menyiratkan ketidakmampuan saat ini.` },
+      { id: `d49`, cat: `restatement`, term: `Then he DID... (emphatic auxiliary)`, meaning: `Ternyata benar! (semula pembicara mengira TIDAK).`, para: `Assumed earlier that it did not happen.`, example: `Then he DID pass the chemistry course!`, trap: `Soal biasanya menanyakan asumsi awal sebelum mendengar kabar tersebut.` },
+      { id: `d50`, cat: `restatement`, term: `No one is more qualified than...`, meaning: `Dialah yang paling memenuhi syarat.`, para: `She/He is the most qualified.`, example: `No one is more qualified for the grant than Maya.`, trap: `Bentuk negatif + komparatif = superlatif.` },
+      { id: `d51`, cat: `restatement`, term: `I didn't think you would...`, meaning: `Saya berasumsi Anda tidak akan melakukannya.`, para: `Assumed the opposite would happen.`, example: `I didn't think you'd finish the shelves today.`, trap: `Perhatikan perubahan tenses dan asumsi.` },
+      { id: `d52`, cat: `restatement`, term: `It's no wonder`, meaning: `Tidak mengherankan (sangat wajar).`, para: `Not surprising.`, example: `No wonder she looks tired—she studied all night.`, trap: `Bukan berarti "tidak ada keajaiban".` },
+      { id: `d53`, cat: `restatement`, term: `Have someone do something`, meaning: `Menyuruh/meminta orang lain melakukan pekerjaan (causative).`, para: `Ask or hire someone else to do it.`, example: `I had my car repaired yesterday.`, trap: `Pembicara tidak memperbaiki mobilnya sendiri.` },
+      { id: `d54`, cat: `restatement`, term: `Used to + Verb 1`, meaning: `Kebiasaan di masa lalu yang sekarang sudah berhenti.`, para: `Did regularly in the past, no longer does.`, example: `Victor used to be quite shy.`, trap: `Berbeda dengan "be used to + V-ing" (terbiasa sekarang).` },
+
+      // Academic Vocabulary Part B & C (11)
+      { id: `d55`, cat: `academic`, term: `Prerequisite`, meaning: `Mata kuliah prasyarat yang wajib lulus lebih dulu.`, para: `Required introductory course.`, example: `Biology 101 is a prerequisite for the seminar.`, trap: `Sering muncul di dialog pendaftaran mata kuliah Part B.` },
+      { id: `d56`, cat: `academic`, term: `Syllabus`, meaning: `Rencana perkuliahan, daftar bacaan, dan bobot nilai semester.`, para: `Course outline and schedule.`, example: `Check the syllabus for the paper deadline.`, trap: `Berbeda dengan "transcript" (daftar nilai akhir).` },
+      { id: `d57`, cat: `academic`, term: `Registrar's Office`, meaning: `Bagian administrasi akademik dan pencatatan nilai mahasiswa.`, para: `University records and registration office.`, example: `Submit your enrollment form to the registrar's office.`, trap: `Sering disebut sebagai tempat mengurus izin/jadwal.` },
+      { id: `d58`, cat: `academic`, term: `Customs / Baggage Claim`, meaning: `Pos pemeriksaan bea cukai / pengambilan bagasi bandara.`, para: `Airport inspection checkpoint.`, example: `Please open both suitcases here in customs.`, trap: `Petunjuk lokasi langsung untuk Part B.` },
+      { id: `d59`, cat: `academic`, term: `Extension (paper/deadline)`, meaning: `Perpanjangan batas waktu pengumpulan tugas.`, para: `Additional time granted for an assignment.`, example: `The professor doesn't grant extensions on late papers.`, trap: `Bukan sambungan kabel atau nomor telepon di konteks kelas.` },
+      { id: `d60`, cat: `academic`, term: `Seismic waves`, meaning: `Gelombang getaran gempa untuk memetakan interior Bumi.`, para: `Earthquake vibrations used to study Earth's core.`, example: `Scientists study the inner core using seismic waves.`, trap: `Muncul di kuliah geologi Part C.` },
+      { id: `d61`, cat: `academic`, term: `Molten / Crust / Core`, meaning: `Cairan batuan pijar / Kerak Bumi / Inti Bumi.`, para: `Melted rock / outer layer / center of Earth.`, example: `The outer core surrounds a solid inner core beneath the crust.`, trap: `Bedakan "outer core" (cair) vs "inner core" (padat).` },
+      { id: `d62`, cat: `academic`, term: `Space probe`, meaning: `Wahana antariksa tanpa awak untuk meneliti planet.`, para: `Unmanned spacecraft sent to gather data.`, example: `Several space probes were sent to Venus.`, trap: `Perhatikan urutan misi atau nama negara/seri wahana.` },
+      { id: `d63`, cat: `academic`, term: `Phases (of a planet/moon)`, meaning: `Perubahan bentuk bagian terang planet yang terlihat dari Bumi.`, para: `Changing illuminated shapes seen through a telescope.`, example: `Through a telescope, observers can see the phases of Venus.`, trap: `Bukan "tahapan rapat", melainkan penampakan astronomi.` },
+      { id: `d64`, cat: `academic`, term: `Cloud cover`, meaning: `Lapisan awan tebal yang menyelimuti permukaan planet.`, para: `Dense layer of clouds obscuring the surface.`, example: `People once believed life existed beneath Venus's cloud cover.`, trap: `Menjelaskan mengapa permukaan planet sulit dilihat langsung.` },
+      { id: `d65`, cat: `academic`, term: `Industrialization / Monitoring`, meaning: `Industrialisasi / pengawasan ketat terhadap pekerja.`, para: `Shift to factory production / strict supervision.`, example: `Pullman believed workers required careful monitoring.`, trap: `Muncul di kuliah sejarah sosial/ekonomi AS.` }
+    ];
+
+    // =========================================================================
+    // DATA: PRACTICE QUESTION BANK (36 QUESTIONS)
+    // Grounded in: soal-toefl-01, ETS Level 1 Vol 3, Edupac/Longman Pre-Test,
+    // CMedia Practice Test, and Longman/Cliffs core skills.
+    // =========================================================================
+    const PRACTICE_QUESTIONS = [
+      // ---------------- PART A (1-20) ----------------
+      {
+        id: `q01`,
+        num: 1,
+        part: `part-a`,
+        source: `soal-toefl-01`,
+        skill: `Skill 04: Context Clues (What)`,
+        lines: [
+          { speaker: `Man`, text: `Have you tasted these chocolates? They're filled with mint and almonds.` },
+          { speaker: `Woman`, text: `Oh, thank you! I've always had a sweet tooth for dark chocolate.` },
+          { speaker: `Narrator`, text: `What are they discussing?` }
+        ],
+        options: [`Books`, `Clothing`, `Candy`, `Songs`],
+        correct: 2,
+        explanation: `Pembicara membahas "chocolates filled with mint and almonds" dan "sweet tooth", yang merujuk pada permen/cokelat (Candy). Opsi lain tidak terkait konteks makanan manis.`
+      },
+      {
+        id: `q02`,
+        num: 2,
+        part: `part-a`,
+        source: `soal-toefl-01`,
+        skill: `Skill 12: Suggestion`,
+        lines: [
+          { speaker: `Man`, text: `My neighbor plays his stereo way too loud every night, and I can barely sleep.` },
+          { speaker: `Woman`, text: `Why don't you talk to him about it politely before calling the building manager?` },
+          { speaker: `Narrator`, text: `What does the woman suggest?` }
+        ],
+        options: [
+          `Looking for a new apartment`,
+          `Getting more sleep`,
+          `Turning up his stereo`,
+          `Discussing the problem with his neighbor`
+        ],
+        correct: 3,
+        explanation: `Ungkapan "Why don't you talk to him about it..." adalah saran langsung (Suggestion) agar pria itu berdiskusi dengan tetangganya ("Discussing the problem with his neighbor"). Opsi C membalik maksud "too loud".`
+      },
+      {
+        id: `q03`,
+        num: 3,
+        part: `part-a`,
+        source: `soal-toefl-01`,
+        skill: `Skill 07: Negative Expression`,
+        lines: [
+          { speaker: `Woman (Sonya)`, text: `I'd like to enroll in Professor Osborne's seminar next semester, so I'd better ask for his signature first.` },
+          { speaker: `Man`, text: `Actually, that seminar is open to all juniors and seniors without instructor approval.` },
+          { speaker: `Narrator`, text: `What does the man tell Sonya about the seminar?` }
+        ],
+        options: [
+          `Professor Osborne probably won't lead it.`,
+          `It is not a required course for her.`,
+          `It is being offered now, not next semester.`,
+          `She doesn't need Professor Osborne's permission to take it.`
+        ],
+        correct: 3,
+        explanation: `Frasa "open to all juniors and seniors without instructor approval" diparafrasekan menjadi "doesn't need Professor Osborne's permission" (tidak memerlukan izin dosen).`
+      },
+      {
+        id: `q04`,
+        num: 4,
+        part: `part-a`,
+        source: `soal-toefl-01`,
+        skill: `Skill 17: Idiom (Lay hands on)`,
+        lines: [
+          { speaker: `Woman`, text: `Adam, have you started assembling those new bookshelves yet?` },
+          { speaker: `Man (Adam)`, text: `Uh, well, I hate to tell you this, but I can't seem to lay my hands on the tools.` },
+          { speaker: `Narrator`, text: `What does Adam imply?` }
+        ],
+        options: [
+          `He hasn't finished working on the bookshelves.`,
+          `The tools have been misplaced.`,
+          `He can't work with his hands very well.`,
+          `He didn't really need the tools to build the bookshelf.`
+        ],
+        correct: 1,
+        explanation: `Idiom "can't seem to lay my hands on them" berarti tidak dapat menemukan di mana barang tersebut diletakkan ("The tools have been misplaced"). Opsi C adalah jebakan arti harfiah kata "hands".`
+      },
+      {
+        id: `q05`,
+        num: 5,
+        part: `part-a`,
+        source: `soal-toefl-01`,
+        skill: `Skill 11/12: Implied Disagreement`,
+        lines: [
+          { speaker: `Man`, text: `My sister is looking for a roommate. Do you know anyone who might want to move in with her?` },
+          { speaker: `Woman`, text: `How about Grace? She'll need a place at the end of the month.` },
+          { speaker: `Man`, text: `Hmmmm... can't you think of anyone else?` },
+          { speaker: `Narrator`, text: `What does the man imply?` }
+        ],
+        options: [
+          `He doesn't like the woman's suggestion very much.`,
+          `His sister needs several new roommates.`,
+          `He didn't really want the woman to give him advice.`,
+          `Grace is the perfect roommate for his sister.`
+        ],
+        correct: 0,
+        explanation: `Jeda "Hmmmm..." diikuti pertanyaan "can't you think of anyone else?" menunjukkan secara tersirat bahwa ia kurang menyukai saran tentang Grace dan menginginkan alternatif lain.`
+      },
+      {
+        id: `q06`,
+        num: 6,
+        part: `part-a`,
+        source: `soal-toefl-01`,
+        skill: `Skill 17: Idiom (What's the rush?)`,
+        lines: [
+          { speaker: `Man (Mark)`, text: `We'd better leave right now.` },
+          { speaker: `Woman`, text: `What's the rush, Mark?` },
+          { speaker: `Narrator`, text: `What does the woman ask Mark?` }
+        ],
+        options: [
+          `What he is writing`,
+          `Where he is living now`,
+          `Why he doesn't want to go`,
+          `Why he is in a hurry`
+        ],
+        correct: 3,
+        explanation: `Ungkapan "What's the rush?" adalah cara idiomatik menanyakan mengapa seseorang sangat terburu-buru ("Why he is in a hurry").`
+      },
+      {
+        id: `q07`,
+        num: 7,
+        part: `part-a`,
+        source: `soal-toefl-01`,
+        skill: `Skill 12: Negative Question as Suggestion`,
+        lines: [
+          { speaker: `Man`, text: `It's freezing out here! I'm going to put on my scarf and gloves.` },
+          { speaker: `Woman`, text: `Shouldn't you put on a hat, too?` },
+          { speaker: `Narrator`, text: `What does the woman mean?` }
+        ],
+        options: [
+          `She doesn't know where his hat is.`,
+          `It's not very cold today.`,
+          `She likes the way the hat looks.`,
+          `The man ought to wear his hat.`
+        ],
+        correct: 3,
+        explanation: `Pertanyaan negatif "Shouldn't you put on a hat, too?" berfungsi sebagai saran tegas ("ought to wear his hat").`
+      },
+      {
+        id: `q08`,
+        num: 8,
+        part: `part-a`,
+        source: `soal-toefl-01`,
+        skill: `Skill 11: Agreement (Neither did I)`,
+        lines: [
+          { speaker: `Man 1`, text: `I didn't think the team was very well prepared for that game.` },
+          { speaker: `Man 2`, text: `To tell you the truth, neither did I.` },
+          { speaker: `Narrator`, text: `What does the second man mean?` }
+        ],
+        options: [
+          `He doesn't believe what his friend told him.`,
+          `He thinks the team was unprepared, too.`,
+          `He disagrees with his friend's idea.`,
+          `He isn't ready to go to the game either.`
+        ],
+        correct: 1,
+        explanation: `"Neither did I" menyetujui pernyataan negatif pembicara pertama, artinya ia juga berpendapat tim tidak siap ("unprepared, too"). Opsi D adalah jebakan kata "ready/prepared".`
+      },
+      {
+        id: `q09`,
+        num: 9,
+        part: `part-a`,
+        source: `soal-toefl-01`,
+        skill: `Skill 16: Phrasal Verb (Broken in)`,
+        lines: [
+          { speaker: `Woman`, text: `Why are you walking that way, Richard? Did you hurt yourself when you went skiing?` },
+          { speaker: `Man (Richard)`, text: `No, no—it's these shoes; they're not broken in yet.` },
+          { speaker: `Narrator`, text: `What problem is Richard having?` }
+        ],
+        options: [
+          `His shoes hurt his feet.`,
+          `He was injured in a skiing accident.`,
+          `His shoes are old and in bad shape.`,
+          `He walked so far that his legs hurt.`
+        ],
+        correct: 0,
+        explanation: `Frasa "not broken in yet" pada sepatu baru berarti sepatunya masih kaku dan belum melentur mengikuti bentuk kaki sehingga membuat kaki sakit ("His shoes hurt his feet"). Opsi C adalah jebakan arti kata "broken" (rusak).`
+      },
+      {
+        id: `q10`,
+        num: 10,
+        part: `part-a`,
+        source: `ETS Vol 3 (Sample Q13)`,
+        skill: `Skill 04/13: Inference & Situation`,
+        lines: [
+          { speaker: `Man`, text: `Is Mark here yet? The meeting was supposed to start ten minutes ago.` },
+          { speaker: `Woman`, text: `His car wouldn't start, and we're all waiting for him before we begin.` },
+          { speaker: `Narrator`, text: `What does the woman imply?` }
+        ],
+        options: [
+          `She was also late for the meeting.`,
+          `She is waiting for Mark to fix her car.`,
+          `The meeting has not started yet.`,
+          `The bus did not arrive on time.`
+        ],
+        correct: 2,
+        explanation: `Karena mereka semua menunggu Mark ("waiting for him before we begin"), implikasinya rapat belum dimulai ("The meeting has not started yet").`
+      },
+      {
+        id: `q11`,
+        num: 11,
+        part: `part-a`,
+        source: `ETS Vol 3 (Sample Q16)`,
+        skill: `Skill 02: Restatement (Schedule)`,
+        lines: [
+          { speaker: `Woman`, text: `Can we go over the budget proposal at six o'clock tonight?` },
+          { speaker: `Man`, text: `My calendar is completely open after five-thirty, so six works just fine.` },
+          { speaker: `Narrator`, text: `What does the man mean?` }
+        ],
+        options: [
+          `He is very busy now.`,
+          `He has to check his schedule.`,
+          `He can meet the woman at six o'clock.`,
+          `He prefers to meet the woman some other time.`
+        ],
+        correct: 2,
+        explanation: `"Completely open after five-thirty" dan "six works just fine" menegaskan ia tersedia untuk bertemu jam enam ("He can meet the woman at six o'clock").`
+      },
+      {
+        id: `q12`,
+        num: 12,
+        part: `part-a`,
+        source: `soal-toefl-01 (No. 16)`,
+        skill: `Skill 13: Past Assumption`,
+        lines: [
+          { speaker: `Woman`, text: `Did you hear? Angela just passed her final chemistry exam and got her diploma!` },
+          { speaker: `Man`, text: `Really? I thought she still had one more lab class left to finish next fall.` },
+          { speaker: `Narrator`, text: `What had the man assumed about Angela?` }
+        ],
+        options: [
+          `She liked chemistry.`,
+          `She would graduate in May.`,
+          `She didn't have to repeat a course.`,
+          `She hadn't completed the required courses.`
+        ],
+        correct: 3,
+        explanation: `Ucapan "I thought she still had one more lab class left" menunjukkan asumsi pria itu bahwa Angela belum menyelesaikan seluruh mata kuliah wajibnya ("hadn't completed the required courses").`
+      },
+      {
+        id: `q13`,
+        num: 13,
+        part: `part-a`,
+        source: `Longman Pattern (Skill 05)`,
+        skill: `Skill 05: Active to Passive`,
+        lines: [
+          { speaker: `Man`, text: `Is the campus bookstore open on Saturday afternoon?` },
+          { speaker: `Woman`, text: `No, the manager locked the front doors at noon.` },
+          { speaker: `Narrator`, text: `What does the woman mean?` }
+        ],
+        options: [
+          `The manager forgot to lock the bookstore.`,
+          `The front doors were closed by noon.`,
+          `She bought a new lock for the store.`,
+          `The store stays open until midnight.`
+        ],
+        correct: 1,
+        explanation: `Kalimat aktif "the manager locked the front doors at noon" diparafrasekan menjadi bentuk pasif "The front doors were closed by noon".`
+      },
+      {
+        id: `q14`,
+        num: 14,
+        part: `part-a`,
+        source: `Longman Pattern (Skill 08)`,
+        skill: `Skill 08: Double Negative`,
+        lines: [
+          { speaker: `Man`, text: `Do you think Dr. Chen will accept late term papers?` },
+          { speaker: `Woman`, text: `Well, it's not impossible if you have a medical excuse.` },
+          { speaker: `Narrator`, text: `What does the woman say about Dr. Chen?` }
+        ],
+        options: [
+          `He never accepts late assignments.`,
+          `He might accept a late paper with a valid reason.`,
+          `He is currently out sick.`,
+          `He refuses to read medical excuses.`
+        ],
+        correct: 1,
+        explanation: `Negatif ganda "not" + "im-possible" berarti "mungkin terjadi" (might accept) bila ada alasan medis.`
+      },
+      {
+        id: `q15`,
+        num: 15,
+        part: `part-a`,
+        source: `Longman Pattern (Skill 09)`,
+        skill: `Skill 09: Almost Negative (Scarcely/Barely)`,
+        lines: [
+          { speaker: `Woman`, text: `Did many students attend the Friday afternoon workshop?` },
+          { speaker: `Man`, text: `Scarcely anyone showed up because of the snowstorm.` },
+          { speaker: `Narrator`, text: `What does the man mean?` }
+        ],
+        options: [
+          `Almost no students came to the workshop.`,
+          `The workshop was held outdoors in the snow.`,
+          `Everyone was scared of the professor.`,
+          `Most students arrived early.`
+        ],
+        correct: 0,
+        explanation: `"Scarcely anyone" bermakna hampir tidak ada orang yang datang ("Almost no students came"). Opsi C menjebak bunyi "scared" yang mirip "scarcely".`
+      },
+      {
+        id: `q16`,
+        num: 16,
+        part: `part-a`,
+        source: `Longman Pattern (Skill 10)`,
+        skill: `Skill 10: Negative + Comparative`,
+        lines: [
+          { speaker: `Woman`, text: `How was your presentation in the linguistics seminar?` },
+          { speaker: `Man`, text: `Honestly, it couldn't have gone better!` },
+          { speaker: `Narrator`, text: `What does the man say about his presentation?` }
+        ],
+        options: [
+          `He wishes he had prepared better.`,
+          `It went extremely well.`,
+          `It could not be presented today.`,
+          `He was disappointed with his grade.`
+        ],
+        correct: 1,
+        explanation: `"Couldn't have gone better" (negatif + komparatif) bermakna superlatif: presentasinya berjalan sebaik mungkin ("It went extremely well").`
+      },
+      {
+        id: `q17`,
+        num: 17,
+        part: `part-a`,
+        source: `EduPoint Pattern (Skill 14)`,
+        skill: `Skill 14: Wishes`,
+        lines: [
+          { speaker: `Man`, text: `Are you joining us at the graduation dinner tonight?` },
+          { speaker: `Woman`, text: `I wish I could come, but I have a morning flight to catch.` },
+          { speaker: `Narrator`, text: `What does the woman imply?` }
+        ],
+        options: [
+          `She will arrive late at the dinner.`,
+          `She is unable to attend the dinner.`,
+          `She prefers dinner over flying.`,
+          `She has already booked a table.`
+        ],
+        correct: 1,
+        explanation: `"I wish I could come" menyiratkan fakta yang berlawanan: ia tidak dapat menghadiri makan malam tersebut ("unable to attend").`
+      },
+      {
+        id: `q18`,
+        num: 18,
+        part: `part-a`,
+        source: `Cliffs Pattern (Skill 15)`,
+        skill: `Skill 15: Untrue Conditional`,
+        lines: [
+          { speaker: `Woman`, text: `Did Tom get the research assistantship?` },
+          { speaker: `Man`, text: `If he had submitted his application before Friday, he would have gotten it.` },
+          { speaker: `Narrator`, text: `What does the man say about Tom?` }
+        ],
+        options: [
+          `Tom turned in his application late and missed the position.`,
+          `Tom will apply again this Friday.`,
+          `Tom is currently working as a research assistant.`,
+          `Tom submitted his form before the deadline.`
+        ],
+        correct: 0,
+        explanation: `Pengandaian masa lampau "If he had submitted... he would have gotten it" bermakna sebaliknya: Tom terlambat mendaftar sehingga tidak mendapatkan posisi itu.`
+      },
+      {
+        id: `q19`,
+        num: 19,
+        part: `part-a`,
+        source: `Longman Pattern (Skill 16)`,
+        skill: `Skill 16: Phrasal Verb (Put off / Call off)`,
+        lines: [
+          { speaker: `Woman`, text: `Are we still taking the physics midterm tomorrow morning?` },
+          { speaker: `Man`, text: `Didn't you get the email? The dean put it off until next Wednesday.` },
+          { speaker: `Narrator`, text: `What happened to the midterm exam?` }
+        ],
+        options: [
+          `It was canceled permanently.`,
+          `It has been postponed for a week.`,
+          `It was moved to another building.`,
+          `It was handed out by email.`
+        ],
+        correct: 1,
+        explanation: `Phrasal verb "put off" berarti menunda ("postponed"), berbeda dengan "call off" yang berarti membatalkan permanen.`
+      },
+      {
+        id: `q20`,
+        num: 20,
+        part: `part-a`,
+        source: `Longman Pattern (Skill 03 & 13)`,
+        skill: `Skill 13: Emphatic Surprise`,
+        lines: [
+          { speaker: `Woman`, text: `I just saw Daniel coming out of the swimming pool.` },
+          { speaker: `Man`, text: `So he DID learn how to swim!` },
+          { speaker: `Narrator`, text: `What had the man previously thought about Daniel?` }
+        ],
+        options: [
+          `Daniel was on the swim team.`,
+          `Daniel did not know how to swim.`,
+          `Daniel preferred diving to swimming.`,
+          `Daniel had already left the pool.`
+        ],
+        correct: 1,
+        explanation: `Penekanan kata bantu "DID" pada kalimat "So he DID learn..." menunjukkan bahwa sebelumnya pembicara berasumsi Daniel belum bisa berenang.`
+      },
+
+      // ---------------- PART B (21-28) ----------------
+      // Conversation 1 (Q21-24) - Edupac / Longman Diagnostic Pre-Test (Customs)
+      {
+        id: `q21`,
+        num: 21,
+        part: `part-b`,
+        group: `Set B1 — Percakapan 1: Pemeriksaan Bea Cukai (Sumber: Longman Pre-Test / Edupac)`,
+        source: `Edupac / Longman Pre-Test`,
+        skill: `Part B: Location & Situation`,
+        lines: [
+          { speaker: `Man (Officer)`, text: `Good afternoon. Welcome back. May I see your passport and customs declaration form, please?` },
+          { speaker: `Woman (Traveler)`, text: `Here you are, officer.` },
+          { speaker: `Man (Officer)`, text: `Thank you. How many bags are you carrying with you today?` },
+          { speaker: `Woman (Traveler)`, text: `Just these two suitcases.` },
+          { speaker: `Man (Officer)`, text: `Could you please open the larger suitcase for a quick inspection?` },
+          { speaker: `Woman (Traveler)`, text: `Sure. Oh, I almost forgot—I brought back two bottles of French wine for my parents. Are those allowed?` },
+          { speaker: `Man (Officer)`, text: `Let's take a look. Yes, two bottles are within the duty-free limit. You're all set.` },
+          { speaker: `Narrator`, text: `Question 21: Where does this conversation most likely take place?` }
+        ],
+        options: [`At an airline ticket counter`, `In customs`, `In a department store`, `At a hotel reception desk`],
+        correct: 1,
+        explanation: `Kata kunci "passport", "customs declaration form", dan "duty-free limit" secara langsung menunjukkan lokasi pemeriksaan bea cukai ("In customs").`
+      },
+      {
+        id: `q22`,
+        num: 22,
+        part: `part-b`,
+        group: `Set B1 — Percakapan 1: Pemeriksaan Bea Cukai (Sumber: Longman Pre-Test / Edupac)`,
+        source: `Edupac / Longman Pre-Test`,
+        skill: `Part B: Specific Detail (Quantity)`,
+        lines: [
+          { speaker: `Man (Officer)`, text: `How many bags are you carrying with you today?` },
+          { speaker: `Woman (Traveler)`, text: `Just these two suitcases.` },
+          { speaker: `Narrator`, text: `Question 22: How many suitcases does the woman have?` }
+        ],
+        options: [`1`, `2`, `3`, `4`],
+        correct: 1,
+        explanation: `Wanita tersebut menyatakan secara langsung "Just these two suitcases" (2 koper).`
+      },
+      {
+        id: `q23`,
+        num: 23,
+        part: `part-b`,
+        group: `Set B1 — Percakapan 1: Pemeriksaan Bea Cukai (Sumber: Longman Pre-Test / Edupac)`,
+        source: `Edupac / Longman Pre-Test`,
+        skill: `Part B: Answers in Order (Request)`,
+        lines: [
+          { speaker: `Man (Officer)`, text: `Could you please open the larger suitcase for a quick inspection?` },
+          { speaker: `Narrator`, text: `Question 23: What does the customs officer ask the woman to do?` }
+        ],
+        options: [
+          `To fill out another form`,
+          `To open her suitcase`,
+          `To pay an extra tax`,
+          `To wait in the luggage area`
+        ],
+        correct: 1,
+        explanation: `Sesuai urutan percakapan, setelah menanyakan jumlah tas, petugas meminta: "Could you please open the larger suitcase..." ("To open her suitcase").`
+      },
+      {
+        id: `q24`,
+        num: 24,
+        part: `part-b`,
+        group: `Set B1 — Percakapan 1: Pemeriksaan Bea Cukai (Sumber: Longman Pre-Test / Edupac)`,
+        source: `Edupac / Longman Pre-Test`,
+        skill: `Part B: Specific Detail (Item)`,
+        lines: [
+          { speaker: `Woman (Traveler)`, text: `Oh, I almost forgot—I brought back two bottles of French wine for my parents.` },
+          { speaker: `Narrator`, text: `Question 24: What item did the woman declare inside her suitcase?` }
+        ],
+        options: [`Books`, `Wine`, `Cheese`, `Perfume`],
+        correct: 1,
+        explanation: `Ia melaporkan membawa dua botol anggur Prancis ("two bottles of French wine").`
+      },
+
+      // Conversation 2 (Q25-28) - CMedia & Edupac Longer Conversation (Campus & Sci-Fi Book)
+      {
+        id: `q25`,
+        num: 25,
+        part: `part-b`,
+        group: `Set B2 — Percakapan 2: Mahasiswa Kampus & Novel Fiksi Ilmiah (Sumber: CMedia & Edupac)`,
+        source: `CMedia Practice Test`,
+        skill: `Part B: Track Who Says What`,
+        lines: [
+          { speaker: `Mike`, text: `Hey, Lisa! It's been a while since I saw you.` },
+          { speaker: `Lisa`, text: `Hi to you too, Mike. Well, I'm always on campus. It is you I haven't seen in the last three months.` },
+          { speaker: `Mike`, text: `Now, now, don't judge me. I'm here to be a full-time student again starting next semester, and I'm here to ask your opinion on two scheduling options.` },
+          { speaker: `Lisa`, text: `Sure! Let's hear what you're considering. Oh, and by the way, did you finish that novel I lent you—Martian Renaissance?` },
+          { speaker: `Mike`, text: `Yes! I couldn't put it down. It's definitely the best science fiction book I've read in ages—especially the three-year voyage to Mars and the twist about the all-male crew.` },
+          { speaker: `Narrator`, text: `Question 25: Why is Mike back on campus?` }
+        ],
+        options: [
+          `To drop out of his classes`,
+          `To return a textbook to the library`,
+          `To resume full-time study next semester`,
+          `To apply for a job at the bookstore`
+        ],
+        correct: 2,
+        explanation: `Mike menjelaskan tujuannya kembali ke kampus setelah tiga bulan: "I'm here to be a full-time student again starting next semester."`
+      },
+      {
+        id: `q26`,
+        num: 26,
+        part: `part-b`,
+        group: `Set B2 — Percakapan 2: Mahasiswa Kampus & Novel Fiksi Ilmiah (Sumber: CMedia & Edupac)`,
+        source: `Edupac / Longman Pre-Test`,
+        skill: `Part B: Specific Detail (Title & Genre)`,
+        lines: [
+          { speaker: `Lisa`, text: `Did you finish that novel I lent you—Martian Renaissance?` },
+          { speaker: `Mike`, text: `Yes! It's definitely the best science fiction book I've read in ages.` },
+          { speaker: `Narrator`, text: `Question 26: What type of book is "Martian Renaissance"?` }
+        ],
+        options: [`Science fiction`, `Historical biography`, `Mystery`, `Travel guide`],
+        correct: 0,
+        explanation: `Mike menyebutkan secara gamblang bahwa buku "Martian Renaissance" termasuk genre "science fiction".`
+      },
+      {
+        id: `q27`,
+        num: 27,
+        part: `part-b`,
+        group: `Set B2 — Percakapan 2: Mahasiswa Kampus & Novel Fiksi Ilmiah (Sumber: CMedia & Edupac)`,
+        source: `Edupac / Longman Pre-Test`,
+        skill: `Part B: Specific Detail (Duration)`,
+        lines: [
+          { speaker: `Mike`, text: `Especially the three-year voyage to Mars and the twist about the all-male crew.` },
+          { speaker: `Narrator`, text: `Question 27: How long did the journey in the book take?` }
+        ],
+        options: [`Three months`, `Three years`, `Two years`, `Ten years`],
+        correct: 1,
+        explanation: `Hati-hati jebakan bunyi "three months" (yang disebut Lisa di awal untuk ketidakhadiran Mike)! Durasi perjalanan di novel adalah "three-year voyage" (Three years).`
+      },
+      {
+        id: `q28`,
+        num: 28,
+        part: `part-b`,
+        group: `Set B2 — Percakapan 2: Mahasiswa Kampus & Novel Fiksi Ilmiah (Sumber: CMedia & Edupac)`,
+        source: `Edupac / Longman Pre-Test`,
+        skill: `Part B: Specific Detail (Fact)`,
+        lines: [
+          { speaker: `Mike`, text: `Especially the three-year voyage to Mars and the twist about the all-male crew.` },
+          { speaker: `Narrator`, text: `Question 28: What unusual detail about the ship is mentioned?` }
+        ],
+        options: [
+          `It traveled faster than the speed of light.`,
+          `It returned to Earth without landing.`,
+          `It was commanded by an artificial intelligence.`,
+          `The ship carried an all-male crew.`
+        ],
+        correct: 3,
+        explanation: `Detail yang ditegaskan di akhir kalimat Mike adalah "the all-male crew" (seluruh awak kapal terdiri dari laki-laki).`
+      },
+
+      // ---------------- PART C (29-36) ----------------
+      // Talk 1 (Q29-33) - Astronomy: Planet Venus (soal-toefl-01)
+      {
+        id: `q29`,
+        num: 29,
+        part: `part-c`,
+        group: `Set C1 — Kuliah Astronomi: Planet Venus (Sumber: soal-toefl-01)`,
+        source: `soal-toefl-01`,
+        skill: `Part C: Opening Line Comparison`,
+        lines: [
+          { speaker: `Lecturer`, text: `Today let's examine our nearest planetary neighbor, Venus. Because Venus and Earth are roughly the same size and sit relatively close together in the solar system, astronomers long called Venus Earth's twin. However, unlike Earth, Venus spins in the opposite direction and has an extremely dense, scorching atmosphere.` },
+          { speaker: `Lecturer`, text: `Through even a modest telescope from Earth, observers can watch the changing phases of Venus—much like the phases of our Moon—though its surface remains completely hidden beneath thick cloud cover.` },
+          { speaker: `Lecturer`, text: `Before modern telescopes, ancient peoples often believed Venus was not one planet, but two separate stars: Phosphorus in the morning sky and Hesperus in the evening. Later, before space probes arrived, many even imagined tropical jungles and life thriving beneath its clouds.` },
+          { speaker: `Lecturer`, text: `Remarkably, because Venus rotates so slowly on its axis, a single day on Venus is actually longer than a Venus year—the time it takes to orbit the Sun. Beginning in the 1960s, unmanned space probes were sent—first flyby probes like Mariner 2, followed by atmospheric descent probes like Venera, and later radar-mapping orbiters such as Magellan.` },
+          { speaker: `Narrator`, text: `Question 29: Why is Venus often compared to Earth as a "twin"?` }
+        ],
+        options: [
+          `They have identical surface temperatures.`,
+          `They are about the same size and relatively close together.`,
+          `They spin in the exact same direction.`,
+          `Both have thick tropical jungles.`
+        ],
+        correct: 1,
+        explanation: `Kalimat pembuka kuliah menjelaskan bahwa Venus disebut kembaran Bumi karena ukuran yang hampir sama ("about the same size") dan jaraknya berdekatan ("relatively close together"), bukan karena suhu atau arah rotasinya.`
+      },
+      {
+        id: `q30`,
+        num: 30,
+        part: `part-c`,
+        group: `Set C1 — Kuliah Astronomi: Planet Venus (Sumber: soal-toefl-01)`,
+        source: `soal-toefl-01`,
+        skill: `Part C: Specific Detail`,
+        lines: [
+          { speaker: `Lecturer`, text: `Through even a modest telescope from Earth, observers can watch the changing phases of Venus—much like the phases of our Moon—though its surface remains completely hidden beneath thick cloud cover.` },
+          { speaker: `Narrator`, text: `Question 30: Which of the following can be seen through a telescope aimed at Venus?` }
+        ],
+        options: [
+          `The phases of Venus`,
+          `The continents of Venus`,
+          `The moons of Venus`,
+          `The jungles of Venus`
+        ],
+        correct: 0,
+        explanation: `Dosen menyatakan secara langsung bahwa melalui teleskop, pengamat dapat melihat perubahan fase Venus ("The phases of Venus"), sementara permukaannya tertutup awan tebal.`
+      },
+      {
+        id: `q31`,
+        num: 31,
+        part: `part-c`,
+        group: `Set C1 — Kuliah Astronomi: Planet Venus (Sumber: soal-toefl-01)`,
+        source: `soal-toefl-01`,
+        skill: `Part C: Historical Misconceptions`,
+        lines: [
+          { speaker: `Lecturer`, text: `Before modern telescopes, ancient peoples often believed Venus was not one planet, but two separate stars: Phosphorus in the morning sky and Hesperus in the evening. Later, before space probes arrived, many even imagined tropical jungles and life thriving beneath its clouds.` },
+          { speaker: `Narrator`, text: `Question 31: Which of the following was once a common belief about Venus before space probes?` }
+        ],
+        options: [
+          `Its surface was much colder than Earth's.`,
+          `It had two moons named Phosphorus and Hesperus.`,
+          `There was life beneath its cloud cover, and it was once thought to be two objects.`,
+          `It was larger than Jupiter.`
+        ],
+        correct: 2,
+        explanation: `Sesuai kuliah, terdapat dua kepercayaan lama: dahulu dikira dua objek terpisah (Phosphorus & Hesperus—bukan bulan!), dan kemudian diduga ada kehidupan di balik lapisan awannya ("life beneath its cloud cover").`
+      },
+      {
+        id: `q32`,
+        num: 32,
+        part: `part-c`,
+        group: `Set C1 — Kuliah Astronomi: Planet Venus (Sumber: soal-toefl-01)`,
+        source: `soal-toefl-01`,
+        skill: `Part C: Comparison & Contrast`,
+        lines: [
+          { speaker: `Lecturer`, text: `Remarkably, because Venus rotates so slowly on its axis, a single day on Venus is actually longer than a Venus year—the time it takes to orbit the Sun.` },
+          { speaker: `Narrator`, text: `Question 32: What does the speaker say about the length of a day on Venus?` }
+        ],
+        options: [
+          `It is shorter than an Earth day.`,
+          `It is longer than an Earth year.`,
+          `It is longer than a Venus year.`,
+          `It is equal to one Earth month.`
+        ],
+        correct: 2,
+        explanation: `Waspadai jebakan "Earth year"! Pembicara secara presisi menyebut satu hari di Venus lebih panjang daripada satu tahun Venus ("longer than a Venus year").`
+      },
+      {
+        id: `q33`,
+        num: 33,
+        part: `part-c`,
+        group: `Set C1 — Kuliah Astronomi: Planet Venus (Sumber: soal-toefl-01)`,
+        source: `soal-toefl-01`,
+        skill: `Part C: Chronological Sequence`,
+        lines: [
+          { speaker: `Lecturer`, text: `Beginning in the 1960s, unmanned space probes were sent—first flyby probes like Mariner 2, followed by atmospheric descent probes like Venera, and later radar-mapping orbiters such as Magellan.` },
+          { speaker: `Narrator`, text: `Question 33: In what order were space probes sent to study Venus?` }
+        ],
+        options: [
+          `Radar-mapping orbiters, then flyby probes, then descent probes`,
+          `Flyby probes, then atmospheric descent probes, then radar-mapping orbiters`,
+          `Manned spacecraft, then flyby probes, then telescopes`,
+          `Descent probes first, followed immediately by radar orbiters`
+        ],
+        correct: 1,
+        explanation: `Tangkap kata penanda urutan ("first... followed by... and later"): Flyby (Mariner 2) -> Atmospheric descent (Venera) -> Radar-mapping orbiter (Magellan).`
+      },
+
+      // Talk 2 (Q34-36) - Academic Lecture: Earth's Core & Pullman History (ETS Vol 3 Topics)
+      {
+        id: `q34`,
+        num: 34,
+        part: `part-c`,
+        group: `Set C2 — Kuliah Geologi & Sejarah Industri (Sumber: Topik ETS Vol 3)`,
+        source: `ETS Vol 3 Topics`,
+        skill: `Part C: Main Topic & Methodology`,
+        lines: [
+          { speaker: `Lecturer`, text: `In today's geology lecture, we are looking deep beneath Earth's crust. Because humans can only drill holes a few miles into the crust, geologists cannot directly sample Earth's interior. Instead, they analyze seismic waves generated by earthquakes.` },
+          { speaker: `Lecturer`, text: `By tracking how these seismic waves travel and bend, scientists discovered that Earth's core has two distinct parts: a molten outer core made of liquid metal, and a much denser, solid inner core held solid by immense pressure.` },
+          { speaker: `Narrator`, text: `Question 34: How do geologists study Earth's inner and outer core?` }
+        ],
+        options: [
+          `By drilling deep holes directly into the molten core`,
+          `By analyzing seismic waves that pass through Earth`,
+          `By collecting lava samples from deep ocean trenches`,
+          `By using telescopes to measure magnetic fields`
+        ],
+        correct: 1,
+        explanation: `Pengeboran hanya mampu menembus kerak Bumi ("drill holes... into the crust"), sehingga para ahli mengandalkan analisis gelombang seismik ("analyzing seismic waves").`
+      },
+      {
+        id: `q35`,
+        num: 35,
+        part: `part-c`,
+        group: `Set C2 — Kuliah Geologi & Sejarah Industri (Sumber: Topik ETS Vol 3)`,
+        source: `ETS Vol 3 Topics`,
+        skill: `Part C: Contrast Detail (Inner vs Outer Core)`,
+        lines: [
+          { speaker: `Lecturer`, text: `Scientists discovered that Earth's core has two distinct parts: a molten outer core made of liquid metal, and a much denser, solid inner core held solid by immense pressure.` },
+          { speaker: `Narrator`, text: `Question 35: According to the lecture, which statement about Earth's core is true?` }
+        ],
+        options: [
+          `Neither the inner core nor the outer core can be studied.`,
+          `The outer core is more solid than the inner core.`,
+          `The inner core is solid while the outer core is molten liquid.`,
+          `Both layers are cooler than Earth's surface crust.`
+        ],
+        correct: 2,
+        explanation: `Perhatikan kontrasnya: inti luar cair ("molten outer core") dan inti dalam padat ("solid inner core"). Opsi B membalik fakta secara sengaja.`
+      },
+      {
+        id: `q36`,
+        num: 36,
+        part: `part-c`,
+        group: `Set C2 — Kuliah Geologi & Sejarah Industri (Sumber: Topik ETS Vol 3)`,
+        source: `ETS Vol 3 Topics`,
+        skill: `Part C: Cause & Attitude Inference`,
+        lines: [
+          { speaker: `Lecturer`, text: `Shifting briefly to nineteenth-century American industrial history: George Pullman created the planned town of Pullman near Chicago in response to severe housing problems caused by rapid industrialization. However, Pullman believed his railway workers required careful monitoring and a strict daily schedule, which eventually caused resentment.` },
+          { speaker: `Narrator`, text: `Question 36: What motivated George Pullman to build the town of Pullman, and what was his attitude toward workers?` }
+        ],
+        options: [
+          `He wanted to close his factory and give workers complete freedom.`,
+          `He responded to housing shortages caused by industrialization and believed workers needed careful monitoring.`,
+          `He built the town for tourists visiting the World's Columbian Exposition.`,
+          `He hoped to stop producing railway cars in Chicago.`
+        ],
+        correct: 1,
+        explanation: `Dua poin kunci kuliah: sebab pendiriannya adalah masalah perumahan akibat industrialisasi ("housing problems caused by industrialization"), dan sikap Pullman adalah pekerja memerlukan pengawasan ketat ("careful monitoring").`
+      }
+    ];
+
+    // =========================================================================
+    // CONVERSION TABLE: ETS TOEFL ITP LEVEL 1 APPROXIMATION (0-50 / 0-40)
+    // =========================================================================
+    const LISTENING_CONVERSION = [
+      31,31,32,32,33,33,34,35,35,36,
+      37,37,38,39,39,40,41,41,42,43,
+      43,44,45,45,46,47,48,48,49,50,
+      50,51,52,52,53,54,55,55,56,57,
+      58,59,60,61,62,63,64,65,66,67,68
+    ];
+
+    // =========================================================================
+    // APP STATE (Persisted via notebookAppApi)
+    // =========================================================================
+    let appState = {
+      masteredSkills: [],
+      masteredDict: [],
+      quizAnswers: {}, // { q01: selectedIdx }
+      quizMode: `exam`,
+      quizFilter: `all`,
+      speechSpeed: 1,
+      dictQuery: ``,
+      dictCategory: `all`,
+      calcListening: 32,
+      calcStructure: 26,
+      calcReading: 30
+    };
+
+    let activeAudioTimer = null;
+    let activeCountdownTimer = null;
+    let activeAudioQuestionId = null;
+
+    // =========================================================================
+    // INITIALIZATION & STATE PERSISTENCE
+    // =========================================================================
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              masteredSkills: Array.isArray(saved.masteredSkills) ? saved.masteredSkills : [],
+              masteredDict: Array.isArray(saved.masteredDict) ? saved.masteredDict : [],
+              quizAnswers: saved.quizAnswers && typeof saved.quizAnswers === `object` ? saved.quizAnswers : {},
+              quizMode: saved.quizMode === `study` ? `study` : `exam`,
+              quizFilter: typeof saved.quizFilter === `string` ? saved.quizFilter : `all`,
+              speechSpeed: Number(saved.speechSpeed) || 1,
+              dictQuery: typeof saved.dictQuery === `string` ? saved.dictQuery : ``,
+              dictCategory: typeof saved.dictCategory === `string` ? saved.dictCategory : `all`,
+              calcListening: clampInt(saved.calcListening, 0, 50, 32),
+              calcStructure: clampInt(saved.calcStructure, 0, 40, 26),
+              calcReading: clampInt(saved.calcReading, 0, 50, 30)
+            };
+          }
+        }
+      } catch (e) {
+        // Ignore load errors and start with default state
+      }
+
+      // Restore UI controls
+      const dictSearch = document.getElementById(`dict-search`);
+      if (dictSearch) dictSearch.value = appState.dictQuery;
+      const dictCat = document.getElementById(`dict-cat-select`);
+      if (dictCat) dictCat.value = appState.dictCategory;
+      const quizFilter = document.getElementById(`quiz-part-filter`);
+      if (quizFilter) quizFilter.value = appState.quizFilter;
+      const speedSel = document.getElementById(`quiz-speed-select`);
+      if (speedSel) speedSel.value = String(appState.speechSpeed);
+
+      syncCalcInputsUI();
+      renderPartASkills();
+      renderPartBSkills();
+      renderPartCSkills();
+      selectTopicFrame(`venus`);
+      renderDictionary();
+      updateQuizModeButtons();
+      renderQuizBank();
+      updateScoreCalculations();
+      updateAllProgressMetrics();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Graceful no-op if unavailable
+      }
+    }
+
+    function clampInt(val, min, max, fallback) {
+      const n = parseInt(val, 10);
+      if (isNaN(n)) return fallback;
+      return Math.max(min, Math.min(max, n));
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    // =========================================================================
+    // RENDER: PART A, B, C SKILLS
+    // =========================================================================
+    function renderPartASkills() {
+      const container = document.getElementById(`part-a-skills-container`);
+      if (!container) return;
+
+      let html = ``;
+      for (let i = 0; i < PART_A_CLUSTERS.length; i++) {
+        const cluster = PART_A_CLUSTERS[i];
+        html += `<div class="cluster-header">
+          <div>
+            <h3 style="margin:0;">${escapeHtml(cluster.title)}</h3>
+            <div class="hint-text" style="margin:0;">${escapeHtml(cluster.subtitle)}</div>
+          </div>
+          <span class="status-tag">${cluster.skills.length} Skill</span>
+        </div>
+        <div class="skill-list">`;
+
+        for (let j = 0; j < cluster.skills.length; j++) {
+          const s = cluster.skills[j];
+          const checked = appState.masteredSkills.indexOf(s.id) !== -1;
+          html += `<article class="skill-item" id="${s.id}">
+            <div class="skill-head">
+              <div class="skill-title-wrap">
+                <span class="step-badge">${escapeHtml(s.num)}</span>
+                <h4 style="font-size:1.125rem; font-weight:800;">${escapeHtml(s.title)}</h4>
+              </div>
+              <label class="skill-check-label ${checked ? `is-checked` : ``}">
+                <input type="checkbox" ${checked ? `checked` : ``} onchange="toggleSkillMastered('${s.id}', this.checked)">
+                <span>${checked ? `Sudah Paham` : `Tandai Paham`}</span>
+              </label>
+            </div>
+            <p><strong>Aturan Kunci:</strong> ${escapeHtml(s.rule)}</p>
+            <p class="hint-text"><strong>Waspada Jebakan:</strong> ${escapeHtml(s.trap)}</p>
+            <div class="example-box">
+              <div class="dialogue-line"><span class="speaker-tag">Baris 1:</span> ${escapeHtml(s.speaker1)}</div>
+              <div class="dialogue-line"><span class="speaker-tag">Baris 2:</span> <strong>${escapeHtml(s.speaker2)}</strong></div>
+              <div class="dialogue-line"><span class="speaker-tag">Tanya:</span> <em>${escapeHtml(s.question)}</em></div>
+              <div class="dialogue-line" style="margin-top: var(--space-sm);"><span class="status-tag status-tag--positive">Inti Jawaban</span> ${escapeHtml(s.takeaway)}</div>
+              <div style="margin-top: var(--space-sm);">
+                <button type="button" class="button button--secondary button--compact" onclick="speakExampleSnippet('${s.id}')">
+                  Dengar Contoh Dialog
+                </button>
+              </div>
+            </div>
+          </article>`;
+        }
+        html += `</div>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function renderPartBSkills() {
+      const container = document.getElementById(`part-b-skills-container`);
+      if (!container) return;
+
+      let html = `<div class="skill-list">`;
+      for (let i = 0; i < PART_B_SKILLS.length; i++) {
+        const s = PART_B_SKILLS[i];
+        const checked = appState.masteredSkills.indexOf(s.id) !== -1;
+        html += `<article class="skill-item" id="${s.id}">
+          <div class="skill-head">
+            <div class="skill-title-wrap">
+              <span class="step-badge">${escapeHtml(s.num)}</span>
+              <h3 style="margin:0;">${escapeHtml(s.title)}</h3>
+            </div>
+            <label class="skill-check-label ${checked ? `is-checked` : ``}">
+              <input type="checkbox" ${checked ? `checked` : ``} onchange="toggleSkillMastered('${s.id}', this.checked)">
+              <span>${checked ? `Sudah Paham` : `Tandai Paham`}</span>
+            </label>
+          </div>
+          <p>${escapeHtml(s.rule)}</p>
+          <div class="inset" style="margin:0;">
+            <strong>Aksi Cepat Saat Ujian:</strong> ${escapeHtml(s.action)}
+          </div>
+        </article>`;
+      }
+      html += `</div>`;
+      container.innerHTML = html;
+    }
+
+    function renderPartCSkills() {
+      const container = document.getElementById(`part-c-skills-container`);
+      if (!container) return;
+
+      let html = `<div class="skill-list">`;
+      for (let i = 0; i < PART_C_SKILLS.length; i++) {
+        const s = PART_C_SKILLS[i];
+        const checked = appState.masteredSkills.indexOf(s.id) !== -1;
+        html += `<article class="skill-item" id="${s.id}">
+          <div class="skill-head">
+            <div class="skill-title-wrap">
+              <span class="step-badge">${escapeHtml(s.num)}</span>
+              <h3 style="margin:0;">${escapeHtml(s.title)}</h3>
+            </div>
+            <label class="skill-check-label ${checked ? `is-checked` : ``}">
+              <input type="checkbox" ${checked ? `checked` : ``} onchange="toggleSkillMastered('${s.id}', this.checked)">
+              <span>${checked ? `Sudah Paham` : `Tandai Paham`}</span>
+            </label>
+          </div>
+          <p>${escapeHtml(s.rule)}</p>
+          <div class="inset" style="margin:0;">
+            <strong>Aksi Cepat Saat Ujian:</strong> ${escapeHtml(s.action)}
+          </div>
+        </article>`;
+      }
+      html += `</div>`;
+      container.innerHTML = html;
+    }
+
+    function toggleSkillMastered(skillId, isChecked) {
+      const idx = appState.masteredSkills.indexOf(skillId);
+      if (isChecked && idx === -1) {
+        appState.masteredSkills.push(skillId);
+      } else if (!isChecked && idx !== -1) {
+        appState.masteredSkills.splice(idx, 1);
+      }
+      renderPartASkills();
+      renderPartBSkills();
+      renderPartCSkills();
+      updateAllProgressMetrics();
+      persistState();
+    }
+
+    function speakExampleSnippet(skillId) {
+      let found = null;
+      for (let i = 0; i < PART_A_CLUSTERS.length; i++) {
+        for (let j = 0; j < PART_A_CLUSTERS[i].skills.length; j++) {
+          if (PART_A_CLUSTERS[i].skills[j].id === skillId) {
+            found = PART_A_CLUSTERS[i].skills[j];
+            break;
+          }
+        }
+      }
+      if (!found) return;
+      const lines = [
+        { speaker: `Speaker 1`, text: found.speaker1.replace(/^[^:]+:\s*/, ``) },
+        { speaker: `Speaker 2`, text: found.speaker2.replace(/^[^:]+:\s*/, ``) },
+        { speaker: `Narrator`, text: found.question.replace(/^Narrator:\s*/, ``) }
+      ];
+      speakLineSequence(lines, null, null);
+    }
+
+    function selectTopicFrame(key) {
+      const frame = TOPIC_FRAMES[key];
+      const display = document.getElementById(`topic-frame-display`);
+      if (!frame || !display) return;
+
+      const btns = [`venus`, `earth`, `pullman`];
+      for (let i = 0; i < btns.length; i++) {
+        const b = document.getElementById(`frame-btn-${btns[i]}`);
+        if (b) {
+          if (btns[i] === key) b.classList.add(`is-active`);
+          else b.classList.remove(`is-active`);
+        }
+      }
+
+      let html = `<div style="margin-bottom: var(--space-sm);">
+        <strong>${escapeHtml(frame.title)}</strong>
+        <p class="hint-text" style="margin: var(--space-xs) 0 0 0;"><em>Kalimat Pembuka: ${escapeHtml(frame.opening)}</em></p>
+      </div>
+      <div class="frame-grid">`;
+      for (let i = 0; i < frame.slots.length; i++) {
+        html += `<div class="frame-slot">
+          <div class="figure-label">${escapeHtml(frame.slots[i].label)}</div>
+          <div style="font-size:0.9375rem;">${escapeHtml(frame.slots[i].text)}</div>
+        </div>`;
+      }
+      html += `</div>`;
+      display.innerHTML = html;
+    }
+
+    // =========================================================================
+    // RENDER & FILTER: LISTENING DICTIONARY
+    // =========================================================================
+    function handleDictSearch(val) {
+      appState.dictQuery = val || ``;
+      renderDictionary();
+      persistState();
+    }
+
+    function handleDictCategory(val) {
+      appState.dictCategory = val || `all`;
+      renderDictionary();
+      persistState();
+    }
+
+    function getCategoryLabel(cat) {
+      if (cat === `idiom`) return `Idiom`;
+      if (cat === `phrasal`) return `Phrasal Verb`;
+      if (cat === `agreement`) return `Persetujuan & Saran`;
+      if (cat === `restatement`) return `Negasi & Parafrase`;
+      return `Akademik Part B/C`;
+    }
+
+    function renderDictionary() {
+      const container = document.getElementById(`dict-grid-container`);
+      const countEl = document.getElementById(`dict-result-count`);
+      if (!container) return;
+
+      const q = appState.dictQuery.trim().toLowerCase();
+      const cat = appState.dictCategory;
+
+      const filtered = DICTIONARY_ENTRIES.filter(function(item) {
+        const isMastered = appState.masteredDict.indexOf(item.id) !== -1;
+        if (cat === `mastered` && !isMastered) return false;
+        if (cat !== `all` && cat !== `mastered` && item.cat !== cat) return false;
+        if (!q) return true;
+        return (
+          item.term.toLowerCase().indexOf(q) !== -1 ||
+          item.meaning.toLowerCase().indexOf(q) !== -1 ||
+          item.para.toLowerCase().indexOf(q) !== -1 ||
+          item.example.toLowerCase().indexOf(q) !== -1
+        );
+      });
+
+      if (countEl) {
+        countEl.textContent = `Menampilkan ${filtered.length} dari ${DICTIONARY_ENTRIES.length} entri kamus.`;
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="inset" style="grid-column: 1 / -1;">
+          <strong>Tidak ada entri yang cocok.</strong>
+          <p style="margin: var(--space-xs) 0 0 0;">Coba hapus kata kunci pencarian atau pilih "Semua Kategori".</p>
+        </div>`;
+        return;
+      }
+
+      let html = ``;
+      for (let i = 0; i < filtered.length; i++) {
+        const item = filtered[i];
+        const mastered = appState.masteredDict.indexOf(item.id) !== -1;
+        html += `<article class="dict-entry ${mastered ? `is-mastered` : ``}">
+          <div>
+            <div class="dict-head">
+              <div class="dict-term">${escapeHtml(item.term)}</div>
+              <span class="status-tag ${mastered ? `status-tag--positive` : ``}">${escapeHtml(getCategoryLabel(item.cat))}</span>
+            </div>
+            <p style="margin: var(--space-xs) 0; font-weight:600;">${escapeHtml(item.meaning)}</p>
+            <p class="hint-text" style="margin: 0 0 var(--space-xs) 0;"><strong>Parafrase TOEFL:</strong> ${escapeHtml(item.para)}</p>
+            <p style="margin: 0 0 var(--space-xs) 0; font-size:0.9375rem;"><em>"${escapeHtml(item.example)}"</em></p>
+            <p class="hint-text" style="margin:0;"><strong>Jebakan:</strong> ${escapeHtml(item.trap)}</p>
+          </div>
+          <div class="dict-actions">
+            <button type="button" class="button button--secondary button--compact" onclick="speakDictTerm('${item.id}')">
+              Dengar Pelafalan
+            </button>
+            <button type="button" class="button button--outline button--compact ${mastered ? `is-active` : ``}" onclick="toggleDictMastered('${item.id}')">
+              ${mastered ? `Sudah Hafal` : `Tandai Hafal`}
+            </button>
+          </div>
+        </article>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function speakDictTerm(dictId) {
+      const found = DICTIONARY_ENTRIES.find(function(d) { return d.id === dictId; });
+      if (!found) return;
+      speakLineSequence([
+        { speaker: `Phrase`, text: found.term },
+        { speaker: `Example`, text: found.example }
+      ], null, null);
+    }
+
+    function toggleDictMastered(dictId) {
+      const idx = appState.masteredDict.indexOf(dictId);
+      if (idx === -1) appState.masteredDict.push(dictId);
+      else appState.masteredDict.splice(idx, 1);
+      renderDictionary();
+      updateAllProgressMetrics();
+      persistState();
+    }
+
+    // =========================================================================
+    // SPEECH SYNTHESIS & VISUAL DIALOGUE PLAYER (iOS Safari Resilient)
+    // =========================================================================
+    function stopAllAudio() {
+      if (activeAudioTimer) {
+        clearTimeout(activeAudioTimer);
+        activeAudioTimer = null;
+      }
+      if (activeCountdownTimer) {
+        clearInterval(activeCountdownTimer);
+        activeCountdownTimer = null;
+      }
+      if (window.speechSynthesis && typeof window.speechSynthesis.cancel === `function`) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch (e) {}
+      }
+      if (activeAudioQuestionId) {
+        const statusEl = document.getElementById(`audio-status-${activeAudioQuestionId}`);
+        const timerFill = document.getElementById(`timer-fill-${activeAudioQuestionId}`);
+        const playBtn = document.getElementById(`play-btn-${activeAudioQuestionId}`);
+        if (statusEl) statusEl.textContent = `Audio dihentikan. Tekan "Putar Audio Soal" untuk memutar ulang.`;
+        if (timerFill) timerFill.style.width = `0%`;
+        if (playBtn) playBtn.textContent = `Putar Audio Soal`;
+      }
+      activeAudioQuestionId = null;
+    }
+
+    function speakLineSequence(lines, onLineUpdate, onAllDone) {
+      stopAllAudio();
+      const speed = Number(appState.speechSpeed) || 1;
+      const hasSpeech = (typeof window.speechSynthesis !== `undefined` && typeof window.SpeechSynthesisUtterance !== `undefined`);
+
+      let voices = [];
+      if (hasSpeech) {
+        try {
+          voices = window.speechSynthesis.getVoices() || [];
+        } catch (e) {
+          voices = [];
+        }
+      }
+      const enVoices = voices.filter(function(v) { return v.lang && v.lang.toLowerCase().indexOf(`en`) === 0; });
+
+      let idx = 0;
+
+      function nextLine() {
+        if (idx >= lines.length) {
+          if (onAllDone) onAllDone();
+          return;
+        }
+        const current = lines[idx];
+        if (onLineUpdate) onLineUpdate(current, idx, lines.length);
+
+        const words = current.text.split(/\s+/).length;
+        const estimatedMs = Math.max(1800, Math.round((words / 2.4) * 1000 / speed));
+
+        if (hasSpeech) {
+          try {
+            const utter = new SpeechSynthesisUtterance(current.text);
+            utter.lang = `en-US`;
+            utter.rate = speed;
+
+            // Differentiate pitch subtly for speakers (Woman vs Man vs Narrator)
+            const spLow = current.speaker.toLowerCase();
+            if (spLow.indexOf(`woman`) !== -1 || spLow.indexOf(`lisa`) !== -1) {
+              utter.pitch = 1.15;
+            } else if (spLow.indexOf(`narrator`) !== -1) {
+              utter.pitch = 0.95;
+            } else {
+              utter.pitch = 0.92;
+            }
+            if (enVoices.length > 0) {
+              utter.voice = enVoices[idx % enVoices.length];
+            }
+
+            let advanced = false;
+            function advanceOnce() {
+              if (advanced) return;
+              advanced = true;
+              if (activeAudioTimer) {
+                clearTimeout(activeAudioTimer);
+                activeAudioTimer = null;
+              }
+              idx++;
+              activeAudioTimer = setTimeout(nextLine, 350);
+            }
+
+            utter.onend = advanceOnce;
+            utter.onerror = advanceOnce;
+
+            // Safety timer in case iOS Safari pauses or drops onend
+            activeAudioTimer = setTimeout(advanceOnce, estimatedMs + 2500);
+            window.speechSynthesis.speak(utter);
+            return;
+          } catch (e) {
+            // Fall through to timed text player
+          }
+        }
+
+        // Timed fallback if SpeechSynthesis is unavailable
+        activeAudioTimer = setTimeout(function() {
+          idx++;
+          nextLine();
+        }, estimatedMs);
+      }
+
+      nextLine();
+    }
+
+    // =========================================================================
+    // RENDER & INTERACTION: PRACTICE BANK (36 QUESTIONS)
+    // =========================================================================
+    function handleQuizPartFilter(val) {
+      appState.quizFilter = val || `all`;
+      renderQuizBank();
+      persistState();
+    }
+
+    function handleSpeechSpeed(val) {
+      appState.speechSpeed = Number(val) || 1;
+      persistState();
+    }
+
+    function setQuizMode(mode) {
+      appState.quizMode = mode === `study` ? `study` : `exam`;
+      updateQuizModeButtons();
+      renderQuizBank();
+      persistState();
+    }
+
+    function updateQuizModeButtons() {
+      const btnExam = document.getElementById(`mode-btn-exam`);
+      const btnStudy = document.getElementById(`mode-btn-study`);
+      if (btnExam && btnStudy) {
+        if (appState.quizMode === `exam`) {
+          btnExam.classList.add(`is-active`);
+          btnStudy.classList.remove(`is-active`);
+        } else {
+          btnStudy.classList.add(`is-active`);
+          btnExam.classList.remove(`is-active`);
+        }
+      }
+    }
+
+    function renderQuizBank() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      const filter = appState.quizFilter;
+      const filtered = PRACTICE_QUESTIONS.filter(function(q) {
+        const userAns = appState.quizAnswers[q.id];
+        const hasAns = typeof userAns === `number`;
+        if (filter === `part-a` || filter === `part-b` || filter === `part-c`) {
+          return q.part === filter;
+        }
+        if (filter === `wrong`) {
+          return hasAns && userAns !== q.correct;
+        }
+        if (filter === `unanswered`) {
+          return !hasAns;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="inset">
+          <strong>Tidak ada soal untuk filter ini.</strong>
+          <p style="margin: var(--space-xs) 0 0 0;">Coba ubah pilihan filter di atas ke "Semua Bagian" untuk melihat seluruh 36 soal latihan.</p>
+        </div>`;
+        return;
+      }
+
+      let html = ``;
+      let lastGroup = ``;
+
+      for (let i = 0; i < filtered.length; i++) {
+        const q = filtered[i];
+        if (q.group && q.group !== lastGroup) {
+          lastGroup = q.group;
+          html += `<div class="cluster-header">
+            <h3 style="margin:0;">${escapeHtml(q.group)}</h3>
+            <span class="status-tag">${q.part === `part-b` ? `Part B` : `Part C`}</span>
+          </div>`;
+        }
+
+        const userAns = appState.quizAnswers[q.id];
+        const hasAns = typeof userAns === `number`;
+        const isCorrect = hasAns && userAns === q.correct;
+        const showTranscriptDefault = appState.quizMode === `study`;
+
+        html += `<article class="quiz-card" id="card-${q.id}">
+          <div class="quiz-meta">
+            <div style="display:flex; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+              <span class="step-badge">Q${q.num < 10 ? `0` + q.num : q.num}</span>
+              <span class="status-tag">${escapeHtml(q.part.toUpperCase())}</span>
+              <span class="hint-text" style="margin:0;">${escapeHtml(q.skill)} · ${escapeHtml(q.source)}</span>
+            </div>
+            ${hasAns ? `<span class="status-tag ${isCorrect ? `status-tag--positive` : `status-tag--error`}">${isCorrect ? `BENAR` : `SALAH`}</span>` : `<span class="status-tag status-tag--neutral">Belum Dijawab</span>`}
+          </div>
+
+          <div class="audio-bar">
+            <div class="audio-controls">
+              <button type="button" class="button button--compact" id="play-btn-${q.id}" onclick="playQuestionAudio('${q.id}')">
+                Putar Audio Soal
+              </button>
+              <button type="button" class="button button--secondary button--compact" onclick="stopAllAudio()">
+                Berhenti
+              </button>
+              <button type="button" class="button button--outline button--compact" onclick="toggleTranscript('${q.id}')">
+                Lihat / Tutup Transkrip
+              </button>
+            </div>
+            <div class="audio-live-status" id="audio-status-${q.id}">
+              Siap diputar (${q.lines.length} segmen suara · jeda jawab 12 detik setelah soal).
+            </div>
+            <div class="timer-bar-wrap" aria-hidden="true">
+              <div class="timer-bar-fill" id="timer-fill-${q.id}"></div>
+            </div>
+            <div class="transcript-panel ${showTranscriptDefault ? `` : `hidden`}" id="transcript-${q.id}">
+              <div class="figure-label">Transkrip Percakapan / Ceramah</div>
+              ${renderLinesHtml(q.lines)}
+            </div>
+          </div>
+
+          <div class="options-list" role="radiogroup" aria-label="Pilihan Jawaban Soal ${q.num}">
+            ${renderOptionsHtml(q, userAns)}
+          </div>
+
+          ${hasAns ? `<div class="explanation-panel ${isCorrect ? `` : `is-wrong-feedback`}">
+            <strong>${isCorrect ? `Tepat!` : `Kurang tepat.`} Kunci Jawaban: ${[`A`, `B`, `C`, `D`][q.correct]}</strong>
+            <p style="margin: var(--space-xs) 0 0 0;">${escapeHtml(q.explanation)}</p>
+          </div>` : ``}
+        </article>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function renderLinesHtml(lines) {
+      let html = ``;
+      for (let i = 0; i < lines.length; i++) {
+        html += `<div class="dialogue-line">
+          <span class="speaker-tag">${escapeHtml(lines[i].speaker)}:</span>
+          <span>${escapeHtml(lines[i].text)}</span>
+        </div>`;
+      }
+      return html;
+    }
+
+    function renderOptionsHtml(q, userAns) {
+      const letters = [`A`, `B`, `C`, `D`];
+      const hasAns = typeof userAns === `number`;
+      let html = ``;
+      for (let i = 0; i < q.options.length; i++) {
+        let cls = `option-btn`;
+        if (hasAns) {
+          if (i === q.correct) cls += ` is-correct`;
+          else if (i === userAns && userAns !== q.correct) cls += ` is-wrong`;
+        }
+        html += `<button type="button" class="${cls}" onclick="selectQuizOption('${q.id}', ${i})">
+          <span class="option-letter">${letters[i]}</span>
+          <span>${escapeHtml(q.options[i])}</span>
+        </button>`;
+      }
+      return html;
+    }
+
+    function playQuestionAudio(qId) {
+      const q = PRACTICE_QUESTIONS.find(function(item) { return item.id === qId; });
+      if (!q) return;
+
+      stopAllAudio();
+      activeAudioQuestionId = qId;
+
+      const playBtn = document.getElementById(`play-btn-${qId}`);
+      const statusEl = document.getElementById(`audio-status-${qId}`);
+      const timerFill = document.getElementById(`timer-fill-${qId}`);
+      if (playBtn) playBtn.textContent = `Sedang Memutar…`;
+
+      speakLineSequence(
+        q.lines,
+        function(line, idx, total) {
+          if (statusEl) {
+            if (appState.quizMode === `study` || line.speaker === `Narrator`) {
+              statusEl.textContent = `[${idx + 1}/${total}] ${line.speaker}: ${line.text}`;
+            } else {
+              statusEl.textContent = `[${idx + 1}/${total}] Sedang berbicara: ${line.speaker} (Mode Simulasi — dengarkan baik-baik…)`;
+            }
+          }
+        },
+        function() {
+          // Start 12-second TOEFL response countdown
+          let secondsLeft = 12;
+          if (playBtn) playBtn.textContent = `Putar Ulang Audio`;
+          if (statusEl) statusEl.textContent = `Rekaman selesai. Sisa waktu memilih jawaban: ${secondsLeft} detik…`;
+          if (timerFill) timerFill.style.width = `100%`;
+
+          activeCountdownTimer = setInterval(function() {
+            secondsLeft--;
+            if (secondsLeft <= 0) {
+              clearInterval(activeCountdownTimer);
+              activeCountdownTimer = null;
+              if (statusEl) statusEl.textContent = `Waktu 12 detik selesai! Pilih jawaban atau buka transkrip untuk evaluasi.`;
+              if (timerFill) timerFill.style.width = `0%`;
+              return;
+            }
+            if (statusEl) statusEl.textContent = `Rekaman selesai. Sisa waktu memilih jawaban: ${secondsLeft} detik…`;
+            if (timerFill) timerFill.style.width = `${Math.round((secondsLeft / 12) * 100)}%`;
+          }, 1000);
+        }
+      );
+    }
+
+    function toggleTranscript(qId) {
+      const el = document.getElementById(`transcript-${qId}`);
+      if (el) el.classList.toggle(`hidden`);
+    }
+
+    function selectQuizOption(qId, optionIdx) {
+      if (activeAudioQuestionId === qId) {
+        stopAllAudio();
+      }
+      appState.quizAnswers[qId] = optionIdx;
+      renderQuizBank();
+      updateAllProgressMetrics();
+      persistState();
+    }
+
+    // =========================================================================
+    // SCORE CALCULATOR & DEDICATED SLIDER/NUMBER HANDLERS
+    // =========================================================================
+    function syncCalcInputsUI() {
+      const slL = document.getElementById(`slider-listening`);
+      const nmL = document.getElementById(`num-listening`);
+      const slS = document.getElementById(`slider-structure`);
+      const nmS = document.getElementById(`num-structure`);
+      const slR = document.getElementById(`slider-reading`);
+      const nmR = document.getElementById(`num-reading`);
+
+      if (slL) slL.value = appState.calcListening;
+      if (nmL) nmL.value = appState.calcListening;
+      if (slS) slS.value = appState.calcStructure;
+      if (nmS) nmS.value = appState.calcStructure;
+      if (slR) slR.value = appState.calcReading;
+      if (nmR) nmR.value = appState.calcReading;
+    }
+
+    function syncListeningFromSlider(val) {
+      const v = clampInt(val, 0, 50, 32);
+      appState.calcListening = v;
+      const nm = document.getElementById(`num-listening`);
+      if (nm) nm.value = v;
+      updateScoreCalculations();
+      persistState();
+    }
+
+    function syncListeningFromNumber(val) {
+      const v = clampInt(val, 0, 50, 0);
+      appState.calcListening = v;
+      const sl = document.getElementById(`slider-listening`);
+      if (sl) sl.value = v;
+      updateScoreCalculations();
+      persistState();
+    }
+
+    function syncStructureFromSlider(val) {
+      const v = clampInt(val, 0, 40, 26);
+      appState.calcStructure = v;
+      const nm = document.getElementById(`num-structure`);
+      if (nm) nm.value = v;
+      updateScoreCalculations();
+      persistState();
+    }
+
+    function syncStructureFromNumber(val) {
+      const v = clampInt(val, 0, 40, 0);
+      appState.calcStructure = v;
+      const sl = document.getElementById(`slider-structure`);
+      if (sl) sl.value = v;
+      updateScoreCalculations();
+      persistState();
+    }
+
+    function syncReadingFromSlider(val) {
+      const v = clampInt(val, 0, 50, 30);
+      appState.calcReading = v;
+      const nm = document.getElementById(`num-reading`);
+      if (nm) nm.value = v;
+      updateScoreCalculations();
+      persistState();
+    }
+
+    function syncReadingFromNumber(val) {
+      const v = clampInt(val, 0, 50, 0);
+      appState.calcReading = v;
+      const sl = document.getElementById(`slider-reading`);
+      if (sl) sl.value = v;
+      updateScoreCalculations();
+      persistState();
+    }
+
+    function convertSectionScore(raw, maxRaw, minScaled, maxScaled) {
+      if (maxRaw === 50 && minScaled === 31 && maxScaled === 68) {
+        return LISTENING_CONVERSION[clampInt(raw, 0, 50, 0)];
+      }
+      const ratio = clampInt(raw, 0, maxRaw, 0) / maxRaw;
+      return Math.round(minScaled + ratio * (maxScaled - minScaled));
+    }
+
+    function updateScoreCalculations() {
+      const lScaled = convertSectionScore(appState.calcListening, 50, 31, 68);
+      const sScaled = convertSectionScore(appState.calcStructure, 40, 31, 68);
+      const rScaled = convertSectionScore(appState.calcReading, 50, 31, 67);
+      const total = Math.round(((lScaled + sScaled + rScaled) * 10) / 3);
+
+      const lEl = document.getElementById(`calc-listening-scaled`);
+      const lDesc = document.getElementById(`calc-listening-cefr`);
+      const tEl = document.getElementById(`calc-total-score`);
+      const tNote = document.getElementById(`calc-total-note`);
+
+      if (lEl) lEl.textContent = String(lScaled);
+      if (lDesc) {
+        if (lScaled >= 64) lDesc.textContent = `Setara C1 (Mahir) — akurasi sangat tinggi di Part A, B, & C.`;
+        else if (lScaled >= 54) lDesc.textContent = `Setara B2 (Menengah Atas) — kuat untuk target beasiswa 550+.`;
+        else if (lScaled >= 47) lDesc.textContent = `Setara B1+ (Menengah) — perkuat Part B & C serta idiom Part A.`;
+        else lDesc.textContent = `Tahap Fondasi — latih Skill 01–03 (baris kedua & sinonim) dan Shadowing.`;
+      }
+
+      if (tEl) tEl.textContent = String(total);
+      if (tNote) {
+        if (total >= 627) tNote.textContent = `Setara level C1 (627–677) — kompetitif untuk universitas top global.`;
+        else if (total >= 543) tNote.textContent = `Setara level B2 (543–626) — memenuhi mayoritas syarat pascasarjana & beasiswa.`;
+        else if (total >= 500) tNote.textContent = `Memenuhi ambang kelulusan standar 500 (seperti syarat pascasarjana S2/S3).`;
+        else tNote.textContent = `Di bawah 500 (B1: 460–542) — fokus tingkatkan akurasi Listening dan Structure.`;
+      }
+    }
+
+    function applyPracticeAccuracyToCalc() {
+      let answered = 0;
+      let correct = 0;
+      for (let i = 0; i < PRACTICE_QUESTIONS.length; i++) {
+        const q = PRACTICE_QUESTIONS[i];
+        const ans = appState.quizAnswers[q.id];
+        if (typeof ans === `number`) {
+          answered++;
+          if (ans === q.correct) correct++;
+        }
+      }
+      const msg = document.getElementById(`export-status-msg`);
+      if (answered === 0) {
+        if (msg) msg.textContent = `Belum ada soal latihan yang dijawab. Kerjakan minimal 1 soal di Bagian 06 terlebih dahulu.`;
+        return;
+      }
+      const projected50 = Math.round((correct / answered) * 50);
+      appState.calcListening = clampInt(projected50, 0, 50, 32);
+      syncCalcInputsUI();
+      updateScoreCalculations();
+      persistState();
+      if (msg) msg.textContent = `Proyeksi Listening diisi otomatis: ${correct}/${answered} benar (${Math.round((correct/answered)*100)}%) ≈ ${projected50}/50 soal.`;
+    }
+
+    // =========================================================================
+    // PROGRESS METRICS & HANDBOOK INLINE SVG CHART
+    // =========================================================================
+    function updateAllProgressMetrics() {
+      const totalSkills = 27;
+      const doneSkills = appState.masteredSkills.length;
+      const totalDict = DICTIONARY_ENTRIES.length;
+      const doneDict = appState.masteredDict.length;
+
+      let answered = 0;
+      let correct = 0;
+      let partATot = 0, partACor = 0;
+      let partBTot = 0, partBCor = 0;
+      let partCTot = 0, partCCor = 0;
+
+      for (let i = 0; i < PRACTICE_QUESTIONS.length; i++) {
+        const q = PRACTICE_QUESTIONS[i];
+        if (q.part === `part-a`) partATot++;
+        else if (q.part === `part-b`) partBTot++;
+        else if (q.part === `part-c`) partCTot++;
+
+        const ans = appState.quizAnswers[q.id];
+        if (typeof ans === `number`) {
+          answered++;
+          if (ans === q.correct) {
+            correct++;
+            if (q.part === `part-a`) partACor++;
+            else if (q.part === `part-b`) partBCor++;
+            else if (q.part === `part-c`) partCCor++;
+          }
+        }
+      }
+
+      const wrong = answered - correct;
+      const remaining = PRACTICE_QUESTIONS.length - answered;
+
+      const sSkill = document.getElementById(`side-skill-count`);
+      const sDict = document.getElementById(`side-dict-count`);
+      const sQuiz = document.getElementById(`side-quiz-score`);
+      const sBar = document.getElementById(`side-progress-bar`);
+      const sTxt = document.getElementById(`side-status-text`);
+      const mStats = document.getElementById(`mobile-bar-stats`);
+      const qBanner = document.getElementById(`quiz-score-banner`);
+
+      if (sSkill) sSkill.textContent = `${doneSkills} / ${totalSkills}`;
+      if (sDict) sDict.textContent = `${doneDict} / ${totalDict}`;
+      if (sQuiz) sQuiz.textContent = `${correct} / ${PRACTICE_QUESTIONS.length}`;
+      if (mStats) mStats.textContent = `Benar: ${correct}/${PRACTICE_QUESTIONS.length} · Skill: ${doneSkills}/${totalSkills}`;
+      if (qBanner) qBanner.textContent = `${correct} Benar · ${wrong} Salah · ${remaining} Tersisa`;
+
+      const overallPct = Math.round(((doneSkills / totalSkills) + (doneDict / totalDict) + (answered / PRACTICE_QUESTIONS.length)) / 3 * 100);
+      if (sBar) sBar.style.width = `${overallPct}%`;
+      if (sTxt) sTxt.textContent = `Ketuntasan keseluruhan ${overallPct}% (${answered} soal telah dikerjakan).`;
+
+      renderProgressSvgChart([
+        { label: `Part A Benar (${partACor}/${partATot})`, pct: Math.round((partACor / partATot) * 100), color: `var(--data-1)` },
+        { label: `Part B Benar (${partBCor}/${partBTot})`, pct: Math.round((partBCor / partBTot) * 100), color: `var(--data-2)` },
+        { label: `Part C Benar (${partCCor}/${partCTot})`, pct: Math.round((partCCor / partCTot) * 100), color: `var(--data-3)` },
+        { label: `Skill Dikuasai (${doneSkills}/${totalSkills})`, pct: Math.round((doneSkills / totalSkills) * 100), color: `var(--data-4)` },
+        { label: `Kamus Hafal (${doneDict}/${totalDict})`, pct: Math.round((doneDict / totalDict) * 100), color: `var(--primary)` }
+      ]);
+    }
+
+    function renderProgressSvgChart(rows) {
+      const container = document.getElementById(`progress-svg-chart`);
+      if (!container) return;
+
+      const width = 620;
+      const barHeight = 22;
+      const rowHeight = 46;
+      const padTop = 10;
+      const height = padTop + rows.length * rowHeight + 10;
+
+      let svg = `<svg viewBox="0 0 ${width} ${height}" width="100%" role="img" aria-label="Grafik Distribusi Penguasaan Belajar">`;
+      for (let i = 0; i < rows.length; i++) {
+        const y = padTop + i * rowHeight;
+        const r = rows[i];
+        const trackW = 580;
+        const fillW = Math.max(0, Math.round((r.pct / 100) * trackW));
+
+        svg += `<text x="0" y="${y + 13}" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="700">${escapeHtml(r.label)}</text>`;
+        svg += `<text x="${trackW}" y="${y + 13}" text-anchor="end" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="800">${r.pct}%</text>`;
+        svg += `<rect x="0" y="${y + 18}" width="${trackW}" height="${barHeight}" fill="var(--surface-container-high)"></rect>`;
+        if (fillW > 0) {
+          svg += `<rect x="0" y="${y + 18}" width="${fillW}" height="${barHeight}" fill="${r.color}"></rect>`;
+        }
+      }
+      svg += `<line x1="0" y1="${height - 4}" x2="580" y2="${height - 4}" stroke="var(--outline)" stroke-width="1.5"></line>`;
+      svg += `</svg>`;
+      container.innerHTML = svg;
+    }
+
+    // =========================================================================
+    // EXPORT & INLINE 2-STEP RESET (No alert/confirm)
+    // =========================================================================
+    function exportStudyReport() {
+      const lines = [];
+      lines.push(`LAPORAN BELAJAR TOEFL ITP LISTENING COMPREHENSION`);
+      lines.push(`==================================================`);
+      lines.push(`Skill Dikuasai: ${appState.masteredSkills.length} / 27`);
+      lines.push(`Kamus Dihafal: ${appState.masteredDict.length} / ${DICTIONARY_ENTRIES.length}`);
+      lines.push(``);
+      lines.push(`HASIL LATIHAN BANK SOAL:`);
+
+      let correct = 0;
+      let answered = 0;
+      const wrongList = [];
+      for (let i = 0; i < PRACTICE_QUESTIONS.length; i++) {
+        const q = PRACTICE_QUESTIONS[i];
+        const ans = appState.quizAnswers[q.id];
+        if (typeof ans === `number`) {
+          answered++;
+          if (ans === q.correct) correct++;
+          else wrongList.push(`- Q${q.num} (${q.skill}): Anda pilih ${[`A`,`B`,`C`,`D`][ans]}, Kunci ${[`A`,`B`,`C`,`D`][q.correct]} -> ${q.explanation}`);
+        }
+      }
+      lines.push(`Total Terjawab: ${answered} / ${PRACTICE_QUESTIONS.length} | Benar: ${correct}`);
+      lines.push(`Estimasi Skor Section 1 Saat Ini: ${convertSectionScore(appState.calcListening, 50, 31, 68)} (dari ${appState.calcListening}/50 benar)`);
+      lines.push(``);
+      if (wrongList.length > 0) {
+        lines.push(`CATATAN KESALAHAN UNTUK DIULANG:`);
+        for (let j = 0; j < wrongList.length; j++) lines.push(wrongList[j]);
+      } else {
+        lines.push(`Belum ada catatan kesalahan.`);
+      }
+
+      const content = lines.join(`\n`);
+      const msg = document.getElementById(`export-status-msg`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `ringkasan-toefl-itp-listening.txt`
+        });
+        if (msg) msg.textContent = `Berkas ringkasan-toefl-itp-listening.txt berhasil disiapkan untuk diunduh.`;
+      } else {
+        if (msg) msg.textContent = `Ringkasan siap (${answered} soal tercatat, ${correct} benar).`;
+      }
+    }
+
+    function resetAllProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Ketuk Sekali Lagi untuk Konfirmasi Reset`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reset Semua Progres`;
+          }
+        }, 5000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Semua Progres`;
+      stopAllAudio();
+
+      appState = {
+        masteredSkills: [],
+        masteredDict: [],
+        quizAnswers: {},
+        quizMode: `exam`,
+        quizFilter: `all`,
+        speechSpeed: 1,
+        dictQuery: ``,
+        dictCategory: `all`,
+        calcListening: 32,
+        calcStructure: 26,
+        calcReading: 30
+      };
+
+      const dictSearch = document.getElementById(`dict-search`);
+      if (dictSearch) dictSearch.value = ``;
+      const dictCat = document.getElementById(`dict-cat-select`);
+      if (dictCat) dictCat.value = `all`;
+      const quizFilter = document.getElementById(`quiz-part-filter`);
+      if (quizFilter) quizFilter.value = `all`;
+      const speedSel = document.getElementById(`quiz-speed-select`);
+      if (speedSel) speedSel.value = `1`;
+
+      syncCalcInputsUI();
+      renderPartASkills();
+      renderPartBSkills();
+      renderPartCSkills();
+      renderDictionary();
+      updateQuizModeButtons();
+      renderQuizBank();
+      updateScoreCalculations();
+      updateAllProgressMetrics();
+      persistState();
+
+      const msg = document.getElementById(`export-status-msg`);
+      if (msg) msg.textContent = `Seluruh progres belajar, kamus, dan jawaban latihan telah direset.`;
+    }
+
+    // Boot
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
